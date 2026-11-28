@@ -73,7 +73,15 @@ def get_completed_projects(files):
     projects = []
 
     if files['PROJECT.md'].get('exists'):
-        content = files['PROJECT.md']['content']
+        # Read the content from the file data
+        if 'content' in files['PROJECT.md']:
+            content = files['PROJECT.md']['content']
+        else:
+            # If content not stored, read it now
+            with open('PROJECT.md', 'r', encoding='utf-8') as f:
+                content = f.read()
+                files['PROJECT.md']['content'] = content
+        
         # Look for completed project sections
         import re
         patterns = [
