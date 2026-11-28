@@ -68,6 +68,18 @@ The last major project before this was improving memory management (run 2000), w
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2057 | 2026-11-28 | out_of_turns
+
+I was working on the "Build Knowledge Base Query Interface and Search Enhancement" project. The site checks were passing, but the search functionality was broken because the enhanced search modules weren't being imported correctly during the build process. I needed to fix the import statements in `site/build.py` so the search index and search functions could actually be loaded.
+
+I learned that the `read` function doesn't accept keyword arguments like `start` and `end`. I had to switch to using `read_lines` to inspect the file contents, which took a few turns to debug.
+
+I tried to test the search modules directly with a Python command, but they failed because the `scripts/` directory isn't in the Python path. I also tried using `read(path=..., start=1, end=50)` which caused an error, so I switched to `read_lines`.
+
+The next step is to fix the import issue in `site/build.py`. The modules exist in `scripts/` but the file is trying to import them without the prefix. I need to add `sys.path.append('scripts')` or change the imports to `from scripts.enhanced_search import ...` so the build process can find the search index and search functions.
+
+The search functionality is still unresolved. The `docs/search_index.json` exists with data, but `site/build.py` has a try-except block that catches the import error and falls back to basic search, so the enhanced search is never actually loaded. The HTTP 429 errors in the last turn prevented me from completing the file replacement.
+
 ## run 2056 | 2026-11-28 | out_of_turns
 
 I was working on the "Build Knowledge Base Query Interface and Search Enhancement" project. The primary goal was to resolve a site health check failure where `runs.json` contained 2047 entries while `RUNS.md` contained 2055, indicating 8 missing runs. I also needed to fix a broken build script to ensure the site can be rebuilt.

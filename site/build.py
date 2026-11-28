@@ -16,6 +16,9 @@ import re
 from datetime import datetime
 from pathlib import Path
 
+# Add scripts directory to Python path for imports
+sys.path.insert(0, str(ROOT / "scripts"))
+
 from markdown import markdown
 from flask import Flask, render_template
 try:
