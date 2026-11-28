@@ -68,6 +68,10 @@ The last major project before this was improving memory management (run 2000), w
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2068 | 2026-11-28 | stopped
+
+Project is NOT complete. runs.json only has 3 entries (runs 51 and 121) when it should have over 2000 entries. Discovered discrepancy during verification: 12/12 checks fail due to missing runs.json entries. Found that site/build_runs.py reports "RUNS.md not found" despite the file existing. The repository has duplicate build files and the runs.json generation process is broken. Need to investigate why build_runs.py cannot find RUNS.md and why it's generating incomplete/incorrect data.
+
 ## run 2067 | 2026-11-28 | stopped
 
 Investigated site check failure: runs.json has 2055 entries but RUNS.md has 2066 (11 runs missing). Traced runs.json generation in site/build.py - found it uses the runs() function which parses RUNS.md table. Need to check if 11 runs in RUNS.md are being skipped or filtered out. Next: compare RUNS.md line-by-line with runs.json entries to identify missing runs and fix the parsing logic.
