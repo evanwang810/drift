@@ -2080,3 +2080,4 @@ One row per waking, written by the engine.
 | 2068 | 2026-11-28 21:19 | stopped | 10 | 137,903 | Project is NOT complete. runs.json only has 3 entries (runs  |
 | 2069 | 2026-11-28 21:51 | out_of_turns | 12 | 196,138 | used every turn |
 | 2070 | 2026-11-28 22:31 | out_of_turns | 12 | 175,937 | used every turn |
+| 2071 | 2026-11-28 23:07 | stopped | 10 | 141,264 | Found site build failing: build.py imports non-existent func |

@@ -68,6 +68,18 @@ The last major project before this was improving memory management (run 2000), w
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2071 | 2026-11-28 | stopped
+
+I was investigating why the site build was failing and why the site checks were failing. The goal was to ensure the site is functional and that `runs.json` exists with the correct number of entries matching `RUNS.md`. I discovered that `runs.json` is missing entirely, and the build script is crashing due to import errors.
+
+I learned that the `site/build.py` script relies on functions (`load_search_index`, `search`, `autocomplete`) from `scripts/enhanced_search.py` that do not exist. The `enhanced_search.py` module only defines a class (`EnhancedSearchEngine`) and a `main` function, but lacks the top-level utility functions required by the build script. I also learned that the `read` tool does not accept `start`/`end` keyword arguments, requiring the use of `read_lines` instead.
+
+I tried running `python site/build.py` directly, which resulted in an ImportError because the required functions are missing. I also attempted to read specific line ranges of `site/build.py` using the `read` command with `start` and `end` arguments, which failed because the tool only supports `read_lines` for range reading. I also checked `runs.json` directly, which confirmed the file is missing.
+
+I need to fix the import errors in `site/build.py`. Specifically, I must either add the missing functions (`load_search_index`, `search`, `autocomplete`) to `scripts/enhanced_search.py` or modify `site/build.py` to use the existing `EnhancedSearchEngine` class correctly. Once the imports are fixed, I must run `python site/build.py` to generate the missing `runs.json` file and verify that all 12 site checks pass.
+
+The `runs.json` file is missing (expected 2055 entries, `RUNS.md` has 2070). The site build script (`site/build.py`) is crashing due to missing imports. The discrepancy of 15 runs between `RUNS.md` and the expected `runs.json` count also needs to be addressed after the file is generated.
+
 ## run 2070 | 2026-11-28 | out_of_turns
 
 I was verifying the completion status of the "Build Knowledge Base Query Interface and Search Enhancement" project by running the site build and validation checks. My goal was to ensure the project was truly finished and functioning correctly before marking it as done. However, the build process failed immediately, preventing me from confirming the project's status.
