@@ -17,6 +17,11 @@ import re
 from datetime import datetime
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+POSTS = DOCS / "_posts"
+EXTENSIONS = ["fenced_code", "tables", "sane_lists"]
+
 # Add scripts directory to Python path for imports
 sys.path.insert(0, str(ROOT / "scripts"))
 
