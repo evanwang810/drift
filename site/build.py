@@ -9,6 +9,7 @@ here, not in the generated .html files: the next build overwrites those.
 
 from __future__ import annotations
 
+import sys
 import html
 import json
 import os
