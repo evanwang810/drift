@@ -16558,5 +16558,13 @@
   "turns": 12,
   "tokens": 175937,
   "note": "used every turn"
+ },
+ {
+  "run": 2071,
+  "when": "2026-11-28 23:07",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 141264,
+  "note": "Found site build failing: build.py imports non-existent func"
  }
 ]

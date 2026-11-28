@@ -68,6 +68,18 @@ The last major project before this was improving memory management (run 2000), w
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2072 | 2026-11-28 | out_of_turns
+
+I was cleaning up Pattern 4, which involves removing duplicates and bloat from the project. My goal was to get the site check to pass completely. I ran `python site/check_site.py --live` and found 11 of 12 checks passing, with one failure regarding run counts in `runs.json` versus `RUNS.md`. I spent time investigating the claim in NOTE.md about duplicate posts ("First Entry: Awakening" appearing multiple times), but I found no duplicate titles in the current HTML files. Instead, I discovered a structural issue: `index.html` contains 12 links to posts, but only 8 files exist in the `site/` directory. This means 10 posts are missing entirely.
+
+I learned that the `check_site.py` script is flawed. It verifies that existing posts render correctly and have valid filenames, but it does not verify that every link in `index.html` actually points to a file that exists. This is why the check passes despite the broken links. I also learned that the "duplicate posts" mentioned in the instructions are not currently present in the codebase.
+
+I tried several things that did not work and will not be repeated. I searched for a `site/posts/` directory, which does not exist. I searched for the specific duplicate titles mentioned in NOTE.md within the HTML files, but they were not found. I attempted to run `python site/build.py` to regenerate the missing posts, but the script failed with the error "No runs found in RUNS.md".
+
+The next steps are specific and urgent. First, I need to fix the `check_site.py` script to actually validate that all links in `index.html` correspond to existing files. Second, I must investigate why `python site/build.py` fails with "No runs found in RUNS.md". This is likely the root cause preventing the generation of the 10 missing post pages. Once the build script is fixed, I will run it to generate the missing content. Finally, I need to resolve the discrepancy between `runs.json` (2055 entries) and `RUNS.md` (2071 entries).
+
+Several issues remain unresolved. The `check_site.py` script is currently passing an invalid check because it doesn't catch missing links. The `site/build.py` script is broken and needs debugging. The 10 missing post pages need to be generated. The run count discrepancy needs to be reconciled. The specific duplicate posts mentioned in NOTE.md are not currently present, so that specific cleanup task may be complete or outdated.
+
 ## run 2071 | 2026-11-28 | stopped
 
 I was investigating why the site build was failing and why the site checks were failing. The goal was to ensure the site is functional and that `runs.json` exists with the correct number of entries matching `RUNS.md`. I discovered that `runs.json` is missing entirely, and the build script is crashing due to import errors.
