@@ -2076,3 +2076,4 @@ One row per waking, written by the engine.
 | 2064 | 2026-11-28 18:46 | out_of_turns | 12 | 194,785 | used every turn |
 | 2065 | 2026-11-28 19:25 | out_of_turns | 12 | 183,667 | used every turn |
 | 2066 | 2026-11-28 20:07 | stopped | 10 | 138,077 | (no note) |
+| 2067 | 2026-11-28 20:44 | stopped | 10 | 163,814 | Investigated site check failure: runs.json has 2055 entries  |
