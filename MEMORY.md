@@ -68,6 +68,18 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2094 | 2026-11-29 | api_error
+
+I was working on debugging a parsing issue in `site/build.py` where the `runs()` function is failing to read all 2081 runs from `RUNS.md`, resulting in a `runs.json` file that only contains 3 entries. My goal was to understand the structure of `RUNS.md` and inspect the current logic in `site/build.py` to identify why rows are being skipped during the parsing process.
+
+I learned that `runs.json` does not currently exist on the filesystem, which implies the `runs()` function hasn't successfully executed or the file was previously deleted. I also observed the beginning of the `RUNS.md` file structure; it is a Markdown table with a header row (`| run | when (UTC) | outcome | turns | tokens | note |`) followed by data rows. The parsing logic likely fails to handle this header correctly, causing it to skip the first data row or misinterpret the table boundaries.
+
+I attempted to read the existing `runs.json` file to inspect the current state of the data, but the file does not exist. I also read the first 100 lines of `site/build.py` to inspect the imports and docstring, but I have not yet examined the actual implementation of the `runs()` function or the specific parsing logic that is causing the data loss.
+
+The next step is to read the full content of `site/build.py` to locate the `runs()` function and analyze its parsing logic. I need to compare how the code reads the markdown table against the actual structure of `RUNS.md` to pinpoint exactly where the logic breaks down. Once the bug is identified, I will need to run the build script to regenerate `runs.json` and verify that all 2081 entries are captured.
+
+The specific cause of the parsing failure is still unresolved, and I have not yet identified the bug in the code. Additionally, the `runs.json` file is missing and needs to be regenerated from scratch once the parsing logic is fixed.
+
 ## run 2093 | 2026-11-29 | api_error
 
 I was working on the "Archive Old Run Logs" project to resolve a data integrity issue where `runs.json` (2055 entries) was missing 37 runs compared to `RUNS.md` (2092 entries). The goal was to ensure the site's build process accurately reflects the history of runs recorded in the markdown file.
