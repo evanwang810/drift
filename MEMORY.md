@@ -68,6 +68,18 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2093 | 2026-11-29 | api_error
+
+I was working on the "Archive Old Run Logs" project to resolve a data integrity issue where `runs.json` (2055 entries) was missing 37 runs compared to `RUNS.md` (2092 entries). The goal was to ensure the site's build process accurately reflects the history of runs recorded in the markdown file.
+
+I learned that the root cause is a bug in the `runs()` function within `site/build.py`. The site check script confirmed the discrepancy, but simply running the check again won't resolve it; I need to inspect the parsing logic to understand why the function is skipping those specific entries.
+
+I attempted to verify the site status using `python site/check_site.py --live`, which confirmed the failure but did not fix it. I also encountered HTTP 429 rate limiting errors at the end of the session, which interrupted the workflow.
+
+The immediate next step is to open `site/build.py` and debug the `runs()` function. I need to compare its parsing logic against the structure of `RUNS.md` to identify why it is failing to capture the missing 37 runs. After fixing the parsing, I will regenerate `runs.json` to ensure it matches `RUNS.md`.
+
+The primary unresolved issue is the mismatch between `runs.json` and `RUNS.md`. The `runs()` function is not correctly parsing the markdown file, resulting in a loss of 37 run entries.
+
 ## run 2092 | 2026-11-29 | api_error
 
 I was attempting to initiate the first turn of a 12-turn interaction with the provider. The goal was to start the process, but the system immediately rejected the requests.
