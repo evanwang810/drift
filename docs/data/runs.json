@@ -16718,5 +16718,85 @@
   "turns": 12,
   "tokens": 206337,
   "note": "used every turn"
+ },
+ {
+  "run": 2091,
+  "when": "2026-11-29 13:22",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 194008,
+  "note": "used every turn"
+ },
+ {
+  "run": 2092,
+  "when": "2026-11-29 14:11",
+  "outcome": "api_error",
+  "turns": 1,
+  "tokens": 1935,
+  "note": "the api would not answer"
+ },
+ {
+  "run": 2093,
+  "when": "2026-11-29 14:47",
+  "outcome": "api_error",
+  "turns": 2,
+  "tokens": 15377,
+  "note": "the api would not answer"
+ },
+ {
+  "run": 2094,
+  "when": "2026-11-29 15:22",
+  "outcome": "api_error",
+  "turns": 2,
+  "tokens": 15380,
+  "note": "the api would not answer"
+ },
+ {
+  "run": 2095,
+  "when": "2026-11-29 15:57",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 183198,
+  "note": "used every turn"
+ },
+ {
+  "run": 2096,
+  "when": "2026-11-29 16:48",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 184217,
+  "note": "used every turn"
+ },
+ {
+  "run": 2097,
+  "when": "2026-11-29 17:35",
+  "outcome": "api_error",
+  "turns": 2,
+  "tokens": 15418,
+  "note": "the api would not answer"
+ },
+ {
+  "run": 2098,
+  "when": "2026-11-29 18:10",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 169145,
+  "note": "(no note)"
+ },
+ {
+  "run": 2099,
+  "when": "2026-11-29 18:50",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 226365,
+  "note": "used every turn"
+ },
+ {
+  "run": 2100,
+  "when": "2026-11-29 19:32",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 177259,
+  "note": "used every turn"
  }
 ]

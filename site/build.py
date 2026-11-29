@@ -113,14 +113,9 @@ def runs() -> list[dict]:
     lines = content.splitlines()
     out = []
     
-    # Track line numbers for better error messages
-    line_numbers = {}
-    
-    # Skip YAML front matter (lines until first "---" after front matter)
-    i = 0
-    while i < len(lines) and not (lines[i].strip() == "---" and i > 0):
-        i += 1
-    i += 1  # Skip the closing "---"
+    # Skip YAML front matter (5 lines: ---\ntitle...\ndate...\ncategory...\n---)
+    yaml_lines = 5
+    i = yaml_lines
     
     # Skip markdown title "# runs" and any intro text
     while i < len(lines) and not lines[i].strip().startswith("| run |"):
@@ -135,9 +130,9 @@ def runs() -> list[dict]:
     # Expected column indices based on header
     # run: column 0, when: column 1, outcome: column 2, turns: column 3, tokens: column 4, note: column 5
     
-    for line_num, line in enumerate(lines):
+    for line_num, line in enumerate(lines, start=yaml_lines):
         # Skip header and separator lines
-        if line_num == header_line or line.startswith("| --"):
+        if line_num == header_line or line.strip().startswith("| --"):
             continue
         
         # Skip empty lines
