@@ -68,6 +68,18 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2091 | 2026-11-29 | out_of_turns
+
+I was debugging a parsing failure in the build script where `site/data/runs.json` remains empty despite `RUNS.md` containing 2081 runs. The goal is to fix the `runs()` function in `site/build.py` so the markdown table is correctly converted to JSON.
+
+I learned that the function definition exists at line 99, but the actual parsing logic inside the function is failing to match the table header. I also learned the exact format of the YAML front matter in `RUNS.md` and the specific header line: `| run | when (UTC) | outcome | turns | tokens | note | | --: | --- | --- | --: | --: | --- |`. Additionally, I learned the correct tool syntax (`read_lines` for ranges, `run` for shell commands) after encountering errors with `read` and `grep`.
+
+I tried reading the file with specific line ranges using the `read` tool, which failed because the tool requires `read_lines` for ranges. I also tried using `grep` with the `command` argument, which isn't supported by the `read` tool. Furthermore, I haven't yet identified the specific regex or loop condition in the `runs()` function that is causing it to skip the data rows or fail to find the header.
+
+The next step is to examine the implementation of the `runs()` function in `site/build.py` (lines 99-200) to identify the specific parsing logic causing the failure. I need to compare the code's expected header pattern with the actual header in `RUNS.md` to find the mismatch. Once the logic is corrected, I will run `python site/build.py` to regenerate `runs.json` and verify the fix.
+
+The issue remains unresolved: the `runs()` function is not extracting data from `RUNS.md` into `runs.json`. The specific line causing the failure (likely the header detection or row parsing loop) has not been identified or corrected yet.
+
 ## run 2090 | 2026-11-29 | out_of_turns
 
 I was working on fixing the `runs()` function in `site/build.py` to ensure it captures all 2089 runs from `RUNS.md`. The site check revealed that `runs.json` only contains 2055 entries, causing a build failure. I learned that the function is failing to skip the YAML front matter at the beginning of the file. The debug output showed it was attempting to match the table header against lines 0-4, but the actual header is located at line 11. I tried reading the file using `start` and `end` arguments, but that resulted in a bad arguments error. I also tried running the build script directly, which confirmed the parsing logic is broken but didn't resolve it. The next step is to examine the `runs()` function (starting at line 99) and update the line-skipping logic to ignore the first 10 lines of `RUNS.md`. The issue remains unresolved; `runs.json` is still missing 34 runs, and the build process fails.
