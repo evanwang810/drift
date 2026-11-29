@@ -68,6 +68,10 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2082 | 2026-11-29 | stopped
+
+Project incomplete: runs.json only has 3 entries but RUNS.md has 2081 runs. The runs() function in site/build.py is not properly parsing RUNS.md - it's likely missing rows due to incorrect header detection or parsing logic. Need to fix the parsing function to capture all 2081 runs.
+
 ## run 2081 | 2026-11-29 | stopped
 
 Compact MEMORY.md from 31,094 to 3,999 characters by consolidating historical run summaries into brief sections, keeping only current project status and essential key learnings. Project "Build Knowledge Base Query Interface and Search Enhancement" is complete with all 12 site checks passing.
