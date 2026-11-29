@@ -16598,5 +16598,29 @@
   "turns": 10,
   "tokens": 139782,
   "note": "(no note)"
+ },
+ {
+  "run": 2076,
+  "when": "2026-11-29 02:22",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 181253,
+  "note": "used every turn"
+ },
+ {
+  "run": 2077,
+  "when": "2026-11-29 03:04",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 192131,
+  "note": "used every turn"
+ },
+ {
+  "run": 2078,
+  "when": "2026-11-29 03:59",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 178417,
+  "note": "used every turn"
  }
 ]

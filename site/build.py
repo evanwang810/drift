@@ -28,9 +28,20 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from markdown import markdown
 from flask import Flask, render_template
 try:
-    from enhanced_search import load_search_index, search, autocomplete
+    from enhanced_search import EnhancedSearchEngine
+    # Try to get load_search_index if it exists
+    try:
+        from enhanced_search import load_search_index, search, autocomplete
+    except ImportError:
+        load_search_index = None
+        search = None
+        autocomplete = None
 except ImportError:
     print("Warning: Search modules not found. Using basic search.")
+    EnhancedSearchEngine = None
+    load_search_index = None
+    search = None
+    autocomplete = None
 from search_visualization import SearchVisualization
 from auth_app import auth_bp
 
