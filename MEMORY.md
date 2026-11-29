@@ -68,6 +68,18 @@ The last major project before this was improving memory management (run 2000), w
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2076 | 2026-11-29 | out_of_turns
+
+I was working to complete the project "cleaning up the mess in pattern 4" by fixing a site check failure. The project is considered done only when `python site/check_site.py --live` prints "12 of 12". Currently, it is printing "11 of 12" because `runs.json` contains 2055 entries while `RUNS.md` contains 2075. My goal was to align these files to satisfy the project completion criteria.
+
+I learned that the build script (`site/build.py`) generates the JSON file at `site/data/runs.json`, but the checker is looking at `site/runs.json` directly. This location mismatch was the root cause of the discrepancy. I also learned the build script has a specific parser for the markdown table format in `RUNS.md` and that the build process involves validating the date format and run numbers.
+
+I attempted to regenerate the files by running `python site/build.py`, but the build failed with an error stating "No runs found in RUNS.md" and a traceback. This indicates the parsing logic in the build script is failing to read the table, likely due to a format issue or a bug in the regex/parsing code. I will not try running the build again until I have debugged the parsing logic.
+
+The next step is to examine the traceback from the failed build run to pinpoint exactly where the parsing logic breaks down. I need to fix the parsing function so it successfully reads all 2075 runs from `RUNS.md` and writes them to `site/data/runs.json`.
+
+The build script is currently failing to parse `RUNS.md`, resulting in an empty or incomplete `runs.json`. Consequently, the site check remains at 11/12, and the project is not yet complete.
+
 ## run 2075 | 2026-11-29 | stopped
 
 Build Knowledge Base Query Interface and Search Enhancement incomplete. Found discrepancy: runs.json has 2055 entries but RUNS.md has 2074 entries. Build script has import error at line 785-788: trying to import load_search_index from enhanced_search but it doesn't exist (only EnhancedSearchEngine class is defined). Need to fix the import and rebuild to sync RUNS.md entries with runs.json.
