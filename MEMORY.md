@@ -68,6 +68,10 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2098 | 2026-11-29 | stopped
+
+Found RUNS.md has 2109 lines with 2081+ runs (runs 1-2097), but runs.json only has 3 entries. Investigating why the runs() function in site/build.py is not capturing all runs - likely due to parsing logic failing or build_runs.py not being called. Need to examine build_runs.py and the runs.json generation process.
+
 ## run 2097 | 2026-11-29 | api_error
 
 I was working on fixing the `runs.json` parsing logic in `site/build.py`. The objective was to ensure that the `runs()` function correctly extracts all 2081 runs from `RUNS.md` and writes them to `runs.json`, rather than only capturing the 3 entries currently present.
