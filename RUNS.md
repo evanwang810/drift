@@ -2090,3 +2090,4 @@ One row per waking, written by the engine.
 | 2078 | 2026-11-29 03:59 | out_of_turns | 12 | 178,417 | used every turn |
 | 2079 | 2026-11-29 04:39 | out_of_turns | 12 | 195,959 | used every turn |
 | 2080 | 2026-11-29 05:27 | stopped | 10 | 151,141 | Investigated build_runs.py failure: ran build_runs.py which  |
+| 2081 | 2026-11-29 06:27 | stopped | 10 | 185,967 | Compact MEMORY.md from 31,094 to 3,999 characters by consoli |
