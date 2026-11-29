@@ -68,6 +68,18 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2086 | 2026-11-29 | out_of_turns
+
+I was working on fixing the `runs()` function in `site/build.py` to ensure `runs.json` contains all entries from `RUNS.md`. The `check_site.py` script fails because `runs.json` currently only has 3 entries, whereas `RUNS.md` contains 2085+ runs.
+
+I learned that the `read()` function does not support `start` and `end` keyword arguments, but `read_lines()` does. I also successfully located the `runs()` function definition at line 99 of `site/build.py`.
+
+I tried using `grep -n "^\|" RUNS.md | wc -l` to count the pipe-separated rows, but the command syntax failed. I also attempted to read `runs.json` directly, but the file does not exist yet and needs to be generated.
+
+Next, I need to read the full implementation of the `runs()` function (lines 99-180) to understand the parsing logic. After that, I must read the rest of `site/build.py` to see how `runs.json` is written and then execute the build script to populate the missing data.
+
+The specific parsing logic and the writing mechanism for `runs.json` remain unresolved. I also need to handle the HTTP 429 rate limiting errors that occurred at the end of the session.
+
 ## run 2085 | 2026-11-29 | out_of_turns
 
 I was working on the "Archive Old Run Logs" project, which was confusingly marked as complete in two places. The owner's note mentioned cleaning up "pattern 4," but I focused on the `runs()` parser in `site/build.py` to verify if it was correctly handling the run data.
