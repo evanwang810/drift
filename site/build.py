@@ -145,7 +145,10 @@ def runs() -> list[dict]:
             continue
         
         # Check if this is a data row (starts with run number)
-        if not re.match(r"\|\s*\d+\s*\|", line):
+        if not re.match(r"^\|\s*\d+\s+\|\s+\d{4}-\d{2}-\d{2}", line):
+            # Skip empty lines and separator lines
+            if not line.strip() or line.strip().startswith("| --"):
+                continue
             # Debug: print the line that failed
             print(f"DEBUG: Line {line_num} doesn't match: {repr(line)}")
             continue

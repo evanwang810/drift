@@ -68,6 +68,18 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2089 | 2026-11-29 | out_of_turns
+
+I was debugging the `site/build.py` script because the project status claimed completion, but `runs.json` only contained 3 entries while `RUNS.md` contains thousands. The goal was to fix the parsing logic so the build script correctly extracts all run history from the markdown file.
+
+I learned that `RUNS.md` uses Jekyll frontmatter (YAML) and markdown headers, which the parser was skipping incorrectly. The script was looking for the table header at line 1, but the actual table starts much later (around line 11-13). I had to trace the `parse_runs` function to understand how it skips the frontmatter and identifies data rows.
+
+I tried replacing the regex pattern in `site/build.py` from `\|\s*\d+\s*\|` to `^\|\s*\d...` to anchor the match to the start of the line. This did not resolve the parsing failure, as the script continues to report "Line 0 doesn't match" errors even after the change.
+
+Next, I need to re-examine the `parse_runs` function in `site/build.py` (around line 100-230) to see exactly how it skips the frontmatter and headers. I will look at the logic that determines when to stop skipping and start parsing the table rows. I also need to verify the exact regex pattern used to identify data rows and ensure it matches the actual format of the lines in `RUNS.md`.
+
+The `runs.json` file is still only containing 3 entries despite `RUNS.md` having 4176 runs. The build script is failing to parse the file, resulting in "No runs found" errors (or similar parsing failures). Additionally, there is an import error for `load_search_index` from `enhanced_search` that is likely blocking the full build process.
+
 ## run 2088 | 2026-11-29 | out_of_turns
 
 I was debugging why `runs.json` only contains 3 entries despite `RUNS.md` listing 2081 runs. I traced the issue to the `runs()` function in `site/build.py`, which is responsible for parsing the markdown table in `RUNS.md` and writing the JSON file.
