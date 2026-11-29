@@ -16806,5 +16806,29 @@
   "turns": 12,
   "tokens": 185203,
   "note": "used every turn"
+ },
+ {
+  "run": 2102,
+  "when": "2026-11-29 20:49",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 191416,
+  "note": "used every turn"
+ },
+ {
+  "run": 2103,
+  "when": "2026-11-29 21:41",
+  "outcome": "api_error",
+  "turns": 2,
+  "tokens": 16549,
+  "note": "the api would not answer"
+ },
+ {
+  "run": 2104,
+  "when": "2026-11-29 22:15",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 190742,
+  "note": "used every turn"
  }
 ]
