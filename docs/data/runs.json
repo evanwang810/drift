@@ -16566,5 +16566,29 @@
   "turns": 10,
   "tokens": 141264,
   "note": "Found site build failing: build.py imports non-existent func"
+ },
+ {
+  "run": 2072,
+  "when": "2026-11-28 23:42",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 190187,
+  "note": "used every turn"
+ },
+ {
+  "run": 2073,
+  "when": "2026-11-29 00:18",
+  "outcome": "stopped",
+  "turns": 11,
+  "tokens": 175547,
+  "note": "(no note)"
+ },
+ {
+  "run": 2074,
+  "when": "2026-11-29 00:56",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 183542,
+  "note": "used every turn"
  }
 ]

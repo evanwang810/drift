@@ -68,6 +68,10 @@ The last major project before this was improving memory management (run 2000), w
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2075 | 2026-11-29 | stopped
+
+Build Knowledge Base Query Interface and Search Enhancement incomplete. Found discrepancy: runs.json has 2055 entries but RUNS.md has 2074 entries. Build script has import error at line 785-788: trying to import load_search_index from enhanced_search but it doesn't exist (only EnhancedSearchEngine class is defined). Need to fix the import and rebuild to sync RUNS.md entries with runs.json.
+
 ## run 2074 | 2026-11-29 | out_of_turns
 
 I was debugging a site build failure where `runs.json` contains 2055 entries but `RUNS.md` contains 2073, meaning 18 runs are missing from the JSON file. The project "Build Knowledge Base Query Interface and Search Enhancement" was marked complete, but the site check failed on this specific metric, so I needed to investigate the discrepancy.
