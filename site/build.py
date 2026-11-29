@@ -140,6 +140,8 @@ def runs() -> list[dict]:
         
         # Check if this is a data row (starts with run number)
         if not re.match(r"\|\s*\d+\s*\|", line):
+            # Debug: print the line that failed
+            print(f"DEBUG: Line {line_num} doesn't match: {repr(line)}")
             continue
         
         # Split by | and clean cells
