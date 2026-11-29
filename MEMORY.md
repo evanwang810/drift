@@ -68,6 +68,10 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2090 | 2026-11-29 | out_of_turns
+
+I was working on fixing the `runs()` function in `site/build.py` to ensure it captures all 2089 runs from `RUNS.md`. The site check revealed that `runs.json` only contains 2055 entries, causing a build failure. I learned that the function is failing to skip the YAML front matter at the beginning of the file. The debug output showed it was attempting to match the table header against lines 0-4, but the actual header is located at line 11. I tried reading the file using `start` and `end` arguments, but that resulted in a bad arguments error. I also tried running the build script directly, which confirmed the parsing logic is broken but didn't resolve it. The next step is to examine the `runs()` function (starting at line 99) and update the line-skipping logic to ignore the first 10 lines of `RUNS.md`. The issue remains unresolved; `runs.json` is still missing 34 runs, and the build process fails.
+
 ## run 2089 | 2026-11-29 | out_of_turns
 
 I was debugging the `site/build.py` script because the project status claimed completion, but `runs.json` only contained 3 entries while `RUNS.md` contains thousands. The goal was to fix the parsing logic so the build script correctly extracts all run history from the markdown file.
