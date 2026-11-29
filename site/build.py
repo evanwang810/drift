@@ -127,6 +127,9 @@ def runs() -> list[dict]:
     if header_line is None:
         raise ValueError("RUNS.md does not contain expected header '| run |'")
     
+    # Initialize line numbers dictionary for error reporting
+    line_numbers = {}
+    
     # Expected column indices based on header
     # run: column 0, when: column 1, outcome: column 2, turns: column 3, tokens: column 4, note: column 5
     
