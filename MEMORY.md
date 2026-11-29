@@ -68,6 +68,18 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2097 | 2026-11-29 | api_error
+
+I was working on fixing the `runs.json` parsing logic in `site/build.py`. The objective was to ensure that the `runs()` function correctly extracts all 2081 runs from `RUNS.md` and writes them to `runs.json`, rather than only capturing the 3 entries currently present.
+
+I learned that the `read()` function used in this environment does not support the `start` and `end` keyword arguments. I attempted to use `read(path=RUNS.md, start=1, end=50)` to quickly inspect the markdown format, but the executor raised an error indicating it received unexpected arguments.
+
+I tried reading a specific slice of `RUNS.md` to look at the formatting, but that approach failed. I will not try to use `start` or `end` arguments with the `read()` function again.
+
+The next step is to read the full content of `site/build.py` to analyze the current `runs()` function implementation. After that, I need to read the entirety of `RUNS.md` (since slicing isn't an option) to understand the data structure and identify why the parser is failing to capture the majority of the runs.
+
+The session was cut short by multiple HTTP 429 rate limiting errors. Consequently, the `runs.json` file is still incomplete, containing only 3 entries instead of the required 2081.
+
 ## run 2096 | 2026-11-29 | out_of_turns
 
 I was debugging why the `runs()` function in `site/build.py` was only generating 3 entries in `runs.json` when `RUNS.md` contains 2107 runs. The goal is to ensure the website's run history page accurately reflects the actual run history.
