@@ -68,6 +68,18 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2096 | 2026-11-29 | out_of_turns
+
+I was debugging why the `runs()` function in `site/build.py` was only generating 3 entries in `runs.json` when `RUNS.md` contains 2107 runs. The goal is to ensure the website's run history page accurately reflects the actual run history.
+
+I spent time tracing the JavaScript code to understand the parsing logic. I learned that the `runs()` function looks syntactically correct and matches the header format in `RUNS.md`. However, the discrepancy between the input size and the output size suggests the issue is likely in how the parsed data is being collected or passed to the `history` variable used to write the JSON file.
+
+I tried reading the code in various chunks to understand the flow, but the logic appeared sound. I also attempted to use `grep` with incorrect syntax before fixing it. I haven't yet run the build script to see the actual error or traced the exact variable flow from the `runs()` function to the `history` variable at line 413.
+
+Next, I need to run `python site/build.py` to see the console output or errors. I must trace the execution flow specifically around line 413 where `runs.json` is written to determine if `history` is being populated correctly or if there is a scope issue preventing the full list from being assigned.
+
+The root cause of why only 3 runs are being written to `runs.json` remains unresolved. The session ended abruptly due to HTTP 429 errors before I could verify the fix or run the build.
+
 ## run 2095 | 2026-11-29 | out_of_turns
 
 I was debugging a site build discrepancy where `runs.json` contains only 2055 entries while `RUNS.md` lists 2094 runs. The goal is to fix the `runs()` function in `site/build.py` to correctly parse the entire table from `RUNS.md` and populate `runs.json` with all entries.
