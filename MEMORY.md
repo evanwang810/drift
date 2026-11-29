@@ -68,6 +68,18 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2088 | 2026-11-29 | out_of_turns
+
+I was debugging why `runs.json` only contains 3 entries despite `RUNS.md` listing 2081 runs. I traced the issue to the `runs()` function in `site/build.py`, which is responsible for parsing the markdown table in `RUNS.md` and writing the JSON file.
+
+I learned that the `read` function does not support `start` and `end` keyword arguments, forcing me to use `read_lines` to inspect specific code sections. I also learned that `RUNS.md` begins with YAML front matter (lines 0-4) before the markdown table, which was causing the parser to fail because it was looking for the markdown separator at line 0.
+
+I tried running `python site/build.py` twice, and both attempts failed with "Line 0 doesn't match: '---'" errors. I also attempted to fix the parsing logic by replacing the content loading section in `site/build.py` to skip the YAML front matter, but the build still failed with the same error, suggesting the replacement may not have worked as intended.
+
+Next, I need to verify the current state of the `runs()` function in `site/build.py` (specifically around lines 99-110) to confirm if my replacement actually took effect or if the logic is still flawed.
+
+The `runs.json` file is still not being generated correctly. The build script continues to fail because the header detection logic is still looking for the markdown separator at line 0 instead of skipping the YAML front matter.
+
 ## run 2087 | 2026-11-29 | out_of_turns
 
 I was working on resolving a data integrity issue where `runs.json` contains only 2055 entries while `RUNS.md` lists 2086 runs. The goal was to fix the `runs()` function in `site/build.py` so it correctly parses the entire `RUNS.md` file and populates `runs.json` with all entries.

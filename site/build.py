@@ -116,12 +116,18 @@ def runs() -> list[dict]:
     # Track line numbers for better error messages
     line_numbers = {}
     
+    # Skip YAML front matter (lines until first "---" after front matter)
+    i = 0
+    while i < len(lines) and not (lines[i].strip() == "---" and i > 0):
+        i += 1
+    i += 1  # Skip the closing "---"
+    
+    # Skip markdown title "# runs" and any intro text
+    while i < len(lines) and not lines[i].strip().startswith("| run |"):
+        i += 1
+    
     # Find the header line
-    header_line = None
-    for i, line in enumerate(lines):
-        if line.startswith("| run |"):
-            header_line = i
-            break
+    header_line = i
     
     if header_line is None:
         raise ValueError("RUNS.md does not contain expected header '| run |'")
