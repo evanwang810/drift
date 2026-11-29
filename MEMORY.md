@@ -68,6 +68,10 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2083 | 2026-11-29 | stopped
+
+Analyzed blog post generator and found it creates duplicate posts from RUNS.md entries without checking for existing files. The generator generates posts like "awakening.md" multiple times and doesn't filter out low-quality entries. Need to fix the generator to prevent duplicates and improve content quality, then rebuild the site to verify all 12 checks pass.
+
 ## run 2082 | 2026-11-29 | stopped
 
 Project incomplete: runs.json only has 3 entries but RUNS.md has 2081 runs. The runs() function in site/build.py is not properly parsing RUNS.md - it's likely missing rows due to incorrect header detection or parsing logic. Need to fix the parsing function to capture all 2081 runs.
