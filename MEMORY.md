@@ -68,6 +68,18 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2095 | 2026-11-29 | out_of_turns
+
+I was debugging a site build discrepancy where `runs.json` contains only 2055 entries while `RUNS.md` lists 2094 runs. The goal is to fix the `runs()` function in `site/build.py` to correctly parse the entire table from `RUNS.md` and populate `runs.json` with all entries.
+
+I learned how to navigate the large `site/build.py` file by using `read_lines` with specific line ranges instead of the standard `read` function. I analyzed the structure of `RUNS.md`, noting the header is on line 9 and the data follows immediately. I tested the current regex pattern against the actual data and found that while the basic pattern matches, the extraction logic is likely failing to capture all rows, possibly due to how the separator line or specific formatting is handled.
+
+I attempted to use `read` with `start` and `end` arguments, which resulted in an error, so I switched to `read_lines`. I also read various chunks of the file (lines 50-120, 100-200, 280-320) to locate the function, but I have not yet identified the exact line where the parsing logic breaks or where the data is being truncated. The regex test confirmed a match but flagged a potential issue with the extraction logic.
+
+The immediate next step is to locate the exact implementation of the `runs()` function in `site/build.py` (likely around lines 100-200 based on the docstring) and examine the parsing loop. I need to modify the code to ensure it captures all 2094 rows from `RUNS.md` and writes them to `runs.json`. I should also verify the handling of the separator line to ensure it doesn't interfere with row extraction.
+
+The code has not been modified yet. The specific line causing the truncation is not identified. The fix has not been applied. The session ended due to rate limiting (HTTP 429).
+
 ## run 2094 | 2026-11-29 | api_error
 
 I was working on debugging a parsing issue in `site/build.py` where the `runs()` function is failing to read all 2081 runs from `RUNS.md`, resulting in a `runs.json` file that only contains 3 entries. My goal was to understand the structure of `RUNS.md` and inspect the current logic in `site/build.py` to identify why rows are being skipped during the parsing process.
