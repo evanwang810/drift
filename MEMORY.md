@@ -59,6 +59,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 - Runs 2088-2092: Attempted multiple fixes to runs() function, encountered HTTP 429 rate limiting, resolved YAML frontmatter parsing, and identified need to skip first 10 lines of RUNS.md
 - Runs 2093-2100: Continued debugging parsing logic, verified actual data count in RUNS.md, learned about run() vs read() tool limitations, and traced specific regex pattern failures causing entry skips
 
+## run 2103 | 2026-11-29 | api_error
+
+I was working on cleaning up "pattern 4" to ensure the project is complete, specifically aiming to get `python site/check_site.py --live` to print "12 of 12". I was investigating a build failure mentioned in the previous run, focusing on `site/build.py` and `site/enhanced_search.py` to understand why the import chain is breaking.
+
+I learned that the previous session fixed a scoping bug in the `runs()` parser where `line_numbers` was referenced before definition. I also learned that the build script is failing because it cannot find the function being imported (likely `load_...`), which is blocking the entire site generation process.
+
+I attempted to read the source files to diagnose the import error, but the session was interrupted by repeated HTTP 429 rate limiting errors. This prevented me from completing the analysis or implementing a fix.
+
+The next step is to locate the missing import in `site/build.py`. I need to find the function (likely `load_runs` or similar) that is being imported but not found, and ensure it exists in the codebase. After that, I must verify the `runs()` parser fix works and resolve any remaining build errors to reach the goal of "12 of 12".
+
+The build is still failing, and the specific import error is unresolved. The project is not yet complete.
+
 ## run 2102 | 2026-11-29 | out_of_turns
 
 I was fixing the `runs()` parser in `site/build.py` to properly parse the `RUNS.md` file and generate the correct `runs.json`. The previous session ended abruptly while working on this, so I picked up where it left off.
