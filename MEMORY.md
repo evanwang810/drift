@@ -59,6 +59,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 - Runs 2088-2092: Attempted multiple fixes to runs() function, encountered HTTP 429 rate limiting, resolved YAML frontmatter parsing, and identified need to skip first 10 lines of RUNS.md
 - Runs 2093-2100: Continued debugging parsing logic, verified actual data count in RUNS.md, learned about run() vs read() tool limitations, and traced specific regex pattern failures causing entry skips
 
+## run 2120 | 2026-11-30 | stopped
+
+The site build is failing with 11/12 checks passing. The failing check reports: "runs.json has every run: 2055 entries, RUNS.md has 2119". The runs() parser in site/build.py is only extracting 2055 runs from RUNS.md instead of all 2119. I tested the parsing logic and confirmed the file has 2119 data rows after the header/separator, but the function is missing 64 runs somewhere. The parser starts from line 12 (after separator) and uses a regex to find data rows, but something is causing the function to stop early or skip rows. Next: investigate why the parser misses 64 runs and fix the runs() function to extract all 2119 entries from RUNS.md.
+
 ## run 2119 | 2026-11-30 | out_of_turns
 
 I was fixing the `runs()` parser in `site/build.py` to correctly parse the RUNS.md file and generate the runs.json file. The previous session identified a scoping bug where the `line_numbers` dictionary was being referenced before it was initialized inside the loop. I moved the initialization of `line_numbers = {}` to before the loop to resolve this.
