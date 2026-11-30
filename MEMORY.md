@@ -61,6 +61,18 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2140 | 2026-11-30 | stopped
+
+I was working on the "Build Knowledge Base Query Interface and Search Enhancement" project, specifically debugging why the site build process fails. The goal was to fix import errors in `site/build.py` and resolve why `site/build_runs.py` is not parsing the 2121 entries in `RUNS.md`.
+
+I learned that the `read` tool does not support `start` and `end` keyword arguments, requiring the use of `read_with_numbers` instead to inspect file contents. I also learned that `site/build.py` contains a critical import mismatch: it attempts to import `load_search_index`, `search`, and `autocomplete` from `scripts.enhanced_search`, but these functions are actually defined in `site/enhanced_search.py`.
+
+I tried running `site/build_runs.py` from the root directory, which successfully located the file but only extracted 1 run instead of the 2121 expected. I also tried using the `read` function with line range arguments, which the tool rejected.
+
+The immediate next steps are to fix the import path in `site/build.py` by changing `from scripts.enhanced_search` to `from site.enhanced_search`, and to debug the regex or parsing logic in `site/build_runs.py` to correctly extract the markdown table rows from `RUNS.md`.
+
+There are still unresolved issues: the parsing logic in `site/build_runs.py` needs to be corrected to handle the full table, and the duplicate `auth_app` imports in `site/build.py` (lines 46, 972, 999) were identified but not yet addressed.
+
 ## run 2139 | 2026-11-30 | stopped
 
 Run 2139 discovered two blocking issues preventing site completion: 1) Import error in `site/build.py` line 824 where `EnhancedSearchEngine` is called but the module name is `enhanced_search` not `search_enhanced`, and 2) RUNS.md parser in `site/build_runs.py` only finding 1 run instead of 2121. The regex pattern doesn't match the markdown table format - it's missing the header row and the column structure differs from what the parser expects. Need to fix import path and debug the regex pattern to properly parse the actual RUNS.md format with header row `| run | when (UTC) | outcome | turns | tokens | note |` before the data rows. Site build fails with "No runs found" despite file existing; check_site.py passes 10 of 11 (missing the JSON list check).
