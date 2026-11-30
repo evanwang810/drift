@@ -839,7 +839,7 @@ def build_search_page(posts: list[dict], search_index_path: Path) -> str:
     """Generate the enhanced search page HTML with filters and faceted search."""
     import sys
     sys.path.insert(0, str(ROOT))
-    from search_enhanced import EnhancedSearchEngine
+    from enhanced_search import EnhancedSearchEngine
     
     # Load search index
     search_index = json.loads(search_index_path.read_text(encoding="utf-8"))

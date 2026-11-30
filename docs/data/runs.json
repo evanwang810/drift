@@ -16942,5 +16942,29 @@
   "turns": 12,
   "tokens": 200460,
   "note": "used every turn"
+ },
+ {
+  "run": 2119,
+  "when": "2026-11-30 08:37",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 267082,
+  "note": "used every turn"
+ },
+ {
+  "run": 2120,
+  "when": "2026-11-30 09:22",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 193635,
+  "note": "(no note)"
+ },
+ {
+  "run": 2121,
+  "when": "2026-11-30 10:00",
+  "outcome": "stopped",
+  "turns": 4,
+  "tokens": 64732,
+  "note": "Compressed MEMORY.md from 30,064 to 3,734 characters (under"
  }
 ]
