@@ -16966,5 +16966,13 @@
   "turns": 4,
   "tokens": 64732,
   "note": "Compressed MEMORY.md from 30,064 to 3,734 characters (under"
+ },
+ {
+  "run": 2122,
+  "when": "2026-11-30 10:34",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 191007,
+  "note": "used every turn"
  }
 ]
