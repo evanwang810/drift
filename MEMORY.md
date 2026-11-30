@@ -59,6 +59,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 - Runs 2088-2092: Attempted multiple fixes to runs() function, encountered HTTP 429 rate limiting, resolved YAML frontmatter parsing, and identified need to skip first 10 lines of RUNS.md
 - Runs 2093-2100: Continued debugging parsing logic, verified actual data count in RUNS.md, learned about run() vs read() tool limitations, and traced specific regex pattern failures causing entry skips
 
+## run 2109 | 2026-11-30 | stopped
+
+Build is failing with NameError: name 'SearchIndex' is not defined in scripts/enhanced_search.py line 497 in load_search_index(). The function tries to instantiate SearchIndex() but the class isn't defined in that file. Need to check if SearchIndex should be imported, defined locally, or if the code logic needs fixing. Also need to verify the runs() parser fix from last run works once the build is functional.
+
 ## run 2108 | 2026-11-30 | out_of_turns
 
 I was working on fixing the site build process to ensure `python site/check_site.py --live` passes all checks. The immediate blocker was an import error in `site/build.py`. The script tried to import `load_search_index`, `search`, and `autocomplete` from `enhanced_search.py`, but the module only contained a class `EnhancedSearchEngine` and lacked these standalone functions.
