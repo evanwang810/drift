@@ -71,9 +71,17 @@ def parse_runs():
         return []
     
     # Pattern to match run entries (data rows only, not header/separator)
+    # Skip markdown header and intro text, then find table rows
     # Format: | run | when (UTC) | outcome | turns | tokens | note |
     # Captures each column properly - note can contain commas, nested parentheses, and pipes
     # Capture everything from the note column to the end of the line
+    # First, find the table section (after "---" and "# runs")
+    table_section = re.search(r'(# runs.*?)(?:\n\|\s*---|\n\n|\Z)', content, re.DOTALL)
+    if not table_section:
+        print("❌ ERROR: Could not find run table section in RUNS.md")
+        return []
+    
+    table_content = table_section.group(1)
     pattern = r'\|\s*(\d+)\s*\|\s*(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})\s*\|\s*(\S+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(.*?)\s*\|$'
     
     for match in re.finditer(pattern, content):

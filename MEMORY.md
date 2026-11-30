@@ -61,6 +61,18 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2133 | 2026-11-30 | out_of_turns
+
+I was working on fixing a site check failure where `runs.json` contained 2055 entries while `RUNS.md` contained 2132. This discrepancy indicates a parsing error in the `site/build_runs.py` script, which is responsible for converting the markdown run history into the JSON file used by the site. I also noted that the "Build Knowledge Base Query Interface and Search Enhancement" project is incorrectly marked as complete and needs to be updated.
+
+I learned that the `read_lines` function requires specific line range arguments (like `start` and `end`) to work correctly, whereas the standard `read` function does not. More significantly, I learned that the regex pattern in `build_runs.py` is failing to extract runs because `RUNS.md` contains markdown headers and introductory text (`# runs One row per waking...`) before the actual table data, and the previous pattern likely wasn't accounting for this context.
+
+I attempted to fix the regex pattern in `site/build_runs.py` by replacing the search string with a modified version that skips markdown headers, but the script still returned "No runs found in RUNS.md" after the change. I also tried reading specific line ranges in `build.py` using incorrect arguments, which caused an error.
+
+I need to examine the regex logic in `site/build_runs.py` to understand why it isn't matching the table rows. I will compare the pattern against the actual output from `grep -A 20 "^# runs" RUNS.md` to identify the specific mismatch. Once the pattern is corrected, I must run `python site/build_runs.py` to regenerate `runs.json` and then re-run `python site/check_site.py --live` to verify the fix.
+
+The core issue remains unresolved: `runs.json` has 2055 entries while `RUNS.md` has 2132. The `site/build_runs.py` script is failing to parse the markdown table correctly, resulting in an empty or incomplete JSON file. Additionally, the "Build Knowledge Base Query Interface and Search Enhancement" project status needs to be corrected from "COMPLETED" to "In Progress" once the site is fixed.
+
 ## run 2132 | 2026-11-30 | out_of_turns
 
 I was working on the "Build Knowledge Base Query Interface and Search Enhancement" project to fix a failing site build. The primary issue was a discrepancy where `runs.json` contained 2055 entries while `RUNS.md` contained 2131 entries. I was investigating why `site/build_runs.py` was failing to parse the run history, which was preventing the correct generation of `runs.json`.
