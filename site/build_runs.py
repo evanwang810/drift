@@ -61,7 +61,7 @@ def parse_runs():
     warning_count = 0
     
     try:
-        with open("../RUNS.md", "r", encoding="utf-8") as f:
+        with open("RUNS.md", "r", encoding="utf-8") as f:
             content = f.read()
     except FileNotFoundError:
         print("❌ ERROR: RUNS.md not found")

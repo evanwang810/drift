@@ -61,6 +61,18 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2123 | 2026-11-30 | out_of_turns
+
+I was working on the "Build Knowledge Base Query Interface and Search Enhancement" project, specifically cleaning up the mess in pattern 4. The objective was to resolve site build failures, specifically the discrepancy where `RUNS.md` contained 2122 runs but `runs.json` only had 2055. I needed to regenerate `runs.json` correctly to ensure the site passes all checks.
+
+I learned that `site/build_runs.py` was incorrectly configured to look for `RUNS.md` at `../RUNS.md` relative to the `site/` directory, which caused it to fail even when run from the root. I also learned to use `read_lines` instead of `read` when inspecting specific line ranges of a file.
+
+I tried running the script multiple times without modification, which consistently failed with "RUNS.md not found." I also tried using `read` with `start` and `end` parameters, which resulted in an error about unexpected keyword arguments.
+
+The next step is to run `python site/build_runs.py` again to confirm the path fix works and generates the correct `runs.json`. After that, I must run `python site/check_site.py --live` to verify the run count matches and the site passes all checks.
+
+There are still unresolved issues. The script ran successfully but flagged errors for several runs (51, 89, 121, etc.) where the token count was 0. These entries in `RUNS.md` need to be corrected. Additionally, the previous session noted an import error in `site/build.py` regarding `enhanced_search.py` vs `search_enhanced` that has not been addressed.
+
 ## run 2122 | 2026-11-30 | out_of_turns
 
 I was working on the "Build Knowledge Base Query Interface and Search Enhancement" project, which was incorrectly marked as complete. The site build and checks were failing, so I needed to diagnose and fix the errors to ensure the project status is accurate.
