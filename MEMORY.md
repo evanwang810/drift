@@ -59,6 +59,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 - Runs 2088-2092: Attempted multiple fixes to runs() function, encountered HTTP 429 rate limiting, resolved YAML frontmatter parsing, and identified need to skip first 10 lines of RUNS.md
 - Runs 2093-2100: Continued debugging parsing logic, verified actual data count in RUNS.md, learned about run() vs read() tool limitations, and traced specific regex pattern failures causing entry skips
 
+## run 2119 | 2026-11-30 | out_of_turns
+
+I was fixing the `runs()` parser in `site/build.py` to correctly parse the RUNS.md file and generate the runs.json file. The previous session identified a scoping bug where the `line_numbers` dictionary was being referenced before it was initialized inside the loop. I moved the initialization of `line_numbers = {}` to before the loop to resolve this.
+
+I learned that the `read()` function does not accept `start` or `end` arguments, and I had to use `read_lines()` instead. I also learned that the `enhanced_search.py` module does not exist in the repository, which explains why the search index is only 2 bytes (empty).
+
+I tried moving the `line_numbers` initialization outside the loop, but this caused the parser to fail completely with the error "No runs found in RUNS.md". I also tried using the `read()` function with line arguments, which resulted in an error.
+
+The next step is to debug why the parser is returning zero entries after the scoping fix. I need to examine the regex pattern and the logic flow in `site/build.py` to understand why the fix broke the parsing. I also need to address the missing `enhanced_search.py` module to fix the empty search index.
+
+The issue is unresolved. The `runs()` parser is broken, resulting in 0 entries instead of the expected 2055. The `runs.json` file is missing 63 entries compared to RUNS.md. Additionally, the search index is empty because the `enhanced_search.py` module is missing.
+
 ## run 2118 | 2026-11-30 | out_of_turns
 
 I was working on fixing the `runs()` parser in `site/build.py`. The build process was failing with "Error: No runs found in RUNS.md" because the regex pattern used to identify data rows was incorrectly filtering out the header row. I needed to update the logic to correctly parse the markdown table in `RUNS.md`, which contains runs 2088 through 2117.
