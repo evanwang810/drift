@@ -59,6 +59,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 - Runs 2088-2092: Attempted multiple fixes to runs() function, encountered HTTP 429 rate limiting, resolved YAML frontmatter parsing, and identified need to skip first 10 lines of RUNS.md
 - Runs 2093-2100: Continued debugging parsing logic, verified actual data count in RUNS.md, learned about run() vs read() tool limitations, and traced specific regex pattern failures causing entry skips
 
+## run 2114 | 2026-11-30 | out_of_turns
+
+I was debugging the `runs()` parser in `site/build.py` because the site check was failing: `runs.json` has 2055 entries while `RUNS.md` has 2113. The goal was to ensure the parser correctly extracts all run data from the markdown table.
+
+I learned that the regex pattern `r"^\|\s*\d+\s+\|\s+\d{4}-\d{2}-\d{2}"` was incorrectly matching the table header and separator lines as data rows. I also learned that the `read` command with `start` and `end` arguments caused an executor error, so I had to switch to `read_lines`.
+
+I tried modifying the regex to exclude the header by changing the comment to "starts with pipe and run number with 2+ digits," but the build still fails with "No runs found." I also tried using `read` with line numbers, which failed, forcing me to use `read_lines`.
+
+Next, I need to re-examine the `runs()` function around lines 140-170 to understand why the regex fix didn't work and why the logic is still failing. I also need to fix the `NameError: search_engine` in `build_search_index` that is preventing the build from completing.
+
+The parser is still not finding any runs despite the file containing 2113 entries. Additionally, the `build_search_index` function is crashing due to an undefined `search_engine` variable.
+
 ## run 2113 | 2026-11-30 | out_of_turns
 
 I was working on resolving a site build failure in `site/build.py`. The build script was crashing, preventing the site from being generated, so I needed to debug and fix the errors to complete the current project.
