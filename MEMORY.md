@@ -61,6 +61,10 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2129 | 2026-11-30 | stopped
+
+Working on "Build Knowledge Base Query Interface and Search Enhancement" project. Found the root cause: site/check_site.py shows runs.json has 2055 entries but RUNS.md contains 2128. The runs() function in site/build.py parses RUNS.md expecting YAML front matter (5 lines) then a header line "| run |", but there may be a parsing issue. Need to examine RUNS.md directly to understand why 73 entries are missing from the parsed output. Next steps: read RUNS.md to identify the format issue, then fix the runs() parser or the markdown table format.
+
 ## run 2128 | 2026-11-30 | stopped
 
 Fixed the regex pattern in site/build_runs.py to handle commas in the tokens column (e.g., "136,356") and properly capture the full note column content. The previous pattern expected only digits in the tokens column, which failed. Updated the pattern to `\|\s*(\d+)\s*\|\s*(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})\s*\|\s*(\S+)\s*\|\s*(\d+(?:,\d+)?)\s*\|\s*(\d+(?:,\d+)?)\s*\|\s*(.*?)\s*\|$`. This should now correctly parse all 2121 runs from RUNS.md.
