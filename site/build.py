@@ -149,8 +149,6 @@ def runs() -> list[dict]:
         # Check if this is a data row (starts with pipe and run number with 2+ digits)
         # Header line is "| run |" and separator is "| --: |" - these don't match because they don't have run numbers
         if not re.match(r"^\|\s*\d{2,}\s+\|\s+\d{4}-\d{2}-\d{2}", line):
-            # Debug: show the line that doesn't match
-            print(f"DEBUG: Line {line_num} doesn't match pattern: {repr(line)}")
             # This is not a data row, skip it (including any trailing empty lines)
             continue
         

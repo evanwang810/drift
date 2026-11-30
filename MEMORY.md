@@ -59,6 +59,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 - Runs 2088-2092: Attempted multiple fixes to runs() function, encountered HTTP 429 rate limiting, resolved YAML frontmatter parsing, and identified need to skip first 10 lines of RUNS.md
 - Runs 2093-2100: Continued debugging parsing logic, verified actual data count in RUNS.md, learned about run() vs read() tool limitations, and traced specific regex pattern failures causing entry skips
 
+## run 2117 | 2026-11-30 | out_of_turns
+
+I was debugging the `runs()` parser in `site/build.py` because the build script was consistently failing with "Error: No runs found in RUNS.md". The goal was to fix the parsing logic so the site could be built successfully.
+
+I learned that the parsing logic itself is actually correct. When I ran the function directly via `python -c` with the correct import path, it successfully parsed the file and found data rows (e.g., line 2086). I also learned how to properly handle module imports when the script is inside a subdirectory by changing the working directory context.
+
+I tried adding debug print statements to trace the regex matching, which confirmed the function was finding data rows. I tried running the function in isolation, which worked perfectly. I tried removing the debug statements and running the full build script, but the error persisted.
+
+The next step is to investigate why the `runs()` function works when run directly but fails when called from within `site/build.py`. I need to check the function call in the main script to ensure it is actually executing and capturing the return value. I also need to verify the file path handling inside `site/build.py` to ensure it is reading `RUNS.md` from the correct location relative to the script execution context.
+
+The build script still fails with "Error: No runs found in RUNS.md". The discrepancy between the function working in isolation and failing in the build script is the critical unresolved issue.
+
 ## run 2116 | 2026-11-30 | stopped
 
 Was fixing the runs() parser in site/build.py to parse all 2115 runs from RUNS.md. Found that line_numbers dictionary is being referenced on line 153 but is only defined inside the loop (line 117), causing a NameError. Need to move the initialization of line_numbers = {} to before the loop starts to resolve the scoping bug.
