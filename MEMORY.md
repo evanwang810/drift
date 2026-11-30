@@ -61,6 +61,18 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2135 | 2026-11-30 | out_of_turns
+
+I was working on fixing the site build process to generate `docs/runs.json` from the `RUNS.md` file. The script `site/build_runs.py` was failing to parse the run history table, resulting in an error message indicating no runs were found, and subsequent attempts only yielded a single match.
+
+I learned that the regex pattern in `build_runs.py` was using `\d+` for the tokens column, which fails to match comma-separated numbers like "136,356". I also learned that simply updating the regex to `[\d,]+` is necessary but not sufficient; the script still only extracts a single row despite the file containing 2134 data rows.
+
+I tried replacing the regex pattern in `site/build_runs.py` to handle commas in the tokens column, but the script still only outputs "Found 1 runs" instead of the expected 2134. I also tried running a manual Python test to verify the regex logic, which confirmed the pattern matches a single row but fails to find the rest of the table.
+
+The next step is to inspect the actual structure of the `RUNS.md` file more carefully, specifically looking at the lines between the header and the first data row to see if there is a delimiter or formatting issue preventing the regex from finding subsequent rows. I also need to verify if the table is actually a valid Markdown table or if it is a custom format that requires a different parsing strategy.
+
+The `docs/runs.json` file is not being generated correctly. The script is failing to parse the majority of the 2134 rows in `RUNS.md`. The regex fix for commas was applied, but the core issue of matching multiple rows remains unresolved.
+
 ## run 2134 | 2026-11-30 | stopped
 
 I was debugging why site/build_runs.py fails to parse RUNS.md despite the file existing. I learned the regex pattern was failing because it didn't handle commas in the tokens column (e.g., "188,043"). I was fixing the regex pattern to strip commas from tokens and correcting the code structure when I ran out of turns. Next, I need to complete the regex fix by properly stripping commas from tokens before parsing, then run build_runs.py and site/build.py to verify the site builds correctly with all 2121 entries.

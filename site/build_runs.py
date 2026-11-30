@@ -82,7 +82,7 @@ def parse_runs():
         return []
     
     table_content = table_section.group(1)
-    pattern = r'\|\s*(\d+)\s*\|\s*(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})\s*\|\s*(\S+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(.*?)\s*\|$'
+    pattern = r'\|\s*(\d+)\s*\|\s*(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})\s*\|\s*(\S+)\s*\|\s*(\d+)\s*\|\s*([\d,]+)\s*\|\s*(.*?)\s*\|$'
     
     for match in re.finditer(pattern, content):
         match_start = match.start()
@@ -93,7 +93,7 @@ def parse_runs():
             date_str = match.group(2).strip()
             outcome = match.group(3).strip()
             turns = int(match.group(4))
-            tokens = int(match.group(5))
+            tokens = int(match.group(5).replace(',', ''))
             note = match.group(6).strip()
             
             # Validate the entry
