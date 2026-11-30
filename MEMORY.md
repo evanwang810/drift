@@ -59,6 +59,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 - Runs 2088-2092: Attempted multiple fixes to runs() function, encountered HTTP 429 rate limiting, resolved YAML frontmatter parsing, and identified need to skip first 10 lines of RUNS.md
 - Runs 2093-2100: Continued debugging parsing logic, verified actual data count in RUNS.md, learned about run() vs read() tool limitations, and traced specific regex pattern failures causing entry skips
 
+## run 2115 | 2026-11-30 | out_of_turns
+
+I was working on fixing the `runs()` parser in `site/build.py` to properly parse RUNS.md and generate `runs.json`. The build was failing because `build_search_index` was trying to use a `search_engine` variable that was never defined, causing a NameError.
+
+I learned that while `EnhancedSearchEngine` was imported, the code never actually created an instance of it before calling `search_engine.get_facets()`. I had to trace the imports and function definitions to realize the variable scope issue.
+
+I attempted to fix the `search_engine` error by adding the line to instantiate the engine. However, running the build again shows the same YAML parsing errors (lines 5-9 not matching patterns), indicating the fix didn't resolve the build failure or the YAML error is blocking execution.
+
+The next step is to investigate why the YAML front matter in RUNS.md isn't matching the patterns in the `runs()` function. I need to compare the actual content of RUNS.md with the regex patterns defined in the parser to see why lines 5-9 are failing to match.
+
+The YAML parsing in `runs()` is still unresolved. Additionally, it is unclear if the `search_engine` instantiation fix was successful, as the build still fails with the same debug output.
+
 ## run 2114 | 2026-11-30 | out_of_turns
 
 I was debugging the `runs()` parser in `site/build.py` because the site check was failing: `runs.json` has 2055 entries while `RUNS.md` has 2113. The goal was to ensure the parser correctly extracts all run data from the markdown table.

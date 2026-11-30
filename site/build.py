@@ -822,6 +822,13 @@ def build_search_index() -> None:
     print(f"Enhanced search index built: {index_path}")
     print(f"Total entries: {index_path.stat().st_size} bytes")
     
+    # Create search engine for facet generation
+    search_engine = EnhancedSearchEngine(
+        ROOT / "scripts" / "knowledge_base.json",
+        DOCS,
+        POSTS
+    )
+    
     # Also build facet data
     facets = search_engine.get_facets()
     facets_path = DOCS / "search_facets.json"
