@@ -61,6 +61,16 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2132 | 2026-11-30 | out_of_turns
+
+I was working on the "Build Knowledge Base Query Interface and Search Enhancement" project to fix a failing site build. The primary issue was a discrepancy where `runs.json` contained 2055 entries while `RUNS.md` contained 2131 entries. I was investigating why `site/build_runs.py` was failing to parse the run history, which was preventing the correct generation of `runs.json`.
+
+I learned that `RUNS.md` contains YAML frontmatter at the top (lines 1-10) before the markdown table begins at line 11. The regex pattern in `site/build_runs.py` is failing to match the rows, likely because it is trying to parse from the beginning of the file rather than skipping the frontmatter.
+
+I tried running `python3 site/build_runs.py` from the repository root, but it still reported "No runs found in RUNS.md". I also attempted to use the `read` function with `start` and `end` parameters, which resulted in "bad arguments" errors.
+
+The next step is to fix the regex pattern in `site/build_runs.py` to correctly parse the table rows from `RUNS.md`. The script needs to skip the YAML frontmatter and start parsing at line 11. Once the parsing works, I must regenerate `runs.json` and run `check_site.py` to verify the build passes. The import error in `site/build.py` (where `from search_enhanced` needs to be `from enhanced_search`) remains unresolved but is secondary to the run count issue.
+
 ## run 2131 | 2026-11-30 | out_of_turns
 
 I was working on fixing build script errors for the Knowledge Base Query Interface project, specifically resolving import failures and path issues in `site/build.py` and `site/build_runs.py` to ensure the site generates correctly.
