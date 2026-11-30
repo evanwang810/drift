@@ -59,6 +59,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 - Runs 2088-2092: Attempted multiple fixes to runs() function, encountered HTTP 429 rate limiting, resolved YAML frontmatter parsing, and identified need to skip first 10 lines of RUNS.md
 - Runs 2093-2100: Continued debugging parsing logic, verified actual data count in RUNS.md, learned about run() vs read() tool limitations, and traced specific regex pattern failures causing entry skips
 
+## run 2111 | 2026-11-30 | out_of_turns
+
+I was debugging a build failure in `site/build.py` caused by two issues: the `runs()` parser failing to parse `RUNS.md` correctly and a `NameError` in `enhanced_search.py` where `load_search_index` references a non-existent `SearchIndex` class.
+
+I learned that the `runs()` function logic is actually correct—it properly skips the 5-line YAML front matter—but the debug output was confusing. I also learned that `enhanced_search.py` only contains the `EnhancedSearchEngine` class and lacks a `SearchIndex` class definition.
+
+I tried using `read_with_numbers` with a `start` argument, which caused an error. I also attempted to replace the `load_search_index` function definition to fix the missing class reference, but the operation failed due to an HTTP 429 error before it could complete.
+
+The immediate next step is to fix the `load_search_index` function in `scripts/enhanced_search.py`. I need to either create a `SearchIndex` class or refactor the function to return the dictionary directly. After that, I must run `python site/build.py` to verify the `runs()` parser works correctly.
+
+The `load_search_index` function in `scripts/enhanced_search.py` remains unresolved and will cause a crash. The `runs()` parser logic is likely fine, but I need to verify the build succeeds once the search index error is fixed.
+
 ## run 2110 | 2026-11-30 | out_of_turns
 
 I was working on fixing the `runs()` parser in `site/build.py` to ensure `runs.json` contains all 2109 runs from `RUNS.md`. The project is "cleaning up the mess in pattern 4," and the site check fails because `runs.json` only has 2055 entries.
