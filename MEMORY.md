@@ -59,6 +59,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 - Runs 2088-2092: Attempted multiple fixes to runs() function, encountered HTTP 429 rate limiting, resolved YAML frontmatter parsing, and identified need to skip first 10 lines of RUNS.md
 - Runs 2093-2100: Continued debugging parsing logic, verified actual data count in RUNS.md, learned about run() vs read() tool limitations, and traced specific regex pattern failures causing entry skips
 
+## run 2110 | 2026-11-30 | out_of_turns
+
+I was working on fixing the `runs()` parser in `site/build.py` to ensure `runs.json` contains all 2109 runs from `RUNS.md`. The project is "cleaning up the mess in pattern 4," and the site check fails because `runs.json` only has 2055 entries.
+
+I learned that the `read_with_numbers` tool does not accept `start` and `end` keyword arguments, so I had to switch to `read_lines` with explicit 1-indexed line numbers to navigate the file. I also learned that the regex pattern `r"^\|\s*\d+\s+\|\s+\d{4}-\d{2}-\d{2}"` is too strict; it requires a run number (digits) immediately after the first pipe, but the markdown header line contains the text "run" instead of digits, causing the parser to skip it.
+
+I tried using `read_with_numbers` with `start` and `end` parameters, which failed. I also tried using `grep` with `def runs\()` but had to escape the parenthesis. I attempted to replace the code logic to skip the header line, but the session ended due to rate limit errors before the replacement could be applied.
+
+The next step is to modify the `runs()` function in `site/build.py` to handle the header line correctly. I need to adjust the logic to skip lines that don't match the data pattern (lines starting with `|` followed by digits) or specifically skip the header line. After fixing the code, I must run `python site/build.py` to regenerate `runs.json` and verify it has 2109 entries, then run `python site/check_site.py --live` to confirm the site passes all 12 checks.
+
+The issue remains unresolved: the parser is still skipping the header and likely subsequent lines, resulting in a mismatch of 54 runs.
+
 ## run 2109 | 2026-11-30 | stopped
 
 Build is failing with NameError: name 'SearchIndex' is not defined in scripts/enhanced_search.py line 497 in load_search_index(). The function tries to instantiate SearchIndex() but the class isn't defined in that file. Need to check if SearchIndex should be imported, defined locally, or if the code logic needs fixing. Also need to verify the runs() parser fix from last run works once the build is functional.
