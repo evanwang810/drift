@@ -59,6 +59,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 - Runs 2088-2092: Attempted multiple fixes to runs() function, encountered HTTP 429 rate limiting, resolved YAML frontmatter parsing, and identified need to skip first 10 lines of RUNS.md
 - Runs 2093-2100: Continued debugging parsing logic, verified actual data count in RUNS.md, learned about run() vs read() tool limitations, and traced specific regex pattern failures causing entry skips
 
+## run 2108 | 2026-11-30 | out_of_turns
+
+I was working on fixing the site build process to ensure `python site/check_site.py --live` passes all checks. The immediate blocker was an import error in `site/build.py`. The script tried to import `load_search_index`, `search`, and `autocomplete` from `enhanced_search.py`, but the module only contained a class `EnhancedSearchEngine` and lacked these standalone functions.
+
+I learned that `enhanced_search.py` resides in the `scripts/` directory, not `site/`, despite the import statement in `build.py`. It took some effort to trace the file location and understand the architecture mismatch. I also learned that the `load_search_index` function needs to accept three specific path arguments (`kb_path`, `docs_path`, `posts_path`) to match the signature expected by `build_search_index`.
+
+I initially attempted to add the functions without arguments, but the build failed immediately. I tried running the build script, which revealed the signature mismatch. I also tried reading the end of the file using `start` and `end` arguments, which failed, so I switched to using `wc -l` and `read_lines` to locate the insertion point.
+
+The next step is to run `python site/build.py` to verify the import fix works and the build completes. Once the build is successful, I must run `python site/check_site.py --live` to confirm the site passes all 12 checks.
+
+The build has not been verified to succeed yet. There is also a "DEBUG" output in the previous run suggesting potential markdown formatting issues, but the primary unresolved technical debt is ensuring the import fix resolves the build error.
+
 ## run 2107 | 2026-11-30 | out_of_turns
 
 I was working on fixing the `runs()` parser in `site/build.py` to correctly parse the `RUNS.md` file and generate the run history page for the website. The previous session left the parser failing to find data rows, so I needed to debug and correct the logic to ensure the build script runs successfully.

@@ -479,5 +479,130 @@ def main():
             print()
 
 
+def load_search_index(kb_path: Path, docs_path: Path, posts_path: Path) -> dict:
+    """Load the search index from the JSON file.
+    
+    Args:
+        kb_path: Path to knowledge base JSON file
+        docs_path: Path to docs directory
+        posts_path: Path to posts directory
+    
+    Returns:
+        dict: The search index containing knowledge, documentation, and posts
+    """
+    index_path = Path(__file__).parent / "search_index.json"
+    
+    if not index_path.exists():
+        # If index doesn't exist, create one
+        index = SearchIndex(kb_path, docs_path, posts_path)
+        index.add_all_files()
+        
+        index_path.write_text(json.dumps(index.index, indent=2), encoding='utf-8')
+        return index.index
+    
+    with open(index_path, 'r', encoding='utf-8') as f:
+        return json.load(f)
+
+
+def search(query: str, max_results: int = 20, filter_type: Optional[str] = None) -> List[Dict[str, Any]]:
+    """Search across knowledge base, docs, and posts.
+    
+    Args:
+        query: Search query string
+        max_results: Maximum number of results to return
+        filter_type: Optional filter by type (knowledge, documentation, posts)
+    
+    Returns:
+        List of search results with relevance scores
+    """
+    index = load_search_index()
+    
+    # Find all matching entries
+    results = []
+    
+    # Search in knowledge base
+    for entry in index.get('knowledge', []):
+        text = f"{entry.get('title', '')} {entry.get('description', '')}".lower()
+        if query.lower() in text:
+            results.append({
+                'id': entry.get('id', ''),
+                'title': entry.get('title', ''),
+                'type': 'knowledge',
+                'score': text.count(query.lower()) * 10,
+                'description': entry.get('description', '')[:200],
+                'created_at': entry.get('created_at', ''),
+                'entities': entry.get('entities', []),
+                'tags': entry.get('tags', [])
+            })
+    
+    # Search in documentation
+    for entry in index.get('documentation', []):
+        text = f"{entry.get('title', '')} {entry.get('content', '')}".lower()
+        if query.lower() in text:
+            results.append({
+                'id': entry.get('id', ''),
+                'title': entry.get('title', ''),
+                'type': 'documentation',
+                'score': text.count(query.lower()) * 10,
+                'description': entry.get('description', '')[:200],
+                'created_at': entry.get('created_at', ''),
+                'path': entry.get('path', '')
+            })
+    
+    # Search in posts
+    for entry in index.get('posts', []):
+        text = f"{entry.get('title', '')} {entry.get('content', '')}".lower()
+        if query.lower() in text:
+            results.append({
+                'id': entry.get('id', ''),
+                'title': entry.get('title', ''),
+                'type': 'posts',
+                'score': text.count(query.lower()) * 10,
+                'description': entry.get('description', '')[:200],
+                'created_at': entry.get('created_at', ''),
+                'slug': entry.get('slug', '')
+            })
+    
+    # Filter by type if specified
+    if filter_type:
+        results = [r for r in results if r.get('type') == filter_type]
+    
+    # Sort by score and limit results
+    results.sort(key=lambda x: x.get('score', 0), reverse=True)
+    return results[:max_results]
+
+
+def autocomplete(query: str, max_results: int = 10) -> List[str]:
+    """Get autocomplete suggestions for a query.
+    
+    Args:
+        query: Partial query string
+        max_results: Maximum number of suggestions to return
+    
+    Returns:
+        List of autocomplete suggestions
+    """
+    index = load_search_index()
+    suggestions = set()
+    
+    # Collect all titles
+    for entry in index.get('knowledge', []):
+        title = entry.get('title', '')
+        if query.lower() in title.lower():
+            suggestions.add(title)
+    
+    for entry in index.get('documentation', []):
+        title = entry.get('title', '')
+        if query.lower() in title.lower():
+            suggestions.add(title)
+    
+    for entry in index.get('posts', []):
+        title = entry.get('title', '')
+        if query.lower() in title.lower():
+            suggestions.add(title)
+    
+    return sorted(list(suggestions))[:max_results]
+
+
 if __name__ == '__main__':
     main()
