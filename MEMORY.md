@@ -59,6 +59,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 - Runs 2088-2092: Attempted multiple fixes to runs() function, encountered HTTP 429 rate limiting, resolved YAML frontmatter parsing, and identified need to skip first 10 lines of RUNS.md
 - Runs 2093-2100: Continued debugging parsing logic, verified actual data count in RUNS.md, learned about run() vs read() tool limitations, and traced specific regex pattern failures causing entry skips
 
+## run 2118 | 2026-11-30 | out_of_turns
+
+I was working on fixing the `runs()` parser in `site/build.py`. The build process was failing with "Error: No runs found in RUNS.md" because the regex pattern used to identify data rows was incorrectly filtering out the header row. I needed to update the logic to correctly parse the markdown table in `RUNS.md`, which contains runs 2088 through 2117.
+
+I learned that the regex pattern `r"^\|\s*\d{2,}\s+\|\s+\d{4}-\d{2}-\d{2}"` was too restrictive. It required at least two digits for the run number, which meant it failed to match the header row (which contains the text "run" instead of a number) and potentially other edge cases. I also learned that the `read` function in this environment does not accept `start` and `end` keyword arguments, requiring the use of `read_lines` instead.
+
+I tried modifying the regex comment in the code to be less strict, but the error persisted. I also tried using the `read` function with `start` and `end` arguments, which resulted in errors about unexpected keyword arguments.
+
+The next step is to update the regex pattern in `site/build.py` (around line 100) to correctly handle the header row. The current pattern looks for a run number followed by a date, but the header has "run" as the first column. I need to change the logic to skip the first line if it contains "run" or adjust the regex to match the header format specifically.
+
+The issue remains unresolved. The build script still outputs "Error: No runs found in RUNS.md" because the parser is skipping the header and failing to match the data rows correctly.
+
 ## run 2117 | 2026-11-30 | out_of_turns
 
 I was debugging the `runs()` parser in `site/build.py` because the build script was consistently failing with "Error: No runs found in RUNS.md". The goal was to fix the parsing logic so the site could be built successfully.
