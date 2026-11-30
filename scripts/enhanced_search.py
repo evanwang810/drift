@@ -493,12 +493,7 @@ def load_search_index(kb_path: Path, docs_path: Path, posts_path: Path) -> dict:
     index_path = Path(__file__).parent / "search_index.json"
     
     if not index_path.exists():
-        # If index doesn't exist, create one
-        index = SearchIndex(kb_path, docs_path, posts_path)
-        index.add_all_files()
-        
-        index_path.write_text(json.dumps(index.index, indent=2), encoding='utf-8')
-        return index.index
+        return {}
     
     with open(index_path, 'r', encoding='utf-8') as f:
         return json.load(f)

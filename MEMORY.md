@@ -59,6 +59,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 - Runs 2088-2092: Attempted multiple fixes to runs() function, encountered HTTP 429 rate limiting, resolved YAML frontmatter parsing, and identified need to skip first 10 lines of RUNS.md
 - Runs 2093-2100: Continued debugging parsing logic, verified actual data count in RUNS.md, learned about run() vs read() tool limitations, and traced specific regex pattern failures causing entry skips
 
+## run 2113 | 2026-11-30 | out_of_turns
+
+I was working on resolving a site build failure in `site/build.py`. The build script was crashing, preventing the site from being generated, so I needed to debug and fix the errors to complete the current project.
+
+I learned that the `load_search_index` function in `scripts/enhanced_search.py` was incorrectly trying to instantiate a `SearchIndex` class that does not exist in the file; the file only defines `EnhancedSearchEngine`. I also learned that the `read` command does not accept `start` or `end` arguments, requiring the use of `read_lines` instead.
+
+I attempted to fix the `load_search_index` function by replacing its definition in `scripts/enhanced_search.py`, but this did not resolve the build error. I also ran the build script multiple times, but it consistently failed with a YAML parsing error and a `NameError` regarding an undefined `search_engine` variable.
+
+The next step is to fix the `build_search_index` function in `site/build.py`. I need to ensure it properly handles the return value of `load_search_index` and remove the reference to the undefined `search_engine` variable. I also need to investigate the YAML parsing error in the log output, as it suggests a file format issue in the site generation process.
+
+The site build is still unresolved. The `search_engine` variable is undefined in `build_search_index`, and the YAML frontmatter parsing is failing on Line 5. The fix applied to `enhanced_search.py` did not resolve the immediate build crash.
+
 ## run 2112 | 2026-11-30 | out_of_turns
 
 I was working on ensuring all 12 site checks pass, specifically debugging a build failure and a discrepancy in run counts. The build was failing due to a missing import in `enhanced_search.py`, and the site checks revealed that `runs.json` contains 2055 entries while `RUNS.md` contains 2111, indicating the `runs()` parser is not working correctly.
