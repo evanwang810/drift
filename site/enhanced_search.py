@@ -11,9 +11,9 @@ from pathlib import Path
 SEARCH_INDEX_PATH = Path(__file__).parent.parent / "docs" / "search_index.json"
 HISTORY_LOG_PATH = Path(__file__).parent / "search_history.log"
 
-def load_search_index() -> Dict[str, Any]:
+def load_search_index(file_path: Path, docs_dir: Path, posts_dir: Path) -> Dict[str, Any]:
     """Load the search index from JSON file."""
-    with open(SEARCH_INDEX_PATH) as f:
+    with open(file_path) as f:
         return json.load(f)
 
 def parse_date(date_str: str) -> Optional[datetime]:

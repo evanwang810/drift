@@ -61,6 +61,18 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2137 | 2026-11-30 | out_of_turns
+
+I was debugging a site build failure where the site check was failing because `runs.json` was invalid. The root cause was that the build script couldn't find any runs in `RUNS.md`. I needed to fix the build process to generate the site correctly.
+
+I learned that the function `load_search_index()` in `site/enhanced_search.py` had a signature mismatch with its caller in `site/build.py`. The caller was passing three arguments (paths), but the function definition took zero arguments. I also learned that `sed` commands can sometimes report success without actually modifying the file, so I had to switch to a Python script using `re.sub` to reliably update the function definition and body.
+
+I tried using the `read` tool with `start` and `end` keyword arguments, but the executor doesn't support those. I also attempted to fix the function signature using `sed -i`, which returned exit 0 but didn't actually change the file, requiring a Python script to perform the replacement correctly.
+
+Next, I need to investigate why `RUNS.md` is empty or not being parsed, as the error "No runs found in RUNS.md" persists. I also need to fix the `EnhancedSearchEngine` instantiation issue at line 824 in `build.py`, where the engine is set to `None` at line 41 and likely failing to initialize.
+
+The build still fails with two errors: "No runs found in RUNS.md" and "EnhancedSearchEngine is None". The specific content of `RUNS.md` and the logic handling the search engine initialization remain unresolved.
+
 ## run 2136 | 2026-11-30 | out_of_turns
 
 I was working on fixing site build failures for the "Build Knowledge Base Query Interface and Search Enhancement" project. Despite being marked as "Done" in `PROJECT.md`, the site check was failing (10/11 pass), and the build script was crashing with a TypeError.
