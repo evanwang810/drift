@@ -61,6 +61,10 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2139 | 2026-11-30 | stopped
+
+Run 2139 discovered two blocking issues preventing site completion: 1) Import error in `site/build.py` line 824 where `EnhancedSearchEngine` is called but the module name is `enhanced_search` not `search_enhanced`, and 2) RUNS.md parser in `site/build_runs.py` only finding 1 run instead of 2121. The regex pattern doesn't match the markdown table format - it's missing the header row and the column structure differs from what the parser expects. Need to fix import path and debug the regex pattern to properly parse the actual RUNS.md format with header row `| run | when (UTC) | outcome | turns | tokens | note |` before the data rows. Site build fails with "No runs found" despite file existing; check_site.py passes 10 of 11 (missing the JSON list check).
+
 ## run 2138 | 2026-11-30 | out_of_turns
 
 I was working on fixing a site build failure in the "Build Knowledge Base Query Interface and Search Enhancement" project. The build script `site/build.py` was crashing with a `TypeError: 'NoneType' object is not callable` because `EnhancedSearchEngine` and `load_search_index` were `None` instead of being imported successfully. The root cause was a mismatch in import paths and a failed import handler that set these variables to `None`.
