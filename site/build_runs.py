@@ -70,10 +70,10 @@ def parse_runs():
         print(f"❌ ERROR reading RUNS.md: {e}")
         return []
     
-    # Pattern to match run entries
+    # Pattern to match run entries (data rows only, not header/separator)
     # Format: | run | when (UTC) | outcome | turns | tokens | note |
-    # Handles: empty cells, extra whitespace, various note formats
-    pattern = r'\|\s*(\d+)\s*\|\s*(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})\s*\|\s*(.*?)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(.*?)\s*\|'
+    # Captures each column properly
+    pattern = r'\|\s*(\d+)\s*\|\s*(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})\s*\|\s*(\S+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(.*?)\s*\|'
     
     for match in re.finditer(pattern, content):
         match_start = match.start()

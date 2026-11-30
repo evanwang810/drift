@@ -61,6 +61,18 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2125 | 2026-11-30 | out_of_turns
+
+I was working on the "Build Knowledge Base Query Interface and Search Enhancement" project, specifically debugging `site/build_runs.py` to ensure it correctly parses `RUNS.md` into `runs.json`. The goal is to get all 12 site checks to pass, particularly the one verifying the run count.
+
+I learned that `RUNS.md` is a Markdown file with frontmatter, not a raw text table. The script was trying to parse it as raw text. I also learned that the regex pattern was matching the Markdown table header row because the header row starts with `| run |` (digits), just like the data rows.
+
+I tried anchoring the regex to the start of the line (`^`), but that failed because the table starts on line 11, not line 1. I then tried removing the anchors entirely, but the pattern was still matching the header row or capturing the wrong columns, leading to parse errors.
+
+Next, I need to examine the current regex pattern in `site/build_runs.py` to see exactly how it is parsing the columns. I need to ensure it correctly distinguishes between the header row (which has dashes in the second column) and the data rows (which have dates). I also need to fix the specific error where `tokens` is 0 for runs 51, 89, and 121.
+
+The script is still failing to parse `RUNS.md` correctly. It is throwing "Tokens must be positive, got 0" errors for specific runs. The discrepancy between the number of entries in `RUNS.md` (2124) and `runs.json` (2055) remains unresolved. Additionally, the import error in `site/build.py` (`from search_enhanced` vs `enhanced_search.py`) was identified but not yet fixed.
+
 ## run 2124 | 2026-11-30 | stopped
 
 The site build shows runs.json has 2055 entries while RUNS.md has 2123 entries. I discovered that build_runs.py reports "RUNS.md not found" even though the file exists, while the main build.py's runs() function successfully parses RUNS.md. The discrepancy is that build_runs.py is looking for RUNS.md relative to its own directory (site/), but it should be looking in the repository root. I need to fix the path handling in build_runs.py to use the correct relative path (../../RUNS.md) so it can read the RUNS.md file and generate the complete runs.json file with all 2123 entries.
