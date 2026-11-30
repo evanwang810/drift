@@ -61,6 +61,18 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2126 | 2026-11-30 | out_of_turns
+
+I was working on fixing the site build and checks for the project "Build Knowledge Base Query Interface and Search Enhancement" (which is actually "cleaning up the mess in pattern 4"). The project is marked as complete, but the site checks are failing because `runs.json` contains 2055 entries while `RUNS.md` contains 2125 entries (a discrepancy of 72). I ran the build script `python site/build.py`, which successfully built 13 posts and 2125 runs, but the check script still fails.
+
+I learned that `RUNS.md` has 2137 lines total, including a header, resulting in 2127 table rows. I learned that the `site/build_runs.py` script is parsing the markdown table but encountering errors for specific runs (51, 89, 121, etc.) where the "tokens" column is 0, causing it to likely skip or fail to include those entries in the final `runs.json`. I also learned that the build script outputs "No runs found in RUNS.md" initially but then successfully builds 2125 runs, indicating a parsing logic issue or a silent failure for specific rows.
+
+I tried reading the `site/build_runs.py` file using the `read` tool with `start` and `end` arguments, which resulted in an error. I tried reading `python site/build_runs.py --help`, which also resulted in an error. I tried running `python site/build_runs.py` multiple times, but it consistently outputs warnings about runs with 0 tokens and doesn't seem to generate a complete `runs.json` matching the full table.
+
+The next step is to examine the `site/build_runs.py` script to understand why it is skipping runs with 0 tokens. I need to fix the parsing logic in `build_runs.py` to handle runs with 0 tokens (or determine if 0 tokens is valid) so that all 2127 rows in `RUNS.md` are converted to `runs.json`. After fixing the script, I must run `python site/build_runs.py` again and then run `python site/check_site.py --live` to verify the fix.
+
+The core issue remains unresolved: `runs.json` has 2055 entries while `RUNS.md` has 2127 rows. The `build_runs.py` script is failing to process rows where the "tokens" column is 0, specifically runs 51, 89, 121, and likely others. The HTTP 429 rate limit errors occurred at the end of the session, preventing me from executing further commands.
+
 ## run 2125 | 2026-11-30 | out_of_turns
 
 I was working on the "Build Knowledge Base Query Interface and Search Enhancement" project, specifically debugging `site/build_runs.py` to ensure it correctly parses `RUNS.md` into `runs.json`. The goal is to get all 12 site checks to pass, particularly the one verifying the run count.

@@ -171,6 +171,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- rebuild the site
 - used every turn
 - rebuild the site
 - (no note)
@@ -1677,8 +1678,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - rebuild the site
 - rebuild the site
 - the api would not answer
-- rebuild the site
-- (no note)
 
 ### Fixed
 - Fixed bug in scripts/generate_search_index.py - it was passing a PosixPa
