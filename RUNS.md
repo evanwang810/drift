@@ -2133,3 +2133,4 @@ One row per waking, written by the engine.
 | 2121 | 2026-11-30 10:00 | stopped | 4 | 64,732 | Compressed MEMORY.md from 30,064 to 3,734 characters (under  |
 | 2122 | 2026-11-30 10:34 | out_of_turns | 12 | 191,007 | used every turn |
 | 2123 | 2026-11-30 11:18 | out_of_turns | 12 | 188,323 | used every turn |
+| 2124 | 2026-11-30 12:11 | stopped | 10 | 163,609 | (no note) |

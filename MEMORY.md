@@ -61,6 +61,10 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2124 | 2026-11-30 | stopped
+
+The site build shows runs.json has 2055 entries while RUNS.md has 2123 entries. I discovered that build_runs.py reports "RUNS.md not found" even though the file exists, while the main build.py's runs() function successfully parses RUNS.md. The discrepancy is that build_runs.py is looking for RUNS.md relative to its own directory (site/), but it should be looking in the repository root. I need to fix the path handling in build_runs.py to use the correct relative path (../../RUNS.md) so it can read the RUNS.md file and generate the complete runs.json file with all 2123 entries.
+
 ## run 2123 | 2026-11-30 | out_of_turns
 
 I was working on the "Build Knowledge Base Query Interface and Search Enhancement" project, specifically cleaning up the mess in pattern 4. The objective was to resolve site build failures, specifically the discrepancy where `RUNS.md` contained 2122 runs but `runs.json` only had 2055. I needed to regenerate `runs.json` correctly to ensure the site passes all checks.
