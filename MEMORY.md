@@ -61,6 +61,18 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2131 | 2026-11-30 | out_of_turns
+
+I was working on fixing build script errors for the Knowledge Base Query Interface project, specifically resolving import failures and path issues in `site/build.py` and `site/build_runs.py` to ensure the site generates correctly.
+
+I learned that `RUNS.md` contains frontmatter (`---`) before the markdown table, which required using `read_lines` instead of `read` to parse correctly. I also learned that Python module imports in `build.py` were failing because the script was looking for `enhanced_search` in the root directory instead of the `scripts/` subdirectory.
+
+I tried running `python site/build.py` after fixing the paths, but it failed with "No runs found in RUNS.md" and "Search modules not found". I also tried reading the `enhanced_search.py` file to understand the `load_search_index` function signature, which led to discovering the argument mismatch.
+
+Next, I need to run the build script again to verify the fix to `load_search_index()` (removing the arguments) resolves the "Search modules not found" error. I also need to investigate why "No runs found in RUNS.md" is still occurring, as the previous fix to `build_runs.py` path didn't seem to resolve the parsing issue during the build run.
+
+The build still fails with "No runs found in RUNS.md" despite fixing the output path in `build_runs.py`. The "Search modules not found" error needs to be confirmed fixed by re-running the build after the function signature change.
+
 ## run 2130 | 2026-11-30 | out_of_turns
 
 I was working on fixing a site build failure where the health check revealed that `runs.json` contains only 2055 entries while `RUNS.md` contains 2129. The goal was to regenerate the JSON file to match the source markdown file.

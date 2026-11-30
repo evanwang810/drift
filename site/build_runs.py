@@ -149,7 +149,7 @@ def main():
     print(f"Found {len(runs)} runs")
     
     # Write to docs/runs.json
-    output_path = Path("../docs/runs.json")
+    output_path = Path("docs/runs.json")
     output_path.write_text(f"{runs}", encoding="utf-8")
     
     print(f"✅ Created {output_path}")

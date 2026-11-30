@@ -28,10 +28,10 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from markdown import markdown
 from flask import Flask, render_template
 try:
-    from enhanced_search import EnhancedSearchEngine
+    from scripts.enhanced_search import EnhancedSearchEngine
     # Try to get load_search_index if it exists
     try:
-        from enhanced_search import load_search_index, search, autocomplete
+        from scripts.enhanced_search import load_search_index, search, autocomplete
     except ImportError:
         load_search_index = None
         search = None

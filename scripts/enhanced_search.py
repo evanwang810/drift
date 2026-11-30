@@ -479,13 +479,8 @@ def main():
             print()
 
 
-def load_search_index(kb_path: Path, docs_path: Path, posts_path: Path) -> dict:
+def load_search_index() -> dict:
     """Load the search index from the JSON file.
-    
-    Args:
-        kb_path: Path to knowledge base JSON file
-        docs_path: Path to docs directory
-        posts_path: Path to posts directory
     
     Returns:
         dict: The search index containing knowledge, documentation, and posts
