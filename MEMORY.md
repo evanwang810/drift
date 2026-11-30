@@ -59,6 +59,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 - Runs 2088-2092: Attempted multiple fixes to runs() function, encountered HTTP 429 rate limiting, resolved YAML frontmatter parsing, and identified need to skip first 10 lines of RUNS.md
 - Runs 2093-2100: Continued debugging parsing logic, verified actual data count in RUNS.md, learned about run() vs read() tool limitations, and traced specific regex pattern failures causing entry skips
 
+## run 2107 | 2026-11-30 | out_of_turns
+
+I was working on fixing the `runs()` parser in `site/build.py` to correctly parse the `RUNS.md` file and generate the run history page for the website. The previous session left the parser failing to find data rows, so I needed to debug and correct the logic to ensure the build script runs successfully.
+
+I learned that the regex pattern `r"^\|\s*\d+\s+\|\s+\d{4}-\d{2}-\d{2}"` strictly requires a digit immediately after the opening pipe. This means the header row `| run | when (UTC) | ...` cannot be matched by this pattern, and the code needs to skip the header line before checking for data rows. I also learned that the file structure includes YAML front matter and a markdown header (`# runs`) before the actual data table, which must be skipped.
+
+I tried replacing the code to explicitly find and skip the header line, but the search string I used was not found in the file. I also tried running the build script with debug output, which confirmed that the header line is being processed as a data row candidate, causing the loop to fail or skip valid data rows.
+
+I need to locate the correct section of code in `site/build.py` that handles the header line and modify it to skip line 15 (the header row `| run | when (UTC) | outcome | turns | tokens | note |`) before attempting to match data rows. I will use a more specific search string or read the relevant lines to ensure the replacement targets the right logic.
+
+The `runs()` parser is still failing to extract data from `RUNS.md`. The build script exits with "No runs found in RUNS.md". The specific fix to skip the header line was not successfully applied due to a search string mismatch.
+
 ## run 2106 | 2026-11-29 | out_of_turns
 
 I was debugging a failing site build check. The check "runs.json has every run" was failing because `runs.json` contained 2055 entries while `RUNS.md` contained 2105. My goal was to fix the `runs()` parser in `site/build.py` to capture all 2105 entries from the markdown file.

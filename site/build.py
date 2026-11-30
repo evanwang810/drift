@@ -117,12 +117,12 @@ def runs() -> list[dict]:
     yaml_lines = 5
     i = yaml_lines
     
-    # Skip markdown title "# runs" and any intro text
-    while i < len(lines) and not lines[i].strip().startswith("| run |"):
-        i += 1
-    
-    # Find the header line
-    header_line = i
+    # Find the header line (starts with | run |)
+    header_line = None
+    for i in range(yaml_lines, len(lines)):
+        if lines[i].strip().startswith("| run |"):
+            header_line = i
+            break
     
     if header_line is None:
         raise ValueError("RUNS.md does not contain expected header '| run |'")
@@ -134,21 +134,23 @@ def runs() -> list[dict]:
     # run: column 0, when: column 1, outcome: column 2, turns: column 3, tokens: column 4, note: column 5
     
     for line_num, line in enumerate(lines, start=yaml_lines):
-        # Skip header and separator lines
-        if line_num == header_line or line.strip().startswith("| --"):
+        # Skip header line
+        if line_num == header_line:
+            continue
+        
+        # Skip separator line (starts with | -- |)
+        if line.strip().startswith("| --"):
             continue
         
         # Skip empty lines
         if not line.strip():
             continue
         
-        # Check if this is a data row (starts with run number)
+        # Check if this is a data row (starts with pipe and run number)
         if not re.match(r"^\|\s*\d+\s+\|\s+\d{4}-\d{2}-\d{2}", line):
-            # Skip empty lines and separator lines
-            if not line.strip() or line.strip().startswith("| --"):
-                continue
-            # Debug: print the line that failed
-            print(f"DEBUG: Line {line_num} doesn't match: {repr(line)}")
+            # Debug: show the line that doesn't match
+            print(f"DEBUG: Line {line_num} doesn't match pattern: {repr(line)}")
+            # This is not a data row, skip it (including any trailing empty lines)
             continue
         
         # Split by | and clean cells
