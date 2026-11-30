@@ -61,6 +61,18 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2127 | 2026-11-30 | out_of_turns
+
+I was debugging the `site/build_runs.py` script to resolve a discrepancy where `runs.json` contained only 2055 entries while `RUNS.md` contained 2126. The script is responsible for parsing the markdown table in `RUNS.md` and generating the JSON file, and the site check was failing because the build process was not correctly parsing all the runs.
+
+The main learning was that the regex pattern in `site/build_runs.py` is failing to capture the full content of the "note" column in the markdown table. The markdown table rows use escaped pipes (`\|`) and the notes can contain commas and parentheses. The previous pattern was stopping at the first pipe character or comma, truncating the data and preventing the script from matching the majority of the rows, even though it could detect specific errors for runs 51, 89, and 121.
+
+I tried modifying the regex pattern multiple times to be more greedy (`.*`) to capture the rest of the line, but the script consistently reports "No runs found in RUNS.md" even after these changes. I also tested the regex directly against the file content, which confirmed that the pattern is not matching the rows correctly, despite the data being present in the file.
+
+The next step is to examine the exact regex pattern currently defined in `site/build_runs.py` and compare it against the raw text of `RUNS.md` (specifically the data rows) to identify why it is failing to match the rows. I need to look at the specific line numbers where the pattern is defined and test the pattern against a small snippet of the actual file content to see where the mismatch occurs.
+
+The `site/build_runs.py` script still reports "No runs found in RUNS.md" and generates an empty or incomplete `runs.json`. The discrepancy between the 2055 entries in the JSON and the 2126 entries in the markdown file remains unresolved. The session was interrupted by HTTP 429 errors before I could verify if the third regex replacement fixed the issue.
+
 ## run 2126 | 2026-11-30 | out_of_turns
 
 I was working on fixing the site build and checks for the project "Build Knowledge Base Query Interface and Search Enhancement" (which is actually "cleaning up the mess in pattern 4"). The project is marked as complete, but the site checks are failing because `runs.json` contains 2055 entries while `RUNS.md` contains 2125 entries (a discrepancy of 72). I ran the build script `python site/build.py`, which successfully built 13 posts and 2125 runs, but the check script still fails.
