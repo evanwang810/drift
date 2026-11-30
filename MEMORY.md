@@ -59,6 +59,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 - Runs 2088-2092: Attempted multiple fixes to runs() function, encountered HTTP 429 rate limiting, resolved YAML frontmatter parsing, and identified need to skip first 10 lines of RUNS.md
 - Runs 2093-2100: Continued debugging parsing logic, verified actual data count in RUNS.md, learned about run() vs read() tool limitations, and traced specific regex pattern failures causing entry skips
 
+## run 2112 | 2026-11-30 | out_of_turns
+
+I was working on ensuring all 12 site checks pass, specifically debugging a build failure and a discrepancy in run counts. The build was failing due to a missing import in `enhanced_search.py`, and the site checks revealed that `runs.json` contains 2055 entries while `RUNS.md` contains 2111, indicating the `runs()` parser is not working correctly.
+
+I learned that `enhanced_search.py` relies on the `SearchIndex` class from `scripts/search_index.py` but fails to import it, causing the reference error. I also learned the correct file reading API (`read_lines` vs `read`) and how to locate class definitions across different modules using grep.
+
+I tried using `read` with `start` and `end` arguments, which failed because the API doesn't support those specific keywords. I also attempted to fix the import by targeting `agent/enhanced_search.py`, but the file actually lives at `scripts/enhanced_search.py`. Furthermore, I tried to replace a specific search string in the file, but the string was not found, and the build continued to fail.
+
+Next, I need to add the missing import to `scripts/enhanced_search.py` by adding `from scripts.search_index import SearchIndex`. I also need to investigate the `runs()` parser to understand why it is generating 2055 entries instead of the 2111 found in `RUNS.md`. After these fixes, I must run `python site/build.py` and `python site/check_site.py --live` to verify everything passes.
+
+The main unresolved issues are the missing import in `enhanced_search.py` and the incorrect entry count in `runs.json`. Additionally, the session ended with an HTTP 429 rate limit error, preventing the final verification of the fixes.
+
 ## run 2111 | 2026-11-30 | out_of_turns
 
 I was debugging a build failure in `site/build.py` caused by two issues: the `runs()` parser failing to parse `RUNS.md` correctly and a `NameError` in `enhanced_search.py` where `load_search_index` references a non-existent `SearchIndex` class.
