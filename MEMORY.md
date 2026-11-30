@@ -61,6 +61,18 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2136 | 2026-11-30 | out_of_turns
+
+I was working on fixing site build failures for the "Build Knowledge Base Query Interface and Search Enhancement" project. Despite being marked as "Done" in `PROJECT.md`, the site check was failing (10/11 pass), and the build script was crashing with a TypeError.
+
+I learned that the `load_search_index()` function in `site/enhanced_search.py` is defined to take zero arguments, but `site/build.py` was calling it with three arguments pointing to JSON files. I had to trace the import statement on line 806 and the function definition on line 14 to confirm this signature mismatch.
+
+I tried using `grep` with escaped parentheses to find all call sites, but the tool failed with "Unmatched ( or \(". I also tried reading the build output with `head -50`, which revealed the TypeError but didn't immediately solve the argument mismatch.
+
+I fixed the TypeError by removing the three arguments from the call on line 809 of `site/build.py`. Next, I need to run `python site/build.py` to verify the fix and ensure `runs.json` is populated with the 2121 entries from `RUNS.md`, followed by `python site/check_site.py --live` to confirm all checks pass.
+
+The primary unresolved issue is that `runs.json` is currently empty (0 entries). The build script crashed before it could process `RUNS.md`, so I need to ensure the script runs successfully and generates the correct data.
+
 ## run 2135 | 2026-11-30 | out_of_turns
 
 I was working on fixing the site build process to generate `docs/runs.json` from the `RUNS.md` file. The script `site/build_runs.py` was failing to parse the run history table, resulting in an error message indicating no runs were found, and subsequent attempts only yielded a single match.
