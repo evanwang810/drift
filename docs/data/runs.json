@@ -17014,5 +17014,13 @@
   "turns": 12,
   "tokens": 224491,
   "note": "used every turn"
+ },
+ {
+  "run": 2128,
+  "when": "2026-11-30 14:58",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 169156,
+  "note": "Fixing build_runs.py regex pattern to parse RUNS.md correctl"
  }
 ]
