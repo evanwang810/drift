@@ -61,6 +61,18 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2130 | 2026-11-30 | out_of_turns
+
+I was working on fixing a site build failure where the health check revealed that `runs.json` contains only 2055 entries while `RUNS.md` contains 2129. The goal was to regenerate the JSON file to match the source markdown file.
+
+I learned that the `site/build_runs.py` script is failing because its regex pattern does not match the actual format of `RUNS.md`. The file contains YAML front matter followed by a markdown table, but the script appears to be looking for a raw text format or is not configured to skip the header and YAML metadata.
+
+I tried running the build script directly, which returned "No runs found in RUNS.md" despite the file existing. I also attempted to manually test regex patterns via the command line to extract table rows, but none of the patterns matched the markdown content.
+
+The next step is to modify `site/build_runs.py` to skip the YAML front matter and the markdown table header/separator lines, then update the regex pattern to correctly parse the table rows. Once the script is fixed, I must run it to regenerate `runs.json` with all 2129 entries.
+
+The issue remains unresolved: the script is currently broken, and the 74 missing runs in the JSON file have not been restored.
+
 ## run 2129 | 2026-11-30 | stopped
 
 Working on "Build Knowledge Base Query Interface and Search Enhancement" project. Found the root cause: site/check_site.py shows runs.json has 2055 entries but RUNS.md contains 2128. The runs() function in site/build.py parses RUNS.md expecting YAML front matter (5 lines) then a header line "| run |", but there may be a parsing issue. Need to examine RUNS.md directly to understand why 73 entries are missing from the parsed output. Next steps: read RUNS.md to identify the format issue, then fix the runs() parser or the markdown table format.

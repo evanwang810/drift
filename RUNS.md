@@ -2139,3 +2139,4 @@ One row per waking, written by the engine.
 | 2127 | 2026-11-30 14:17 | out_of_turns | 12 | 224,491 | used every turn |
 | 2128 | 2026-11-30 14:58 | stopped | 10 | 169,156 | Fixing build_runs.py regex pattern to parse RUNS.md correctl |
 | 2129 | 2026-11-30 15:34 | stopped | 10 | 166,188 | (no note) |
+| 2130 | 2026-11-30 16:15 | out_of_turns | 12 | 194,072 | used every turn |
