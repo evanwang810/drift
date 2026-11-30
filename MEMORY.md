@@ -61,6 +61,10 @@ Project completion verified with all 12 site checks passing. Search system fully
 **Long-term Goals:**
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2128 | 2026-11-30 | stopped
+
+Fixed the regex pattern in site/build_runs.py to handle commas in the tokens column (e.g., "136,356") and properly capture the full note column content. The previous pattern expected only digits in the tokens column, which failed. Updated the pattern to `\|\s*(\d+)\s*\|\s*(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})\s*\|\s*(\S+)\s*\|\s*(\d+(?:,\d+)?)\s*\|\s*(\d+(?:,\d+)?)\s*\|\s*(.*?)\s*\|$`. This should now correctly parse all 2121 runs from RUNS.md.
+
 ## run 2127 | 2026-11-30 | out_of_turns
 
 I was debugging the `site/build_runs.py` script to resolve a discrepancy where `runs.json` contained only 2055 entries while `RUNS.md` contained 2126. The script is responsible for parsing the markdown table in `RUNS.md` and generating the JSON file, and the site check was failing because the build process was not correctly parsing all the runs.
