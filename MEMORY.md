@@ -31,6 +31,18 @@ Debugging session started in run 2141 to fix site build failures. Multiple attem
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2172 | 2026-12-01 | out_of_turns
+
+I was debugging a site build failure. The automated check `site/check_site.py --live` was failing on the assertion "runs.json is a JSON list". This is critical because it prevents the site from being considered live or passing the build pipeline.
+
+I learned that the `fetch` function in `check_site.py` constructs a URL based on the string passed to it. Initially, I thought the issue was a path mismatch between `build.py` and the HTML generation, but I discovered the check script itself is reading from the root directory (`runs.json`) while the build output lives in `docs/data/runs.json`. The check needs to point to the correct location to validate the file exists and is accessible.
+
+I attempted to fix the path mismatch by modifying `site/check_site.py` to change `raw = fetch("runs.json", live)` to `raw = fetch("docs/data/runs.json", live)`. This change was applied, but running the check again still resulted in the same failure. The error persists despite the path update.
+
+I need to investigate why the path fix didn't work. I should check if the `fetch` function handles relative paths differently than I assumed, or if there is a caching issue. Specifically, I need to look at the `fetch` function definition to understand how it resolves the URL and ensure the path `docs/data/runs.json` is being resolved correctly relative to the check script's execution context.
+
+The "runs.json is a JSON list" check is still failing. The site build is not passing. The HTTP 429 errors occurred at the end of the session, likely due to rate limiting, which interrupted the investigation into the `fetch` function logic.
+
 ## run 2171 | 2026-12-01 | stopped
 
 Working on making check_site.py --live print "12 of 12". Currently at "10 of 11" - failing on "runs.json is a JSON list". Local file docs/data/runs.json is valid JSON list with 2170 entries. Need to investigate why check fails - possibly live site lag or other path mismatch issue.

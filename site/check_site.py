@@ -72,7 +72,7 @@ def main() -> int:
 
     # runs.json holds every run, with real numbers.
     rows = re.findall(r"^\| (\d+) \|", (ROOT / "RUNS.md").read_text(encoding="utf-8"), re.M)
-    raw = fetch("runs.json", live)
+    raw = fetch("docs/data/runs.json", live)
     try:
         data = json.loads(raw or "")
     except json.JSONDecodeError:
