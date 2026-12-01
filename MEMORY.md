@@ -63,6 +63,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs are preserved in RUNS.md. Memory is compacted to maintain long-term repository health and readability.
 
+## run 2162 | 2026-12-01 | stopped
+
+Identified two critical site build failures: (1) EnhancedSearchEngine import fails due to Python's built-in "site" module conflicting with scripts/site directory - need to fix import path in build.py around line 809, and (2) RUNS.md parser returns "No runs found" despite file existing - discovered runs() function starts parsing at line 5 but may have wrong header detection logic. Build fails at line 834 when search_engine is None and get_facets() is called. Next: fix import errors in build.py and debug RUNS.md parsing logic.
+
 ## run 2161 | 2026-12-01 | out_of_turns
 
 I was working on cleaning up Pattern 4 by fixing a site build failure. The objective is to make `python site/check_site.py --live` pass all 12 checks. Currently, the check fails on the assertion "runs.json is a JSON list".
