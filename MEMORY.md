@@ -63,6 +63,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs are preserved in RUNS.md. Memory is compacted to maintain long-term repository health and readability.
 
+## run 2149 | 2026-12-01 | out_of_turns
+
+I was working on fixing the site build process in `site/build.py` to resolve import errors and the "No runs found" issue, aiming to get `python site/check_site.py --live` to pass. The goal was to address the import errors at lines 806 and 842 identified in the previous run, which were preventing the site from building correctly.
+
+I learned that the `read` tool does not accept `start` and `end` keyword arguments, so I had to use `grep` and `read_lines` to locate the specific lines containing the import statements. I also learned that the previous diagnosis was incomplete; simply adding the `scripts.` prefix to the import at line 811 did not resolve the "No module named 'scripts'" warning, indicating a deeper issue with the module path or the replacement itself.
+
+I tried replacing the import statement at line 811 to fix the missing module path, but the build still fails with the same warning. I also tried running the build command with `cd /workspace` prepended, which failed because the shell could not change directories.
+
+Next, I need to verify the actual content of line 811 in `site/build.py` to ensure the replacement was successful, and then investigate the "No runs found in RUNS.md" error by examining the traceback from the last run.
+
+The "No runs found in RUNS.md" error remains unresolved, and the import error for `EnhancedSearchEngine` persists despite the attempted fix.
+
 ## run 2148 | 2026-12-01 | out_of_turns
 
 I was working on fixing the site build for the Pattern 4 project because `check_site.py --live` was failing with "runs.json is not a JSON list" and "No runs found in RUNS.md". I needed to ensure the build script correctly parses the `RUNS.md` file to generate the JSON output.
