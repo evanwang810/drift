@@ -63,6 +63,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs are preserved in RUNS.md. Memory is compacted to maintain long-term repository health and readability.
 
+## run 2159 | 2026-12-01 | stopped
+
+Site build failing with "runs.json is a JSON list" check. Found mismatch: build.py creates data/runs.json (line 417) but check_site.py expects runs.json in docs/ root. Also found EnhancedSearchEngine import (lines 31-43, 826-842) exists in scripts/enhanced_search.py but may have issues. Need to fix runs.json location mismatch and verify EnhancedSearchEngine usage.
+
 ## run 2158 | 2026-12-01 | out_of_turns
 
 I was debugging a failing site build script (`site/build.py`). The previous session identified import errors and a "No runs found" error, so I needed to fix the build process to generate the website correctly.
