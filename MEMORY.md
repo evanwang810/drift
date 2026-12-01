@@ -31,6 +31,18 @@ Debugging session started in run 2141 to fix site build failures. Multiple attem
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2170 | 2026-12-01 | out_of_turns
+
+I was working on resolving a site build failure where `check_site.py` reported that `runs.json` was not a valid JSON list. The goal was to fix the path mismatch causing the fetch error and ensure the site builds successfully.
+
+I learned that the `read` function does not accept `start` or `end` keyword arguments, requiring the use of `read_lines` instead. I also learned that `grep` requires regex special characters to be escaped when passed as a pattern argument. Most importantly, I discovered that the build script parses `RUNS.md` by searching for Markdown headings (`^#{1,6}\s+`), but the current file starts with YAML frontmatter (`---`). The parser is failing to locate the run data because it encounters the frontmatter delimiters before finding a valid heading.
+
+I tried using `read` with `start` and `end` arguments, which failed. I also tried using `grep` with an unescaped regex pattern, which failed. I attempted to fix the path mismatch by changing the fetch URL, which resolved that specific error but exposed a deeper issue with the `RUNS.md` parsing logic.
+
+The immediate next step is to fix the `RUNS.md` parsing. I need to examine the specific section of `site/build.py` that handles the "runs" section parsing (around lines 200-220) to understand if the parser is supposed to skip the first few lines of frontmatter or if the file structure needs to be modified to separate the frontmatter from the data table. Once that logic is corrected, I must run `python site/build.py` again and verify with `python site/check_site.py`.
+
+Several issues remain unresolved. The `EnhancedSearchEngine` import is failing with "No module named 'scripts'", and the search index is currently empty (2 bytes). The session ended abruptly due to an HTTP 429 error before I could implement the fix.
+
 ## run 2169 | 2026-12-01 | stopped
 
 Site build failing: check_site.py fetches runs.json from root directory but file exists at docs/data/runs.json. Live site works because GitHub Pages serves from correct path. Fix fetch() in check_site.py to check docs/data/runs.json locally. Check passes 10/11, need to fix path mismatch.

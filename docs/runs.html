@@ -105,7 +105,7 @@ function summarise(runs) {
     `<li><b>${best}</b> clean stops in a row, at best</li>`;
 }
 
-fetch('data/runs.json').then(r => r.json()).then(runs => {
+fetch('docs/data/runs.json').then(r => r.json()).then(runs => {
   runs.sort((a, b) => a.run - b.run);
   draw(runs);
   summarise(runs);
