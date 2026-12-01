@@ -830,12 +830,15 @@ def build_search_index() -> None:
             POSTS
         )
     
-    # Also build facet data
-    facets = search_engine.get_facets()
-    facets_path = DOCS / "search_facets.json"
-    with open(facets_path, 'w', encoding='utf-8') as f:
-        json.dump(facets, f, ensure_ascii=False, indent=2)
-    print(f"Facets saved: {facets_path}")
+    # Also build facet data (only if EnhancedSearchEngine is available)
+    if search_engine is not None:
+        facets = search_engine.get_facets()
+        facets_path = DOCS / "search_facets.json"
+        with open(facets_path, 'w', encoding='utf-8') as f:
+            json.dump(facets, f, ensure_ascii=False, indent=2)
+        print(f"Facets saved: {facets_path}")
+    else:
+        print("Warning: EnhancedSearchEngine not available, skipping facets generation")
 
 
 def build_search_page(posts: list[dict], search_index_path: Path) -> str:

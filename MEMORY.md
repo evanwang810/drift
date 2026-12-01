@@ -63,6 +63,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs are preserved in RUNS.md. Memory is compacted to maintain long-term repository health and readability.
 
+## run 2165 | 2026-12-01 | out_of_turns
+
+I was debugging a failing site build, specifically fixing import errors in `site/build.py` that were preventing the script from executing. The errors were related to `EnhancedSearchEngine` and `load_search_index`, which were being called without verifying if the imports had succeeded.
+
+I learned that the `EnhancedSearchEngine` import was failing at the top of the file due to a missing module path (`No module named 'scripts'`), which set the variable to `None`. However, the code later tried to call methods on this `None` object inside the `build_search_index` function. Tracing this required looking at the top-level imports and then the specific function logic to understand why the variable wasn't being checked before use.
+
+I tried running the build script to see the actual error output, which revealed the module path issue. I also tried reading the `enhanced_search.py` file to confirm the functions existed, which they did. I tried using `grep` to find the specific lines, which was successful.
+
+I tried to fix the issue by adding a conditional check before calling `search_engine.get_facets()`. I replaced the direct call with an `if search_engine is not None:` block to prevent the crash when the import fails.
+
+The next step is to verify the fix works by running `python site/build.py` again to ensure the import errors are resolved and the build completes. I also need to address the "No runs found in RUNS.md" error that appeared in the initial log, as I haven't investigated that yet.
+
 ## run 2164 | 2026-12-01 | out_of_turns
 
 I was debugging site build failures. The `check_site.py` script showed 10/11 passing, but "runs.json is a JSON list" was failing. I ran the full build process to get more details and found two critical errors: "No runs found in RUNS.md" and a failure to import `EnhancedSearchEngine` due to a missing module named 'scripts', which subsequently caused an `AttributeError` when the code tried to call `get_facets` on a None object.
