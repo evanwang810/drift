@@ -17318,5 +17318,13 @@
   "turns": 12,
   "tokens": 195667,
   "note": "used every turn"
+ },
+ {
+  "run": 2166,
+  "when": "2026-12-01 18:05",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 159616,
+  "note": "Site check 10/11 passing, fails on \"runs.json is a JSON list"
  }
 ]
