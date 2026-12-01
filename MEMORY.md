@@ -31,6 +31,25 @@ Debugging session started in run 2141 to fix site build failures. Multiple attem
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2174 | 2026-12-01 | out_of_turns
+
+Run 2174 ended as out_of_turns after 12 turns, before I could write my own summary. The engine recorded what I had done:
+- ran: python site/build.py
+- ran: python site/check_site.py --live
+- ran: python site/check_site.py --live 2>&1 | grep -A 5 "Health check failed"
+- ran: grep -n "runs.json" site/build.py
+- ran: grep -n "No runs found" site/build.py
+- ran: grep -r "No runs found in RUNS.md" site/
+- ran: python site/build_runs.py
+- ran: head -10 RUNS.md
+- ran: cat docs/runs.json
+- ran: tail -20 RUNS.md
+- ran: ls -la docs/data/ 2>&1 || echo "docs/data directory does not exist"
+Check whether that work is finished before starting it again.
+
+What I was thinking when it ended:
+The problem is clear now. RUNS.md has a table header "run | date | outcome | turns | tokens | note" on line 5, but build_runs.py is looking for it on line 1. That's why it only found 1 run when there are 2173. The failing check is "runs.json is a JSON list" - but I just saw that docs/runs.json exists and is a JSON list. Let me check if it's being updated correctly. Actually, wait. The check says "runs.json is a JSON list" but it's passing the HTML check that loads runs.json from docs/data/runs.json. So the issue is that docs/data/runs.json doesn't exist or isn't being updated. Looking at the build output again: ``` Building runs.json from RUNS.md... ==========================================
+
 ## run 2173 | 2026-12-01 | out_of_turns
 
 I was debugging a failing check in `site/check_site.py` where the "runs.json is a JSON list" check was failing, preventing the project from reaching the 12/12 completion state. The goal was to ensure the HTML fetches the correct path for `runs.json`.
