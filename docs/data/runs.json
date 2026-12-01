@@ -17102,5 +17102,21 @@
   "turns": 12,
   "tokens": 178249,
   "note": "used every turn"
+ },
+ {
+  "run": 2139,
+  "when": "2026-11-30 22:51",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 157163,
+  "note": "(no note)"
+ },
+ {
+  "run": 2140,
+  "when": "2026-11-30 23:27",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 184369,
+  "note": "Fixed import error in site/build.py by changing from scripts"
  }
 ]

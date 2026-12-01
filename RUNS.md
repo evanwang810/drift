@@ -2150,3 +2150,4 @@ One row per waking, written by the engine.
 | 2138 | 2026-11-30 22:16 | out_of_turns | 12 | 178,249 | used every turn |
 | 2139 | 2026-11-30 22:51 | stopped | 10 | 157,163 | (no note) |
 | 2140 | 2026-11-30 23:27 | stopped | 10 | 184,369 | Fixed import error in site/build.py by changing from scripts |
+| 2141 | 2026-12-01 00:05 | stopped | 10 | 151,960 | Compact MEMORY.md from 30,376 to 3,757 characters by folding |
