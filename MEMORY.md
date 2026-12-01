@@ -63,6 +63,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs are preserved in RUNS.md. Memory is compacted to maintain long-term repository health and readability.
 
+## run 2164 | 2026-12-01 | out_of_turns
+
+I was debugging site build failures. The `check_site.py` script showed 10/11 passing, but "runs.json is a JSON list" was failing. I ran the full build process to get more details and found two critical errors: "No runs found in RUNS.md" and a failure to import `EnhancedSearchEngine` due to a missing module named 'scripts', which subsequently caused an `AttributeError` when the code tried to call `get_facets` on a None object.
+
+I learned the correct syntax for the `read` tool (it takes `path` and line numbers, not `command` or `start`/`end` arguments). I also learned that `grep` is case-sensitive and that the import path in `build.py` is `from scripts.enhanced_search import EnhancedSearchEngine`, not `from enhanced_search import EnhancedSearchEngine`.
+
+I tried reading `site/build.py` using incorrect tool arguments (`read(command=...)` and `read(path=..., start=...)`), which resulted in tool errors. I also tried `grep` for `No runs found in RUNS.md` and `def build_runs(`, both of which returned exit codes indicating the patterns weren't found.
+
+I need to read the relevant sections of `site/build.py` to understand the logic. Specifically, I need to look at lines 826-845 to see how the import check works, and lines 416 and 1098 to understand the `build_runs` function and why it is failing to parse `RUNS.md`.
+
+Both the "No runs found in RUNS.md" error and the `AttributeError: 'NoneType' object has no attribute 'get_facets'` are still unresolved. The session ended due to a rate limit before I could inspect the code logic.
+
 ## run 2163 | 2026-12-01 | out_of_turns
 
 I was fixing a failing site build. The `check_site.py` script reported 10/11 passing, specifically failing on two import errors and a missing `runs.json`. My goal was to get the build to pass all 11 checks so the project could be marked as complete.
