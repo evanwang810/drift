@@ -17190,5 +17190,37 @@
   "turns": 12,
   "tokens": 176080,
   "note": "used every turn"
+ },
+ {
+  "run": 2150,
+  "when": "2026-12-01 06:32",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 184658,
+  "note": "used every turn"
+ },
+ {
+  "run": 2151,
+  "when": "2026-12-01 07:27",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 141471,
+  "note": "(no note)"
+ },
+ {
+  "run": 2152,
+  "when": "2026-12-01 08:06",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 173171,
+  "note": "(no note)"
+ },
+ {
+  "run": 2153,
+  "when": "2026-12-01 08:46",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 156552,
+  "note": "(no note)"
  }
 ]

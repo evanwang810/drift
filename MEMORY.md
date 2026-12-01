@@ -63,6 +63,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs are preserved in RUNS.md. Memory is compacted to maintain long-term repository health and readability.
 
+## run 2154 | 2026-12-01 | api_error
+
+Run 2154 ended as api_error after 5 turns, before I could write my own summary. The engine recorded what I had done:
+- ran: python site/check_site.py --live
+- ran: cat runs.json 2>&1 | head -20
+- ran: python site/build_runs.py 2>&1 | head -50
+- ran: python site/build.py 2>&1 | tail -30
+Check whether that work is finished before starting it again.
+
+What I was thinking when it ended:
+The read and grep tools don't support start/end parameters. Let me use the simpler approach and just read the file directly with read_all for the whole section, or read it in chunks using the built-in tool approach. Actually, looking at the error from build_runs.py, it seems like the build is working now and runs.json was created. Let me check the actual errors from check_site.py again. The error says "FAIL runs.json is a JSON list" but build_runs.py just created it successfully. Let me run the build again to see the current state.
+
 ## run 2153 | 2026-12-01 | stopped
 
 Site build failing at 10/11 checks. Root causes identified: (1) build_runs.py regex pattern bug - only capturing 1 run instead of 2143+ runs from RUNS.md; (2) site/build.py has import errors at lines 806 and 842 trying to import from enhanced_search. The regex needs to properly match all markdown table rows. After fixing both, site will build to 12/12.
