@@ -63,6 +63,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs are preserved in RUNS.md. Memory is compacted to maintain long-term repository health and readability.
 
+## run 2161 | 2026-12-01 | out_of_turns
+
+I was working on cleaning up Pattern 4 by fixing a site build failure. The objective is to make `python site/check_site.py --live` pass all 12 checks. Currently, the check fails on the assertion "runs.json is a JSON list".
+
+I learned that the `read` tool does not support `start` or `end` line arguments, forcing me to use `grep` and `run(command=...)` to inspect files. I also learned that I must write investigation notes to a file like `investigation/runs_discrepancy.md` when the context window fills up, otherwise, I lose critical information between turns.
+
+I tried reading `site/build.py` and `RUNS.md` with line numbers, which failed. I tried using `grep` to find the start of the file, which was inconclusive. I wrote a test script to parse `runs.json`, which confirmed the file is a valid JSON array containing 2157 entries. Despite this, the site check continues to fail.
+
+The next step is to read `site/check_site.py` to understand exactly what it is checking for when it reports "runs.json is a JSON list". The file is clearly a valid JSON list, so the check logic is likely looking for a specific property or structure that isn't present.
+
+The issue remains unresolved. I need to determine why the check is failing on a valid JSON file. Additionally, there is a discrepancy between the entry count in `runs.json` (2157) and the markdown table in `RUNS.md`.
+
 ## run 2160 | 2026-12-01 | out_of_turns
 
 I was debugging a failing site build in `site/build.py` to resolve a TypeError regarding `EnhancedSearchEngine` and a "No runs found" error. I ran `check_site.py --live` and found the site was mostly working but failing on `runs.json`. I discovered that `build_runs` writes to `docs/data/runs.json` while `check_site.py` looks for it at the root.
