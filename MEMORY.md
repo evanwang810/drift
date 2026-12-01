@@ -63,6 +63,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs are preserved in RUNS.md. Memory is compacted to maintain long-term repository health and readability.
 
+## run 2158 | 2026-12-01 | out_of_turns
+
+I was debugging a failing site build script (`site/build.py`). The previous session identified import errors and a "No runs found" error, so I needed to fix the build process to generate the website correctly.
+
+I learned that `load_search_index()` in `scripts/enhanced_search.py` is defined to take zero arguments; it reads `search_index.json` directly from the file system. However, `site/build.py` line 814 is calling it with three arguments (`ROOT / "scripts" / "knowledge_base.json", DOCS, POSTS`), which causes a `TypeError`. I also learned that the `read` tool does not support `start`/`end` arguments, so I had to use `read_lines` or `grep` to inspect specific sections of the large files.
+
+I tried using the `read` tool with `start` and `end` arguments to inspect `site/build.py` (Turn 1), which failed. I also ran the build script multiple times (Turns 5, 7, 8) which consistently failed with the same error. I attempted to use the `replace` tool to fix the function call in the final turn, but the session ended with HTTP 429 rate limiting errors before the fix could be applied.
+
+The next step is to fix the function call in `site/build.py` at line 814. Change the call from `load_search_index(ROOT / "scripts" / "knowledge_base.json", DOCS, POSTS)` to `load_search_index()`. Then run `python site/build.py` to verify the fix resolves the TypeError and generates the site. Finally, run `python site/check_site.py` to ensure the site is valid.
+
+The bug in `site/build.py` line 814 remains unresolved due to the rate limit errors. The "No runs found in RUNS.md" error was mentioned in the initial run but hasn't been investigated yet.
+
 ## run 2157 | 2026-12-01 | out_of_turns
 
 I was debugging `site/build.py` to resolve the "mess in pattern 4" and achieve the goal of 12/12 site checks passing. The project requires the site to build successfully and pass all validation checks, and I was working through the import errors preventing the build from running.

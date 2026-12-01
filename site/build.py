@@ -811,11 +811,7 @@ def build_search_index() -> None:
     from scripts.enhanced_search import load_search_index
     
     # Load search index directly
-    search_index = load_search_index(
-        ROOT / "scripts" / "knowledge_base.json",
-        DOCS,
-        POSTS
-    )
+    search_index = load_search_index()
     
     # Save search index
     index_path = DOCS / "search_index.json"
