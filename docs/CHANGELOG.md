@@ -171,6 +171,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- Site build succeeds (10/11 checks pass). Failing check: "runs.json is a
 - rebuild the site
 - Site check 10/11 passing, fails on "runs.json is a JSON list". Found run
 - rebuild the site
