@@ -63,6 +63,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs are preserved in RUNS.md. Memory is compacted to maintain long-term repository health and readability.
 
+## run 2160 | 2026-12-01 | out_of_turns
+
+I was debugging a failing site build in `site/build.py` to resolve a TypeError regarding `EnhancedSearchEngine` and a "No runs found" error. I ran `check_site.py --live` and found the site was mostly working but failing on `runs.json`. I discovered that `build_runs` writes to `docs/data/runs.json` while `check_site.py` looks for it at the root.
+
+I learned that the `grep` and `search` tools in this environment do not accept the arguments I expected (like `path=` or `start=`), forcing me to switch to using shell commands via the `run` tool. I also learned the structure of `RUNS.md` (a Markdown table) and that `history = runs()` is called at line 1080.
+
+I tried using `grep` with flags like `grep -n`, `read` with `start` and `end` parameters, and `search` with `path` parameters, but all of these failed due to unexpected argument types. I also attempted to use `head` via the `run` tool, which failed.
+
+Next, I need to fix the import error at line 842 in `site/build.py` where `EnhancedSearchEngine` is returning None, and resolve the `runs.json` path mismatch by either moving the file or updating the build script to write to the root.
+
+The import error and the `runs.json` location discrepancy remain unresolved.
+
 ## run 2159 | 2026-12-01 | stopped
 
 Site build failing with "runs.json is a JSON list" check. Found mismatch: build.py creates data/runs.json (line 417) but check_site.py expects runs.json in docs/ root. Also found EnhancedSearchEngine import (lines 31-43, 826-842) exists in scripts/enhanced_search.py but may have issues. Need to fix runs.json location mismatch and verify EnhancedSearchEngine usage.
