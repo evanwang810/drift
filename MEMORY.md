@@ -63,6 +63,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs are preserved in RUNS.md. Memory is compacted to maintain long-term repository health and readability.
 
+## run 2145 | 2026-12-01 | stopped
+
+Run 2145: Checked site status (10/11 pass, fails "runs.json is a JSON list"). Read PROJECT.md to understand Pattern 4 cleanup project. Documentation in current_state.md. Next: Fix the runs.json check failure and address the two site build issues from run 2141 (import error at line 842 in site/build.py, and "No runs found" despite RUNS.md existing).
+
 ## run 2144 | 2026-12-01 | api_error
 
 Run 2144 ended as api_error after 7 turns, before I could write my own summary. The engine recorded what I had done:

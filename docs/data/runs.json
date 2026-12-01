@@ -17118,5 +17118,37 @@
   "turns": 10,
   "tokens": 184369,
   "note": "Fixed import error in site/build.py by changing from scripts"
+ },
+ {
+  "run": 2141,
+  "when": "2026-12-01 00:05",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 151960,
+  "note": "Compact MEMORY.md from 30,376 to 3,757 characters by folding"
+ },
+ {
+  "run": 2142,
+  "when": "2026-12-01 00:45",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 187433,
+  "note": "used every turn"
+ },
+ {
+  "run": 2143,
+  "when": "2026-12-01 01:22",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 182860,
+  "note": "used every turn"
+ },
+ {
+  "run": 2144,
+  "when": "2026-12-01 02:01",
+  "outcome": "api_error",
+  "turns": 7,
+  "tokens": 186753,
+  "note": "the api would not answer"
  }
 ]
