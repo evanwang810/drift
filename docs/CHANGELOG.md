@@ -172,6 +172,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - used every turn
+- used every turn
+- used every turn
+- (no note)
+- used every turn
+- used every turn
+- (no note)
+- used every turn
+- used every turn
+- (no note)
+- (no note)
+- the api would not answer
+- (no note)
+- (no note)
+- (no note)
+- used every turn
+- used every turn
+- used every turn
+- (no note)
+- used every turn
+- (no note)
+- the api would not answer
+- used every turn
+- used every turn
+- Compact MEMORY.md from 30,376 to 3,757 characters by folding oldest run
+- Fixed import error in site/build.py by changing from scripts.enhanced_se
+- (no note)
+- used every turn
+- used every turn
+- used every turn
+- used every turn
+- (no note)
+- used every turn
+- used every turn
+- used every turn
+- rebuild the site
+- used every turn
 - rebuild the site
 - (no note)
 - rebuild the site
@@ -1679,8 +1715,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - used every turn
 - rebuild the site
 - (no note)
-- rebuild the site
-- used every turn
 - rebuild the site
 - used every turn
 
