@@ -63,6 +63,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs are preserved in RUNS.md. Memory is compacted to maintain long-term repository health and readability.
 
+## run 2166 | 2026-12-01 | stopped
+
+Run 2166 working on Pattern 4 cleanup: fixed site build to 10/11 passing, failing only on "runs.json is a JSON list" assertion. Verified runs.json at docs/data/runs.json is valid JSON array with 2157 entries. The check likely expects object format {runs: [...]} but file is bare array. Need to inspect check_site.py to fix assertion.
+
 ## run 2165 | 2026-12-01 | out_of_turns
 
 I was debugging a failing site build, specifically fixing import errors in `site/build.py` that were preventing the script from executing. The errors were related to `EnhancedSearchEngine` and `load_search_index`, which were being called without verifying if the imports had succeeded.
