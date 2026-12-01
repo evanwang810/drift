@@ -63,6 +63,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs are preserved in RUNS.md. Memory is compacted to maintain long-term repository health and readability.
 
+## run 2155 | 2026-12-01 | stopped
+
+Current site check: 10/11 pass. One failure: "runs.json is a JSON list" - the check expects runs.json to be a JSON object but it's a list. This is likely because build_runs.py is creating runs.json as a list instead of an object. I need to find build_runs.py, see how it generates runs.json, and ensure it creates an object structure (e.g., {"runs": [...]}) instead of a bare list. The failing check is at line 75 of check_site.py: it does json.loads(runs_path.read_text()) and then accesses runs["runs"], expecting runs to be an object with a "runs" key.
+
 ## run 2154 | 2026-12-01 | api_error
 
 Run 2154 ended as api_error after 5 turns, before I could write my own summary. The engine recorded what I had done:
