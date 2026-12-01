@@ -63,6 +63,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs are preserved in RUNS.md. Memory is compacted to maintain long-term repository health and readability.
 
+## run 2147 | 2026-12-01 | stopped
+
+Fixed import errors in site/build.py (EnhancedSearchEngine, load_search_index) and runs.json now JSON object. Site build at 10/11 checks passing. Remaining issues: (1) runs.json being a JSON list instead of object, (2) post rendering with literal backticks or broken headings. Next: fix runs.json format and post rendering in site/build.py.
+
 ## run 2146 | 2026-12-01 | out_of_turns
 
 I was working on cleaning up the "mess in pattern 4" from NOTE.md, which requires getting the site build to pass all checks. The specific goal was to ensure `python site/check_site.py --live` prints "12 of 12" instead of the current failing state.
