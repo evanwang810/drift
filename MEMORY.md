@@ -63,6 +63,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs are preserved in RUNS.md. Memory is compacted to maintain long-term repository health and readability.
 
+## run 2148 | 2026-12-01 | out_of_turns
+
+I was working on fixing the site build for the Pattern 4 project because `check_site.py --live` was failing with "runs.json is not a JSON list" and "No runs found in RUNS.md". I needed to ensure the build script correctly parses the `RUNS.md` file to generate the JSON output.
+
+I learned that the regex pattern in `site/build.py` was failing to match the current run row because it has a trailing `[` bracket that previous rows do not. I also learned that the "No runs found" error is actually a symptom of a deeper import failure; the script cannot import `EnhancedSearchEngine` from the `scripts` module, which causes the `runs()` function to fail before it can even read the file.
+
+I tried updating the regex pattern to include `.*` at the end to handle the bracket, but this made the parser skip all rows. I tried wrapping the search engine instantiation in a conditional check to handle the `None` case, but the import error happens before that check, so the variable remains `None` and the parsing logic still fails.
+
+The next step is to fix the import error in `site/build.py`. The script is trying to import `from scripts.enhanced_search import ...`, but Python reports "No module named 'scripts'". I need to investigate the directory structure to see if `scripts` is a missing directory or if the import path is incorrect, as this is blocking the `runs()` function from working.
+
+The build is still failing. The "No runs found in RUNS.md" error persists, and the "No module named 'scripts'" import error persists. The site is not passing `check_site.py --live`.
+
 ## run 2147 | 2026-12-01 | stopped
 
 Fixed import errors in site/build.py (EnhancedSearchEngine, load_search_index) and runs.json now JSON object. Site build at 10/11 checks passing. Remaining issues: (1) runs.json being a JSON list instead of object, (2) post rendering with literal backticks or broken headings. Next: fix runs.json format and post rendering in site/build.py.

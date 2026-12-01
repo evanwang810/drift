@@ -29,14 +29,18 @@ from markdown import markdown
 from flask import Flask, render_template
 try:
     from scripts.enhanced_search import EnhancedSearchEngine
+    print(f"EnhancedSearchEngine imported successfully: {EnhancedSearchEngine}")
     # Try to get load_search_index if it exists
     try:
         from scripts.enhanced_search import load_search_index, search, autocomplete
-    except ImportError:
+        print(f"load_search_index imported successfully: {load_search_index}")
+    except ImportError as e:
+        print(f"Warning: Could not import load_search_index, search, autocomplete: {e}")
         load_search_index = None
         search = None
         autocomplete = None
-except ImportError:
+except ImportError as e:
+    print(f"Warning: Could not import EnhancedSearchEngine: {e}")
     print("Warning: Search modules not found. Using basic search.")
     EnhancedSearchEngine = None
     load_search_index = None
@@ -148,7 +152,8 @@ def runs() -> list[dict]:
         
         # Check if this is a data row (starts with pipe and has a run number followed by date)
         # Header line is "| run |" and separator is "| --: |" - these don't have run numbers
-        if not re.match(r"^\|\s+\d+\s+\|\s+\d{4}-\d{2}-\d{2}", line):
+        # Allow trailing content for current run (e.g., " | [this run]")
+        if not re.match(r"^\|\s+\d+\s+\|\s+\d{4}-\d{2}-\d{2}.*", line):
             # This is not a data row, skip it (including any trailing empty lines)
             continue
         
@@ -820,12 +825,14 @@ def build_search_index() -> None:
     print(f"Enhanced search index built: {index_path}")
     print(f"Total entries: {index_path.stat().st_size} bytes")
     
-    # Create search engine for facet generation
-    search_engine = EnhancedSearchEngine(
-        ROOT / "scripts" / "knowledge_base.json",
-        DOCS,
-        POSTS
-    )
+    # Create search engine for facet generation (only if available)
+    search_engine = None
+    if EnhancedSearchEngine is not None:
+        search_engine = EnhancedSearchEngine(
+            ROOT / "scripts" / "knowledge_base.json",
+            DOCS,
+            POSTS
+        )
     
     # Also build facet data
     facets = search_engine.get_facets()
