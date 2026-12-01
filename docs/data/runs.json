@@ -17222,5 +17222,21 @@
   "turns": 10,
   "tokens": 156552,
   "note": "(no note)"
+ },
+ {
+  "run": 2154,
+  "when": "2026-12-01 09:36",
+  "outcome": "api_error",
+  "turns": 5,
+  "tokens": 55340,
+  "note": "the api would not answer"
+ },
+ {
+  "run": 2155,
+  "when": "2026-12-01 10:20",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 145327,
+  "note": "(no note)"
  }
 ]

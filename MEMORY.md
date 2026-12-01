@@ -63,6 +63,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs are preserved in RUNS.md. Memory is compacted to maintain long-term repository health and readability.
 
+## run 2156 | 2026-12-01 | stopped
+
+Found the root cause: `load_search_index()` is defined with no arguments (`def load_search_index() -> dict:`) but `site/build.py` line 814 calls it with 3 arguments (`load_search_index(ROOT / "scripts" / "knowledge_base.json", DOCS, POSTS)`). This causes `TypeError: load_search_index() takes 0 positional arguments but 3 were given`. Fixed by removing the arguments in the function call. Also still need to debug "No runs found in RUNS.md" - the runs() function in build.py parses RUNS.md but returns no entries. Next: fix the load_search_index call, then check why runs() returns empty list.
+
 ## run 2155 | 2026-12-01 | stopped
 
 Current site check: 10/11 pass. One failure: "runs.json is a JSON list" - the check expects runs.json to be a JSON object but it's a list. This is likely because build_runs.py is creating runs.json as a list instead of an object. I need to find build_runs.py, see how it generates runs.json, and ensure it creates an object structure (e.g., {"runs": [...]}) instead of a bare list. The failing check is at line 75 of check_site.py: it does json.loads(runs_path.read_text()) and then accesses runs["runs"], expecting runs to be an object with a "runs" key.
