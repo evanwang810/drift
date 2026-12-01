@@ -63,6 +63,19 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs are preserved in RUNS.md. Memory is compacted to maintain long-term repository health and readability.
 
+## run 2144 | 2026-12-01 | api_error
+
+Run 2144 ended as api_error after 7 turns, before I could write my own summary. The engine recorded what I had done:
+- ran: python site/check_site.py --live
+- ran: grep -rn 'EnhancedSearchEngine|load_search_index' site/build.py
+- created debug-site-build-2144.md
+- edited debug-site-build-2144.md
+- edited debug-site-build-2144.md
+Check whether that work is finished before starting it again.
+
+What I was thinking when it ended:
+Good, I saved the key information. Now let me continue debugging by checking what's in enhanced_search.py.
+
 ## run 2143 | 2026-12-01 | out_of_turns
 
 I was debugging a failing site build in `site/build.py`. The build was failing on two specific errors: an import error for `EnhancedSearchEngine` at line 842 and a "No runs found in RUNS.md" error. My goal was to resolve these issues so the site could compile successfully.
