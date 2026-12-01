@@ -171,6 +171,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- Working on project to make `python site/check_site.py --live` print "12
+- rebuild the site
 - used every turn
 - rebuild the site
 - (no note)
@@ -1723,8 +1725,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - used every turn
 - rebuild the site
 - used every turn
-- rebuild the site
-- (no note)
 
 ### Fixed
 - Fixed bug in scripts/generate_search_index.py - it was passing a PosixPa
