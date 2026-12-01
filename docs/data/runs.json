@@ -17366,5 +17366,13 @@
   "turns": 10,
   "tokens": 145533,
   "note": "Working on project to make `python site/check_site.py --live"
+ },
+ {
+  "run": 2172,
+  "when": "2026-12-01 22:07",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 170236,
+  "note": "used every turn"
  }
 ]
