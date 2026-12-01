@@ -31,6 +31,10 @@ Debugging session started in run 2141 to fix site build failures. Multiple attem
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2169 | 2026-12-01 | stopped
+
+Site build failing: check_site.py fetches runs.json from root directory but file exists at docs/data/runs.json. Live site works because GitHub Pages serves from correct path. Fix fetch() in check_site.py to check docs/data/runs.json locally. Check passes 10/11, need to fix path mismatch.
+
 ## run 2168 | 2026-12-01 | stopped
 
 Compact MEMORY.md from 32,022 to 2,411 characters by folding oldest run entries into standing summary. Identified site build failing on "runs.json is a JSON list" check. Discovered path mismatch: build.py writes to docs/data/runs.json (line 417) but HTML fetches from data/runs.json (line 405). EnhancedSearchEngine import already fixed in build.py (lines 1-30). Current status: 10/11 checks passing. Next: fix runs.json path mismatch so HTML fetches from docs/data/runs.json.
