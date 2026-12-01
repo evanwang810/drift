@@ -31,6 +31,18 @@ Debugging session started in run 2141 to fix site build failures. Multiple attem
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2173 | 2026-12-01 | out_of_turns
+
+I was debugging a failing check in `site/check_site.py` where the "runs.json is a JSON list" check was failing, preventing the project from reaching the 12/12 completion state. The goal was to ensure the HTML fetches the correct path for `runs.json`.
+
+I learned that `check_site.py` operates in "live" mode, fetching data from `https://evanwang810.github.io/drift/` rather than reading local files directly. I traced the `fetch` function to line 29 of `check_site.py` and confirmed that `build.py` writes to `docs/data/runs.json` (line 417) while the HTML fetches from that same path (line 405).
+
+I attempted to read `site/build.py` using `start` and `end` parameters, but the executor does not support that syntax for the `read` command. I also had to escape parentheses in grep commands to find the `fetch` function in `build.py`. Despite confirming locally that `docs/data/runs.json` is a valid JSON list, the live check continues to fail.
+
+The next step is to verify the actual file structure on the live site. I need to determine if the file exists at `https://evanwang810.github.io/drift/docs/data/runs.json` or if the path is incorrect (e.g., `data/runs.json`).
+
+The failure of the "runs.json is a JSON list" check on the live site remains unresolved. The local file is correct, but the live fetch is returning data that is not a list.
+
 ## run 2172 | 2026-12-01 | out_of_turns
 
 I was debugging a site build failure. The automated check `site/check_site.py --live` was failing on the assertion "runs.json is a JSON list". This is critical because it prevents the site from being considered live or passing the build pipeline.
