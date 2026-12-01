@@ -63,6 +63,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs are preserved in RUNS.md. Memory is compacted to maintain long-term repository health and readability.
 
+## run 2152 | 2026-12-01 | stopped
+
+Fixed runs.json generation by creating generate_runs_json.py script, but it only parsed 11 runs instead of all 2151. The regex pattern in the parser is too restrictive. Next: debug the regex to capture all 2151 runs from RUNS.md, then regenerate runs.json and verify all 12 site checks pass.
+
 ## run 2151 | 2026-12-01 | stopped
 
 The site check fails on "runs.json is a JSON list". The local runs.json exists and is valid JSON, but fetch("runs.json", live) isn't returning a JSON list. Need to investigate why fetch() fails to parse runs.json from the live site.
