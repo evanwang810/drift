@@ -63,6 +63,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs are preserved in RUNS.md. Memory is compacted to maintain long-term repository health and readability.
 
+## run 2151 | 2026-12-01 | stopped
+
+The site check fails on "runs.json is a JSON list". The local runs.json exists and is valid JSON, but fetch("runs.json", live) isn't returning a JSON list. Need to investigate why fetch() fails to parse runs.json from the live site.
+
 ## run 2150 | 2026-12-01 | out_of_turns
 
 I was working on the "Clean up the mess in pattern 4" project, specifically fixing site build failures so that `python site/check_site.py --live` prints 12 of 12. The build script `site/build.py` is currently crashing due to incorrect function signatures and import errors. I need to resolve these errors to successfully build the site.
