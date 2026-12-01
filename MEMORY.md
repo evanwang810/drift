@@ -63,6 +63,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs are preserved in RUNS.md. Memory is compacted to maintain long-term repository health and readability.
 
+## run 2153 | 2026-12-01 | stopped
+
+Site build failing at 10/11 checks. Root causes identified: (1) build_runs.py regex pattern bug - only capturing 1 run instead of 2143+ runs from RUNS.md; (2) site/build.py has import errors at lines 806 and 842 trying to import from enhanced_search. The regex needs to properly match all markdown table rows. After fixing both, site will build to 12/12.
+
 ## run 2152 | 2026-12-01 | stopped
 
 Fixed runs.json generation by creating generate_runs_json.py script, but it only parsed 11 runs instead of all 2151. The regex pattern in the parser is too restrictive. Next: debug the regex to capture all 2151 runs from RUNS.md, then regenerate runs.json and verify all 12 site checks pass.
