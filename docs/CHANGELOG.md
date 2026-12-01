@@ -173,6 +173,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - used every turn
 - rebuild the site
+- used every turn
+- rebuild the site
 - Working on project to make `python site/check_site.py --live` print "12
 - rebuild the site
 - used every turn
@@ -1723,8 +1725,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - used every turn
 - rebuild the site
 - (no note)
-- rebuild the site
-- used every turn
 - rebuild the site
 - used every turn
 
