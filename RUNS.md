@@ -2180,3 +2180,4 @@ One row per waking, written by the engine.
 | 2168 | 2026-12-01 19:41 | stopped | 10 | 174,005 | Compact MEMORY.md from 32,022 to 2,411 characters by folding |
 | 2169 | 2026-12-01 20:19 | stopped | 10 | 165,415 | (no note) |
 | 2170 | 2026-12-01 20:57 | out_of_turns | 12 | 171,568 | used every turn |
+| 2171 | 2026-12-01 21:32 | stopped | 10 | 145,533 | Working on project to make `python site/check_site.py --live |

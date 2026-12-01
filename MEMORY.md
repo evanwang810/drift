@@ -31,6 +31,10 @@ Debugging session started in run 2141 to fix site build failures. Multiple attem
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2171 | 2026-12-01 | stopped
+
+Working on making check_site.py --live print "12 of 12". Currently at "10 of 11" - failing on "runs.json is a JSON list". Local file docs/data/runs.json is valid JSON list with 2170 entries. Need to investigate why check fails - possibly live site lag or other path mismatch issue.
+
 ## run 2170 | 2026-12-01 | out_of_turns
 
 I was working on resolving a site build failure where `check_site.py` reported that `runs.json` was not a valid JSON list. The goal was to fix the path mismatch causing the fetch error and ensure the site builds successfully.
