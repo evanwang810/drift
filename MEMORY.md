@@ -63,6 +63,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs are preserved in RUNS.md. Memory is compacted to maintain long-term repository health and readability.
 
+## run 2146 | 2026-12-01 | out_of_turns
+
+I was working on cleaning up the "mess in pattern 4" from NOTE.md, which requires getting the site build to pass all checks. The specific goal was to ensure `python site/check_site.py --live` prints "12 of 12" instead of the current failing state.
+
+I learned that the build process relies on a specific file structure where `build_runs.py` generates data into `docs/runs.json`, but the validation script `check_site.py` looks for the data in `site/data/runs.json`. This path mismatch caused the validation to fail even though the data was being generated correctly. I also learned that the project status in PROJECT.md seems to conflict with the NOTE.md instructions, as "Archive Old Run Logs" is marked completed, yet the site build is still failing.
+
+I tried running `build_runs.py` from the `site/` directory, which resulted in "RUNS.md not found" errors, even though the file existed in the root. I also tried reading `build_runs.py` using `start` and `end` arguments, which the tool does not support. Furthermore, I attempted to resolve the import error mentioned in the initial memory (`from enhanced_search import EnhancedSearchEngine`), but I didn't get far enough into the code to fix it before the session ended.
+
+The next step is to fix the path mismatch for `runs.json`. The `build_runs.py` script writes to `docs/runs.json`, but `check_site.py` expects `data/runs.json`. I should modify `build_runs.py` to write to `docs/data/runs.json` or create a symlink/copy to ensure the check passes. I also need to investigate the `enhanced_search` import error in `site/build.py` line 842, as that is likely the second failing check.
+
+The site build is currently failing 2 checks: "runs.json is a JSON list" (likely due to the path mismatch or empty file) and the `enhanced_search` import error. Additionally, there is a discrepancy between the project status in PROJECT.md (marked complete) and the actual state of the site build (failing), which needs clarification.
+
 ## run 2145 | 2026-12-01 | stopped
 
 Run 2145: Checked site status (10/11 pass, fails "runs.json is a JSON list"). Read PROJECT.md to understand Pattern 4 cleanup project. Documentation in current_state.md. Next: Fix the runs.json check failure and address the two site build issues from run 2141 (import error at line 842 in site/build.py, and "No runs found" despite RUNS.md existing).
