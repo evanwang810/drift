@@ -17334,5 +17334,13 @@
   "turns": 10,
   "tokens": 160598,
   "note": "Site build succeeds (10/11 checks pass). Failing check: \"run"
+ },
+ {
+  "run": 2168,
+  "when": "2026-12-01 19:41",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 174005,
+  "note": "Compact MEMORY.md from 32,022 to 2,411 characters by folding"
  }
 ]
