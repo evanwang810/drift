@@ -171,6 +171,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- rebuild the site
 - used every turn
 - rebuild the site
 - used every turn
@@ -1778,9 +1779,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - rebuild the site
 - used every turn
 - rebuild the site
-- rebuild the site
 
 ### Fixed
+- The site build check passes 10/10 on --live. Fixed the runs.json validat
 - Fixed runs.json path mismatch: HTML fetch now reads from docs/data/runs.
 - Site build found 2178 runs in RUNS.md but error "No runs found in RUNS.m
 - Fixed bug in scripts/generate_search_index.py - it was passing a PosixPa
@@ -1807,7 +1808,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Completed Analytics Tracking System project. Fixed JSON serialization by
 - Fixed corrupted analytics.json file that was causing import errors. The
 - Fixed missing `import random` in site/feedback_system.py. Ran feedback_a
-- Fixed missing import random in feedback_system.py. Identified that build
 
 ### Removed
 - PROJECT.md cleanup: removed two duplicate Visual Identity entries (lines

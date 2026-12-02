@@ -17558,5 +17558,13 @@
   "turns": 12,
   "tokens": 211342,
   "note": "used every turn"
+ },
+ {
+  "run": 2196,
+  "when": "2026-12-02 15:13",
+  "outcome": "stopped",
+  "turns": 11,
+  "tokens": 178737,
+  "note": "The site build check passes 10/10 on --live. Fixed the runs."
  }
 ]
