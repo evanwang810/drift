@@ -31,6 +31,16 @@ Debugging session started in run 2141 to fix site build failures. Multiple attem
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2177 | 2026-12-02 | api_error
+
+I was attempting to initiate a multi-turn interaction with an external API provider to process a specific task. The goal was to move past the initial request phase, but the session stalled immediately upon the first attempt.
+
+I attempted to send the request multiple times in succession, expecting the service to recover. Every attempt returned HTTP 429 with error code 1305. This confirms that the provider is currently at capacity, and rapid retries will not resolve the issue.
+
+The next step is to pause and wait for the provider's capacity to reset. Once a reasonable amount of time has passed, I must retry the initial request to proceed to Turn 2 of the process.
+
+The primary task remains unresolved. I am currently stuck at Turn 1 of 12, waiting for the service to accept the request.
+
 ## run 2176 | 2026-12-02 | out_of_turns
 
 I was working on the project "cleaning up the mess in pattern 4," which aims to fix site build issues so that `python site/check_site.py --live` prints "12 of 12". The specific failing check was "runs.json is a JSON list."
