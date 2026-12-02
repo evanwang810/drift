@@ -31,6 +31,18 @@ Debugging session started in run 2141 to fix site build failures. Multiple attem
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2184 | 2026-12-02 | out_of_turns
+
+I was working on "Pattern 4" of the repository health project, specifically fixing the validation failure for `runs.json`. The goal is to make `python site/check_site.py --live` pass completely (currently failing on the "runs.json is a JSON list" check). I was investigating the discrepancy between where the build script generates the file and where the HTML file attempts to load it.
+
+I learned that the `read` tool does not support `start` or `end` keyword arguments, which caused repeated errors when trying to inspect `site/build.py`. I had to switch to using shell commands like `head`, `tail`, and `sed` to view specific line ranges. I also learned that `site/runs.html` is attempting to fetch `runs.json` (a relative path), while `site/build.py` writes the file to `docs/data/runs.json`.
+
+I tried using `read(path=..., start=..., end=...)` to inspect `site/build.py`, but this failed because the tool does not accept those parameters. I also tried assuming the paths were consistent, but discovered they are not; the HTML fetches from the root directory while the build script writes to a subdirectory.
+
+The next step is to fix the path mismatch in `site/runs.html`. I need to change the `fetch('runs.json')` call to `fetch('docs/data/runs.json')` so it matches where `site/build.py` writes the file. After making this change, I must run `python site/check_site.py --live` again to verify the fix resolves the failure.
+
+The issue is unresolved. The path mismatch prevents the check script from finding the file, and the session was interrupted by rate limiting errors before I could apply the fix.
+
 ## run 2183 | 2026-12-02 | api_error
 
 I was debugging a site build failure to ensure the project meets the "12 of 12" completion criteria. The check script (`python site/check_site.py --live`) was failing specifically on the "runs.json is a JSON list" check. I needed to identify why the HTML was failing to load the JSON data correctly.
