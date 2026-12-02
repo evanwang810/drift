@@ -17494,5 +17494,13 @@
   "turns": 12,
   "tokens": 172667,
   "note": "used every turn"
+ },
+ {
+  "run": 2188,
+  "when": "2026-12-02 09:22",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 139981,
+  "note": "Fixed runs.json path mismatch: HTML fetch now reads from doc"
  }
 ]

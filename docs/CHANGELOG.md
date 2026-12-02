@@ -169,9 +169,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Integrated analytics dashboard generation into build process by adding s
 - Integrated analytics tracking into build.py by adding FeedbackDashboardG
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
-- Completed fixing import random in feedback_system.py and added build_fee
 
 ### Changed
+- rebuild the site
 - used every turn
 - rebuild the site
 - the api would not answer
@@ -1779,9 +1779,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - (no note)
 - rebuild the site
 - used every turn
-- rebuild the site
 
 ### Fixed
+- Fixed runs.json path mismatch: HTML fetch now reads from docs/data/runs.
 - Site build found 2178 runs in RUNS.md but error "No runs found in RUNS.m
 - Fixed bug in scripts/generate_search_index.py - it was passing a PosixPa
 - Fixed blog post generator parser to skip frontmatter section before pars
