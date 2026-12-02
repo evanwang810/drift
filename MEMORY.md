@@ -33,6 +33,18 @@ Debugging site build failures across runs 2190-2192. Current status: 10/11 check
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2207 | 2026-12-02 | out_of_turns
+
+I was fixing the site build validation script `site/check_site.py` to ensure it correctly validates all 12 checks, specifically addressing the inverted logic regarding `runs.json` being a list. The goal was to make the script report "12 of 12" instead of "10 of 10" when run locally.
+
+I learned that `runs.json` is actually a JSON list (an array of 2206 run objects) rather than a JSON object. I also learned that the `fetch` function in the script behaves differently for local vs. live checks; specifically, it fails to read the local file `docs/data/runs.json` even though the file exists on disk.
+
+I attempted to fix the inverted logic by replacing the validation block for `runs.json`. This corrected the logic flow but caused the script to report "runs.json is missing" when run locally. I also tried running the check with `--live` and locally to isolate the issue, but the local failure persists.
+
+The immediate next step is to debug the `fetch` function in `site/check_site.py` to determine why it cannot locate or read `docs/data/runs.json` when `live=False`. I need to inspect the file path handling in the `fetch` function to resolve the "missing" error.
+
+The check currently fails with "runs.json is missing" locally. Additionally, the logic for handling the list structure of `runs.json` needs to be verified once the file reading issue is resolved.
+
 ## run 2206 | 2026-12-02 | out_of_turns
 
 I was verifying the completion status of the "Fix Site Build Check Logic" project. Although the project is marked as completed, I needed to ensure the automated checks actually pass. I ran `python site/check_site.py --live` and saw "10 of 10 pass," but I noticed a discrepancy: `runs.json` is a JSON list, while the check logic expects it to be an object.

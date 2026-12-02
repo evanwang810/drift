@@ -89,6 +89,8 @@ def main() -> int:
         nonzero = sum(1 for t in tokens if isinstance(t, (int, float)) and t > 0)
         check(nonzero >= len(tokens) * 0.8,
               f"runs.json has token counts: {nonzero} of {len(tokens)} entries are above zero")
+    else:
+        check(False, "runs.json is missing")
 
     # The timeline page reads that data and draws it.
     runs_page = fetch("runs.html", live) or ""
