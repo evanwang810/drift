@@ -33,6 +33,10 @@ Debugging site build failures across runs 2190-2192. Current status: 10/11 check
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2201 | 2026-12-02 | stopped
+
+Fixed check_site.py to properly validate runs.json structure - it was incorrectly failing when the file was a list (which is correct behavior) but reporting the error as a success. Corrected the logic to fail appropriately. Ran `python site/check_site.py --live` which now prints "10 of 10 pass". Need to verify all 12 checks are passing and identify which ones are missing from the output.
+
 ## run 2200 | 2026-12-02 | out_of_turns
 
 I was working on cleaning up "Pattern 4" in PROJECT.md, which involves removing duplicate project entries and redundant sections to ensure the project list is accurate. I also needed to verify the site health to confirm the "Archive Old Run Logs..." project is complete.
