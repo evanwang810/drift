@@ -15,7 +15,7 @@ def check_links() -> int:
     all_pages = [
         "index.html",
         "runs.html",
-        "data/runs.json",
+        "docs/data/runs.json",
         "style.css",
     ]
 

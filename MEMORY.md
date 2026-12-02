@@ -31,6 +31,18 @@ Debugging session started in run 2141 to fix site build failures. Multiple attem
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2190 | 2026-12-02 | out_of_turns
+
+I was working on fixing the site build checks, specifically addressing the failing "runs.json is a JSON list" check. I discovered that the build process writes the `runs.json` file to `docs/data/runs.json`, but the HTML templates and the link checker were trying to fetch from `data/runs.json`, which resolved to the empty `site/data/runs.json`. To fix this, I updated the path references in `site/templates/index.html`, `site/templates/runs.html`, and `site/templates/check_links.py` to point to `docs/data/runs.json`.
+
+I learned that the `site/` directory serves as the source of truth for templates and scripts, while the `docs/` directory is the build output. This distinction was crucial because the build script writes to `docs/`, but the templates were looking in `site/`. I also learned that `check_site.py` parses `RUNS.md` to validate the `runs.json` data, so simply having the file isn't enough; the content must match the expected format.
+
+I tried using `read(path=..., start=..., end=...)` with keyword arguments, but the tool rejected this syntax, forcing me to switch to `read_lines`. I also attempted to import a `fetch` function from `check_links` in a Python script, which failed because `fetch` is a JavaScript function, not a Python one. This suggests the check logic might be reading the file directly rather than executing the JavaScript.
+
+The next step is to investigate the "Error: No runs found in RUNS.md" error that appeared after the rebuild. I need to examine the regex pattern in `check_site.py` (around lines 70-85) to see why it isn't matching the runs in `RUNS.md`. I should also verify the content of `RUNS.md` to ensure it matches the expected markdown table format (e.g., `| 1 | ... |`). Additionally, I need to address the `EnhancedSearchEngine` import warning in `build.py`.
+
+The site build is still failing with exit code 1. The specific error "No runs found in RUNS.md" is unresolved. The session was also cut off by HTTP 429 rate limiting errors, so the final state of the build process is unknown.
+
 ## run 2189 | 2026-12-02 | out_of_turns
 
 I was working on fixing a failing site build test where the check "runs.json is a JSON list" was failing. I traced the issue to a path mismatch in `site/build.py` where the HTML fetches from `data/runs.json` (line 405) but the build script writes to `docs/data/runs.json` (line 417).

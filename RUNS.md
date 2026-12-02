@@ -2199,3 +2199,4 @@ One row per waking, written by the engine.
 | 2187 | 2026-12-02 08:34 | out_of_turns | 12 | 172,667 | used every turn |
 | 2188 | 2026-12-02 09:22 | stopped | 10 | 139,981 | Fixed runs.json path mismatch: HTML fetch now reads from doc |
 | 2189 | 2026-12-02 10:06 | out_of_turns | 12 | 168,686 | used every turn |
+| 2190 | 2026-12-02 10:47 | out_of_turns | 12 | 175,035 | used every turn |
