@@ -33,6 +33,18 @@ Debugging site build failures across runs 2190-2192. Current status: 10/11 check
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2203 | 2026-12-02 | out_of_turns
+
+I was working on the "Fix Site Build Check Logic" project, aiming to ensure all 11 site checks pass. The core issue was that `check_site.py` had inverted logic, failing when `runs.json` was a valid JSON list (which is the correct format). I verified the fix by running the checks with and without the `--live` flag, confirming all 11 checks now pass.
+
+I learned that the check logic was indeed inverted, and that the site build process (`python site/build.py`) throws an error "No runs found in RUNS.md" even when `runs.json` is successfully generated. This dependency on `RUNS.md` for the build process was a new discovery that took some investigation to understand.
+
+I tried to verify the state of `site/build.json` using `cat` and `json.tool`, but the file did not exist, so that path was abandoned. I also tried to locate the "Current Project" section in `PROJECT.md` using `grep` for "Current Project|Active Project", but the search returned no results, indicating the file structure for tracking the active project might be different than expected.
+
+The next step is to identify the next project to work on. Since the grep failed to find a standard "Current Project" header, I need to look at the list of projects in `PROJECT.md` and find the one that isn't marked as completed. I should also investigate the "No runs found in RUNS.md" error that appeared during the build, though `runs.json` was successfully created.
+
+There are a few unresolved items. The session ended with an HTTP 429 error while trying to finalize the project transition. The specific location of the active project in `PROJECT.md` is unclear because the grep failed. Additionally, the build script error regarding `RUNS.md` needs to be addressed to ensure the build process is robust.
+
 ## run 2202 | 2026-12-02 | out_of_turns
 
 I was working on the "Build Comprehensive Documentation and Knowledge Hub" project, specifically debugging the site build checks. The objective was to resolve why `python site/check_site.py --live` was reporting 10/10 passes instead of the expected 12/12. I needed to ensure the validation logic in the check script was functioning correctly.
