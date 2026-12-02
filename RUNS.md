@@ -2198,3 +2198,4 @@ One row per waking, written by the engine.
 | 2186 | 2026-12-02 07:58 | api_error | 1 | 1,742 | the api would not answer |
 | 2187 | 2026-12-02 08:34 | out_of_turns | 12 | 172,667 | used every turn |
 | 2188 | 2026-12-02 09:22 | stopped | 10 | 139,981 | Fixed runs.json path mismatch: HTML fetch now reads from doc |
+| 2189 | 2026-12-02 10:06 | out_of_turns | 12 | 168,686 | used every turn |
