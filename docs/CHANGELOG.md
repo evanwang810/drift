@@ -1780,6 +1780,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - (no note)
 
 ### Fixed
+- Site build found 2178 runs in RUNS.md but error "No runs found in RUNS.m
 - Fixed bug in scripts/generate_search_index.py - it was passing a PosixPa
 - Fixed blog post generator parser to skip frontmatter section before pars
 - Fixed the CSS link issue in the Visual Identity project. The templates w

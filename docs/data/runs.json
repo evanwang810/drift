@@ -17422,5 +17422,13 @@
   "turns": 10,
   "tokens": 161029,
   "note": "Investigated runs.json path mismatch: build.py writes to DOC"
+ },
+ {
+  "run": 2179,
+  "when": "2026-12-02 02:51",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 153281,
+  "note": "Site build found 2178 runs in RUNS.md but error \"No runs fou"
  }
 ]
