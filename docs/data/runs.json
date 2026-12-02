@@ -17582,5 +17582,13 @@
   "turns": 12,
   "tokens": 189658,
   "note": "(no note)"
+ },
+ {
+  "run": 2199,
+  "when": "2026-12-02 17:27",
+  "outcome": "stopped",
+  "turns": 11,
+  "tokens": 194787,
+  "note": "Fixed dead links by removing external authentication pages ("
  }
 ]

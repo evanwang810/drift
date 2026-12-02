@@ -1783,6 +1783,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - used every turn
 
 ### Fixed
+- Fixed dead links by removing external authentication pages (`/login`, `/
 - The site build check passes 10/10 on --live. Fixed the runs.json validat
 - Fixed runs.json path mismatch: HTML fetch now reads from docs/data/runs.
 - Site build found 2178 runs in RUNS.md but error "No runs found in RUNS.m
