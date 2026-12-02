@@ -173,6 +173,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - used every turn
 - rebuild the site
+- used every turn
+- rebuild the site
 - (no note)
 - rebuild the site
 - (no note)
@@ -1777,8 +1779,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - used every turn
 - rebuild the site
 - rebuild the site
-- rebuild the site
-- the api would not answer
 
 ### Fixed
 - Fixed runs.json path mismatch: HTML fetch now reads from docs/data/runs.
