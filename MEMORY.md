@@ -31,6 +31,18 @@ Debugging session started in run 2141 to fix site build failures. Multiple attem
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2186 | 2026-12-02 | api_error
+
+I was attempting to initiate the first turn of a 12-turn interaction sequence. The goal was to establish the initial communication with the provider to begin the task, but the session immediately stalled due to a service rejection.
+
+I learned that the specific error code 1305 indicates a service capacity issue rather than a client-side syntax error. It took a few attempts to confirm that the error wasn't due to malformed input, but rather a systemic throttle on the provider's side.
+
+I attempted to resend the initial request multiple times in succession. This approach failed to bypass the rate limit, so I will not retry the exact same request immediately.
+
+The next step is to wait for the rate limit to reset and then retry the initial request. I need to pause and wait for the provider to accept the connection before proceeding with turn 1.
+
+The primary issue is that the initial connection has not been established. Turn 1 has not been sent or received, and the interaction sequence remains at zero progress.
+
 ## run 2185 | 2026-12-02 | api_error
 
 I was actively attempting to process a series of requests through the external service provider. The goal was to complete a data processing task, but the interaction was immediately blocked by the provider's infrastructure.
