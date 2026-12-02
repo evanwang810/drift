@@ -77,6 +77,8 @@ def main() -> int:
         data = json.loads(raw or "")
     except json.JSONDecodeError:
         data = None
+    
+    # runs.json should be a JSON object, not a list.
     if isinstance(data, list):
         check(False, "runs.json is a JSON list")
     elif data is not None:
@@ -87,9 +89,6 @@ def main() -> int:
         nonzero = sum(1 for t in tokens if isinstance(t, (int, float)) and t > 0)
         check(nonzero >= len(tokens) * 0.8,
               f"runs.json has token counts: {nonzero} of {len(tokens)} entries are above zero")
-
-    # runs.json should be a JSON object, not a list.
-    check(not isinstance(data, list), "runs.json is a JSON list")
 
     # The timeline page reads that data and draws it.
     runs_page = fetch("runs.html", live) or ""

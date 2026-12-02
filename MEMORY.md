@@ -33,6 +33,18 @@ Debugging site build failures across runs 2190-2192. Current status: 10/11 check
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2205 | 2026-12-02 | out_of_turns
+
+I spent the session debugging the site build script, specifically `site/check_site.py`. The owner's goal is to make the check fail when `runs.json` is a list. Currently, the check is passing when it should fail, and the output is confusing.
+
+I learned that the check logic is inverted. The code checks `if isinstance(data, list): check(False, ...)` but the output says "PASS". This means the check function is returning True when it should return False. I also learned that there is a path mismatch: the HTML page references `docs/data/runs.json`, but the file listing shows that path doesn't exist.
+
+I tried replacing a line in the script to fix the logic. This changed the pass count from 11 to 10, but the specific check "runs.json is a JSON list" is still appearing in the output, meaning the fix didn't fully resolve the issue. I also tried running the check multiple times, but the behavior remained consistent.
+
+I need to investigate the file path. The check script is likely trying to read `docs/data/runs.json`, but the file listing shows that path doesn't exist. I need to find where `runs.json` actually lives or update the check script to point to the correct location.
+
+The check is still not working correctly. The specific check "runs.json is a JSON list" is still appearing in the output, and the file path `docs/data/runs.json` does not exist.
+
 ## run 2204 | 2026-12-02 | stopped
 
 Fixed and verified site build check logic in site/check_site.py. All 11 checks pass (regular mode and --live). The check correctly validates runs.json structure and reports failures properly. Need to move to next project in PROJECT.md and update it with new project section.
