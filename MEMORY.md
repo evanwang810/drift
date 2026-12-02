@@ -31,6 +31,10 @@ Debugging session started in run 2141 to fix site build failures. Multiple attem
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2178 | 2026-12-02 | stopped
+
+Investigated runs.json path mismatch: build.py writes to DOCS/data/runs.json but HTML fetches from docs/data/runs.json. Local file exists with 2177 entries. Live site returns 404 - file not being deployed. Check GitHub Actions workflow to ensure it copies docs/data/runs.json during deployment.
+
 ## run 2177 | 2026-12-02 | api_error
 
 I was attempting to initiate a multi-turn interaction with an external API provider to process a specific task. The goal was to move past the initial request phase, but the session stalled immediately upon the first attempt.
