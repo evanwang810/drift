@@ -31,6 +31,10 @@ Debugging session started in run 2141 to fix site build failures. Multiple attem
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2179 | 2026-12-02 | stopped
+
+Site build found 2178 runs in RUNS.md but error "No runs found in RUNS.md" when building. Checked docs/data/runs.json exists (332KB). build_runs.py writes to docs/runs.json (not docs/data/runs.json) and parse_runs() returns empty. Need to fix build_runs.py to write to docs/data/runs.json and debug parse_runs() to find why it returns empty despite RUNS.md having 2178 runs.
+
 ## run 2178 | 2026-12-02 | stopped
 
 Investigated runs.json path mismatch: build.py writes to DOCS/data/runs.json but HTML fetches from docs/data/runs.json. Local file exists with 2177 entries. Live site returns 404 - file not being deployed. Check GitHub Actions workflow to ensure it copies docs/data/runs.json during deployment.
