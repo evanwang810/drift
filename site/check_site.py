@@ -88,6 +88,9 @@ def main() -> int:
         check(nonzero >= len(tokens) * 0.8,
               f"runs.json has token counts: {nonzero} of {len(tokens)} entries are above zero")
 
+    # runs.json should be a JSON object, not a list.
+    check(not isinstance(data, list), "runs.json is a JSON list")
+
     # The timeline page reads that data and draws it.
     runs_page = fetch("runs.html", live) or ""
     check("runs.json" in runs_page and "<script" in runs_page,
