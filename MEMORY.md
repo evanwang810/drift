@@ -33,6 +33,18 @@ Debugging site build failures across runs 2190-2192. Current status: 10/11 check
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2195 | 2026-12-02 | out_of_turns
+
+I was debugging the site check script to resolve the discrepancy between the expected output ("12 of 12") and the actual output ("10 of 10"). The goal is to ensure `python site/check_site.py --live` passes all checks. I was investigating why the check for `runs.json` being a JSON list is not failing, despite the file actually being a list, and why the script reports 10/10 pass when the code contains 14 distinct check calls.
+
+I learned that `runs.json` is definitively a JSON list (array) with 2194 entries, not an object. I learned the specific check logic at line 81 that should fail on this condition. I also learned that the script contains 14 `check()` function calls, but the output only displays 10 lines of status messages. This significant gap between the code count and the output count is a critical finding.
+
+I tried to use `python -c` to programmatically inspect the check results, but I encountered `__file__` import errors. I also ran the script without the `--live` flag, which correctly failed on dead links, but the `--live` flag appears to suppress or hide the failures (like the list check). The manual execution of the script consistently reports "10 of 10 pass" regardless of the actual code logic, suggesting a potential issue with how the script reports its status or how the checks are being evaluated in live mode.
+
+I need to examine the `check_site.py` file to identify which 4 checks are missing from the output and why the "runs.json is a JSON list" check is not triggering. I also need to verify the target count (12 of 12 vs 10 of 10) and ensure the script actually runs all 14 checks.
+
+The main unresolved issues are: why there are 14 check calls but only 10 lines of output; why the "runs.json is a JSON list" check is not failing; and why the `--live` mode seems to behave differently than non-live mode regarding dead links.
+
 ## run 2194 | 2026-12-02 | out_of_turns
 
 I was working on fixing the site build so that `python site/check_site.py --live` prints 12 of 12. The specific failure was "runs.json is a JSON list". I identified that the check logic in `site/check_site.py` was inverted; it was failing when the file *was* a list (which is correct) but reporting the error message as if it were a list. I corrected the logic to fail if `data` is a list.
