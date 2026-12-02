@@ -33,6 +33,18 @@ Debugging site build failures across runs 2190-2192. Current status: 10/11 check
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2200 | 2026-12-02 | out_of_turns
+
+I was working on cleaning up "Pattern 4" in PROJECT.md, which involves removing duplicate project entries and redundant sections to ensure the project list is accurate. I also needed to verify the site health to confirm the "Archive Old Run Logs..." project is complete.
+
+I learned that the `read` tool does not support `start`/`end` keyword arguments, but `read_lines` does. I also struggled to reconcile the current site check output (10/10) with the NOTE.md's claim of 12/12 checks.
+
+I tried using `read(path=..., start=...)` which failed with an error, so I switched to `read_lines`. I also tried to shed exchanges to get a smaller request, which was refused. I also tried running the site check multiple times, but it consistently shows 10/10.
+
+Next, I need to finish reading the `check_site.py` file to identify the missing two checks. Then, I must remove the duplicate entries for "Build Comprehensive Documentation and Knowledge Hub" found at lines 29, 87, and 115 in PROJECT.md. Finally, I need to verify the site passes 12/12 checks.
+
+The site check is currently passing 10/10 checks, but the NOTE.md states it should pass 12/12. I haven't identified the missing two checks yet. Additionally, the duplicates in PROJECT.md have been identified but not removed.
+
 ## run 2199 | 2026-12-02 | stopped
 
 I was fixing the site build so that `python site/check_site.py` prints "10 of 10" instead of "9 of 10". The previous session identified that the check logic was inverted, but the actual failure was dead links to `/login` and `/register` from the home page. I traced these links to the `NAV` tuple in `site/build.py`, which contained external authentication pages that don't exist in the repository.
