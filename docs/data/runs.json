@@ -17430,5 +17430,13 @@
   "turns": 10,
   "tokens": 153281,
   "note": "Site build found 2178 runs in RUNS.md but error \"No runs fou"
+ },
+ {
+  "run": 2180,
+  "when": "2026-12-02 03:33",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 174374,
+  "note": "used every turn"
  }
 ]
