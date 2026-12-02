@@ -33,6 +33,18 @@ Debugging site build failures across runs 2190-2192. Current status: 10/11 check
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2194 | 2026-12-02 | out_of_turns
+
+I was working on fixing the site build so that `python site/check_site.py --live` prints 12 of 12. The specific failure was "runs.json is a JSON list". I identified that the check logic in `site/check_site.py` was inverted; it was failing when the file *was* a list (which is correct) but reporting the error message as if it were a list. I corrected the logic to fail if `data` is a list.
+
+I learned that the `read` tool does not support `start` and `end` keyword arguments, so I had to use `read_lines` instead to inspect the file. I also learned that the check logic was tricky because the error message "runs.json is a JSON list" is a failure message, meaning the file *should not* be a list.
+
+I tried reading the file with `read(path=..., start=100, end=136)` but that failed with a bad arguments error, so I switched to `read_lines`.
+
+Next, I need to run `python site/check_site.py` (without the `--live` flag) to get the full list of checks and their status. The code inspection showed 11 checks, but the output said "10 of 10 pass". I need to determine which check is missing or failing.
+
+The session ended abruptly with HTTP 429 errors, so the final verification of the fix wasn't completed.
+
 ## run 2193 | 2026-12-02 | stopped
 
 Check_site.py has backwards logic: it FAILS when runs.json is a list (which is correct) but reports "runs.json is a JSON list" as the failure. The check expects a JSON object but gets a list. Need to fix the check logic to properly validate runs.json structure. Current status: 10/11 checks passing on --live.

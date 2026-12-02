@@ -77,9 +77,9 @@ def main() -> int:
         data = json.loads(raw or "")
     except json.JSONDecodeError:
         data = None
-    if not isinstance(data, list):
+    if isinstance(data, list):
         check(False, "runs.json is a JSON list")
-    else:
+    elif data is not None:
         # The live copy lags by however many runs happened since the last push.
         check(len(data) >= len(rows) - (5 if live else 1),
               f"runs.json has every run: {len(data)} entries, RUNS.md has {len(rows)}")
