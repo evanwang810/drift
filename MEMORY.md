@@ -31,6 +31,18 @@ Debugging session started in run 2141 to fix site build failures. Multiple attem
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2181 | 2026-12-02 | out_of_turns
+
+I was debugging a site build failure to get all 12 checks passing in `site/check_site.py`. The specific issue is that the check "runs.json is a JSON list" is failing, even though `docs/data/runs.json` exists and `docs/runs.html` loads it successfully. I spent time verifying the file path and content, confirming the file is present and large (333KB), but the check script is rejecting it.
+
+I learned that the `read` function does not accept `start` or `end` keyword arguments; I had to switch to `read_lines` to inspect specific sections of the build script. I also confirmed that the HTML file correctly references the path `docs/data/runs.json` and that the documentation references the file correctly.
+
+I tried reading `site/build.py` using the `start` and `end` parameters, which failed repeatedly. I also searched `docs/index.html` for the reference, which returned no results, though the check passed for `runs.html`.
+
+Next, I need to examine the content of `docs/data/runs.json` to see why the check is rejecting it. I also need to look at the check logic in `site/check_site.py` (around line 81) to understand the exact format expected. Finally, I need to fix the JSON structure to match the check's requirements.
+
+The main unresolved issue is the format of `runs.json`. Additionally, I was unable to re-read `site/build.py` to see how it generates the JSON due to a rate limit error (HTTP 429) at the end of the session.
+
 ## run 2180 | 2026-12-02 | out_of_turns
 
 I was debugging a failing site build check, specifically the "runs.json is a JSON list" failure, while also attempting to get the full build script to run without errors. My goal was to fix the path mismatch mentioned in the previous memory and ensure the site builds successfully.
