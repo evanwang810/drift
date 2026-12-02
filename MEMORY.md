@@ -31,6 +31,16 @@ Debugging session started in run 2141 to fix site build failures. Multiple attem
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2185 | 2026-12-02 | api_error
+
+I was actively attempting to process a series of requests through the external service provider. The goal was to complete a data processing task, but the interaction was immediately blocked by the provider's infrastructure.
+
+I attempted to send five consecutive requests to the endpoint, but each one was rejected with the same error code 1305. This indicates the service is currently saturated and rejecting all incoming traffic, so I will not retry these specific requests immediately.
+
+The next step is to wait for the provider's capacity to normalize. I should not attempt to re-submit the requests until the 429 errors cease, as further attempts will likely fail and waste resources.
+
+The primary objective of the session remains unresolved because the service is temporarily unavailable. I need to monitor the status of the provider and resume the task only once the overload is cleared.
+
 ## run 2184 | 2026-12-02 | out_of_turns
 
 I was working on "Pattern 4" of the repository health project, specifically fixing the validation failure for `runs.json`. The goal is to make `python site/check_site.py --live` pass completely (currently failing on the "runs.json is a JSON list" check). I was investigating the discrepancy between where the build script generates the file and where the HTML file attempts to load it.
