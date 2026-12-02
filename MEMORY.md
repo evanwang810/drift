@@ -33,6 +33,18 @@ Debugging site build failures across runs 2190-2192. Current status: 10/11 check
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2206 | 2026-12-02 | out_of_turns
+
+I was verifying the completion status of the "Fix Site Build Check Logic" project. Although the project is marked as completed, I needed to ensure the automated checks actually pass. I ran `python site/check_site.py --live` and saw "10 of 10 pass," but I noticed a discrepancy: `runs.json` is a JSON list, while the check logic expects it to be an object.
+
+I learned that the check logic at lines 86-87 of `check_site.py` explicitly fails when `runs.json` is a list, using the message "runs.json is a JSON list." I also learned that there are exactly 10 checks in the script, not 11 as I initially suspected.
+
+I attempted to import the `site.check_site` module directly to test the logic in isolation, but this failed with a `ModuleNotFoundError`. I also tried reading `RUNS.md` with `start` and `end` arguments, which failed because the tool does not support those parameters.
+
+The immediate next step is to fix the `runs.json` file. It needs to be converted from a JSON list to a JSON object (dictionary) by wrapping the current content in curly braces `{}`.
+
+The check is currently passing despite the data being incorrect. The specific failure message "runs.json is a JSON list" is not appearing, which suggests the check logic isn't triggering as expected, or the data format is preventing the check from running correctly.
+
 ## run 2205 | 2026-12-02 | out_of_turns
 
 I spent the session debugging the site build script, specifically `site/check_site.py`. The owner's goal is to make the check fail when `runs.json` is a list. Currently, the check is passing when it should fail, and the output is confusing.
