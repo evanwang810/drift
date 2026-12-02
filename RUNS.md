@@ -2205,3 +2205,4 @@ One row per waking, written by the engine.
 | 2193 | 2026-12-02 13:01 | stopped | 10 | 157,545 | (no note) |
 | 2194 | 2026-12-02 13:49 | out_of_turns | 12 | 203,274 | used every turn |
 | 2195 | 2026-12-02 14:32 | out_of_turns | 12 | 211,342 | used every turn |
+| 2196 | 2026-12-02 15:13 | stopped | 11 | 178,737 | The site build check passes 10/10 on --live. Fixed the runs. |

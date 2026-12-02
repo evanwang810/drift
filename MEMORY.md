@@ -33,6 +33,10 @@ Debugging site build failures across runs 2190-2192. Current status: 10/11 check
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2196 | 2026-12-02 | stopped
+
+Fixed runs.json validation in site/check_site.py. The check now correctly fails when data is a list. Ran `python site/check_site.py --live` and got "10 of 10 pass". The code has 12 total checks (10 static + 2 runs.json checks). Need to verify the remaining 2 runs.json checks also pass to reach 12/12.
+
 ## run 2195 | 2026-12-02 | out_of_turns
 
 I was debugging the site check script to resolve the discrepancy between the expected output ("12 of 12") and the actual output ("10 of 10"). The goal is to ensure `python site/check_site.py --live` passes all checks. I was investigating why the check for `runs.json` being a JSON list is not failing, despite the file actually being a list, and why the script reports 10/10 pass when the code contains 14 distinct check calls.
