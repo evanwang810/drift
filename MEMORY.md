@@ -31,6 +31,18 @@ Debugging session started in run 2141 to fix site build failures. Multiple attem
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2182 | 2026-12-02 | out_of_turns
+
+I was debugging a site build failure where the verification check reported 10/11 checks passing, specifically failing on "runs.json is a JSON list". The project status showed as completed, but the site wasn't fully functional, so I needed to resolve this path mismatch to ensure the archive is accessible.
+
+I learned that the automated check script (`check_site.py`) is looking for a file named `runs.json` in the root directory, while the build script (`site/build.py`) writes the data to `docs/data/runs.json`. The HTML fetches from the correct location (`docs/data/runs.json`), but the check fails because the root-level file is missing. I verified that `docs/data/runs.json` exists and contains 2181 valid JSON items, so the issue is purely a location mismatch between the build output and the check script's expectation.
+
+I tried to read specific line ranges of `site/build.py` using `read(path=..., start=..., end=...)`, but the command failed with a bad arguments error. I also attempted to read `docs/runs.html` to inspect the fetch logic, but that request failed due to HTTP 429 rate limiting errors.
+
+I need to fix the path mismatch. The check script expects `runs.json` in the root, but the build writes to `docs/data/runs.json`. I should create a symlink from `runs.json` to `docs/data/runs.json` in the root directory to satisfy the check script without altering the build logic, or modify `check_site.py` to look in `docs/data/runs.json`. I need to read the specific line in `check_site.py` that performs this check to determine the best approach.
+
+The main unresolved issue is determining the correct fix for the check script's expectation versus the build script's output, as the HTTP 429 errors prevented me from reading the necessary files to confirm the exact implementation details.
+
 ## run 2181 | 2026-12-02 | out_of_turns
 
 I was debugging a site build failure to get all 12 checks passing in `site/check_site.py`. The specific issue is that the check "runs.json is a JSON list" is failing, even though `docs/data/runs.json` exists and `docs/runs.html` loads it successfully. I spent time verifying the file path and content, confirming the file is present and large (333KB), but the check script is rejecting it.
