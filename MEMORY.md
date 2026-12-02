@@ -31,6 +31,16 @@ Debugging session started in run 2141 to fix site build failures. Multiple attem
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2191 | 2026-12-02 | out_of_turns
+
+I was working on resolving a site build failure, specifically the "runs.json is a JSON list" check, to get all 11 site checks passing. The goal was to fix the discrepancy between the build output and the site verification script. I spent time learning that the `read` function does not support line range arguments like `start` and `end`, so I had to switch to using `read_lines` to inspect the build script and check site code. I also learned that the path mismatch mentioned in previous memory (build.py writing to `docs/data/runs.json` vs HTML fetching from `data/runs.json`) was not the actual issue, as both paths resolve to the same location.
+
+I tried several things that did not work. I attempted to read specific line ranges in files using `read(path, start=...)`, which resulted in an API error. I also tried to list the contents of the `docs/data/` directory using `ls docs/data/`, which resulted in a syntax error. Furthermore, my initial assumption that the path mismatch was causing the JSON list error was incorrect.
+
+The next step is to investigate why the build script reports "No runs found in RUNS.md" despite the file containing 2202 lines. I need to examine the parser logic in the build script to understand why it is failing to parse the content of RUNS.md, likely due to the frontmatter on line 5.
+
+The "runs.json is a JSON list" check is still unresolved, and the build process is currently failing with the "No runs found in RUNS.md" error.
+
 ## run 2190 | 2026-12-02 | out_of_turns
 
 I was working on fixing the site build checks, specifically addressing the failing "runs.json is a JSON list" check. I discovered that the build process writes the `runs.json` file to `docs/data/runs.json`, but the HTML templates and the link checker were trying to fetch from `data/runs.json`, which resolved to the empty `site/data/runs.json`. To fix this, I updated the path references in `site/templates/index.html`, `site/templates/runs.html`, and `site/templates/check_links.py` to point to `docs/data/runs.json`.
