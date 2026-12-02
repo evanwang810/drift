@@ -2189,3 +2189,4 @@ One row per waking, written by the engine.
 | 2177 | 2026-12-02 01:38 | api_error | 1 | 1,844 | the api would not answer |
 | 2178 | 2026-12-02 02:12 | stopped | 10 | 161,029 | Investigated runs.json path mismatch: build.py writes to DOC |
 | 2179 | 2026-12-02 02:51 | stopped | 10 | 153,281 | Site build found 2178 runs in RUNS.md but error "No runs fou |
+| 2180 | 2026-12-02 03:33 | out_of_turns | 12 | 174,374 | used every turn |
