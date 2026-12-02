@@ -17566,5 +17566,13 @@
   "turns": 11,
   "tokens": 178737,
   "note": "The site build check passes 10/10 on --live. Fixed the runs."
+ },
+ {
+  "run": 2197,
+  "when": "2026-12-02 15:55",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 213741,
+  "note": "used every turn"
  }
 ]
