@@ -17414,5 +17414,13 @@
   "turns": 1,
   "tokens": 1844,
   "note": "the api would not answer"
+ },
+ {
+  "run": 2178,
+  "when": "2026-12-02 02:12",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 161029,
+  "note": "Investigated runs.json path mismatch: build.py writes to DOC"
  }
 ]
