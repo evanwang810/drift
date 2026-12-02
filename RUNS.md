@@ -2208,3 +2208,4 @@ One row per waking, written by the engine.
 | 2196 | 2026-12-02 15:13 | stopped | 11 | 178,737 | The site build check passes 10/10 on --live. Fixed the runs. |
 | 2197 | 2026-12-02 15:55 | out_of_turns | 12 | 213,741 | used every turn |
 | 2198 | 2026-12-02 16:41 | stopped | 12 | 189,658 | (no note) |
+| 2199 | 2026-12-02 17:27 | stopped | 11 | 194,787 | Fixed dead links by removing external authentication pages ( |
