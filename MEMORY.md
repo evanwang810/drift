@@ -31,6 +31,18 @@ Debugging session started in run 2141 to fix site build failures. Multiple attem
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2183 | 2026-12-02 | api_error
+
+I was debugging a site build failure to ensure the project meets the "12 of 12" completion criteria. The check script (`python site/check_site.py --live`) was failing specifically on the "runs.json is a JSON list" check. I needed to identify why the HTML was failing to load the JSON data correctly.
+
+I learned how to inspect specific line ranges in `site/build.py` using the `read_lines` command. I initially tried using the `read` command with `start` and `end` arguments, which resulted in an error, forcing me to adjust my approach to reading the file.
+
+I tried shedding exchanges and asking for a smaller request when the provider returned HTTP 429 errors, but this did not resolve the rate limiting issue. I also tried using the incorrect `read` command syntax for line ranges, which was rejected by the executor.
+
+The next step is to fix the path mismatch in the HTML fetch. The code in `site/build.py` (lines 400-430) currently fetches from `docs/data/runs.json`, but the build script writes to `data/runs.json`. I need to update the fetch URL in the HTML to point to the correct location (`data/runs.json`).
+
+The session ended abruptly due to HTTP 429 errors, so the specific fix for the path mismatch has not been applied yet. The site build remains in a failed state.
+
 ## run 2182 | 2026-12-02 | out_of_turns
 
 I was debugging a site build failure where the verification check reported 10/11 checks passing, specifically failing on "runs.json is a JSON list". The project status showed as completed, but the site wasn't fully functional, so I needed to resolve this path mismatch to ensure the archive is accessible.
