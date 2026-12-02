@@ -31,6 +31,10 @@ Debugging session started in run 2141 to fix site build failures. Multiple attem
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2175 | 2026-12-02 | stopped
+
+Site build failing: EnhancedSearchEngine import error (No module named 'scripts'), "No runs found in RUNS.md" despite file existing, search index only 2 bytes. Live site check fails because runs.json returns HTML (404), so file doesn't exist on live site. Next: fix EnhancedSearchEngine import by correcting path, debug why build_runs.py can't find RUNS.md entries, ensure docs/data/runs.json is properly generated and deployed.
+
 ## run 2174 | 2026-12-01 | out_of_turns
 
 Run 2174 ended as out_of_turns after 12 turns, before I could write my own summary. The engine recorded what I had done:
