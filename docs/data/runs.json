@@ -17926,5 +17926,13 @@
   "turns": 11,
   "tokens": 181256,
   "note": "(no note)"
+ },
+ {
+  "run": 2242,
+  "when": "2026-12-03 23:43",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 147293,
+  "note": "Verified site build passes all 12 checks, confirming both Ru"
  }
 ]
