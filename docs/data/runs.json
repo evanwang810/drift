@@ -17902,5 +17902,13 @@
   "turns": 12,
   "tokens": 160865,
   "note": "used every turn"
+ },
+ {
+  "run": 2239,
+  "when": "2026-12-03 21:44",
+  "outcome": "stopped",
+  "turns": 11,
+  "tokens": 201915,
+  "note": "Compact MEMORY.md from 31,201 to 26,439 characters by foldin"
  }
 ]
