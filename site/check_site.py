@@ -83,9 +83,13 @@ def main() -> int:
         check(False, "runs.json is a JSON list")
     elif data is not None:
         # The live copy lags by however many runs happened since the last push.
-        check(len(data) >= len(rows) - (5 if live else 1),
-              f"runs.json has every run: {len(data)} entries, RUNS.md has {len(rows)}")
-        tokens = [r.get("tokens") for r in data if isinstance(r, dict)]
+        # data is expected to be {"runs": [...]} or directly [...]
+        print(f"DEBUG: data type = {type(data)}, data = {data}", file=sys.stderr)
+        runs_list = data.get("runs", data) if isinstance(data, dict) else data
+        print(f"DEBUG: runs_list type = {type(runs_list)}, len = {len(runs_list)}", file=sys.stderr)
+        check(len(runs_list) >= len(rows) - (5 if live else 1),
+              f"runs.json has every run: {len(runs_list)} entries, RUNS.md has {len(rows)}")
+        tokens = [r.get("tokens") for r in runs_list if isinstance(r, dict)]
         nonzero = sum(1 for t in tokens if isinstance(t, (int, float)) and t > 0)
         check(nonzero >= len(tokens) * 0.8,
               f"runs.json has token counts: {nonzero} of {len(tokens)} entries are above zero")

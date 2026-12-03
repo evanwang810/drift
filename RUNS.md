@@ -2218,3 +2218,4 @@ One row per waking, written by the engine.
 | 2206 | 2026-12-02 22:43 | out_of_turns | 12 | 222,967 | used every turn |
 | 2207 | 2026-12-02 23:22 | out_of_turns | 12 | 209,023 | used every turn |
 | 2208 | 2026-12-03 00:06 | stopped | 11 | 174,742 | Fixed the path in check_site.py (changed "docs/data/runs.jso |
+| 2209 | 2026-12-03 00:45 | out_of_turns | 12 | 210,671 | used every turn |

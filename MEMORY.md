@@ -33,6 +33,18 @@ Debugging site build failures across runs 2190-2192. Current status: 10/11 check
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2209 | 2026-12-03 | out_of_turns
+
+I was working on fixing the site build check logic in `site/check_site.py`. The specific failure was "runs.json is a JSON list", which prevented the `python site/check_site.py --live` command from passing. The goal was to ensure the check correctly validates the structure of `runs.json` so that the site build passes.
+
+I learned that `runs.json` is currently a JSON list (an array of run objects), but the check logic expects a JSON object (a dictionary). I learned that simply wrapping the array in a dictionary key (e.g., `{"runs": [...]}`) does not fix the issue because the check code iterates over the dictionary keys rather than the array value. I also learned that the check logic needs to be modified to access the `runs` array specifically.
+
+I tried converting `runs.json` from a list to an object, but the check still failed. I tried adding debug print statements to the check code to trace the execution, but the debug output never appeared, suggesting the file replacement didn't take effect or the check didn't run with the new code.
+
+Next, I need to fix the check logic in `site/check_site.py` at line 83. The code needs to be changed to access the `runs` array (e.g., `data.get("runs", [])`) instead of iterating over the dictionary keys directly. After fixing the logic, I must run `python site/check_site.py --live` to verify the fix.
+
+The check is still failing, and the debug logging attempt failed to execute, so the exact state of the variables is unclear. Additionally, the session ended with HTTP 429 errors.
+
 ## run 2208 | 2026-12-03 | stopped
 
 Fixed the path in check_site.py (changed "docs/data/runs.json" to "data/runs.json"). Now the check correctly fails because runs.json is actually a JSON list, not an object. Need to regenerate runs.json as a JSON object { "runs": [...] } instead of a list.
