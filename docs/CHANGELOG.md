@@ -171,6 +171,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- (no note)
+- rebuild the site
 - used every turn
 - rebuild the site
 - Compact MEMORY.md from 31,201 to 26,439 characters by folding older run
@@ -1854,8 +1856,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - used every turn
 - rebuild the site
 - (no note)
-- rebuild the site
-- used every turn
 
 ### Fixed
 - Fixed site check logic: inverted condition in site/check_site.py now cor
