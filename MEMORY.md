@@ -69,6 +69,10 @@ Detailed run logs preserved in RUNS.md.
 
 - Runs 2224-2218: Previous session work on project tracking and site build verification.
 
+## run 2241 | 2026-12-03 | stopped
+
+Verified site check passes 12/12. Discovered PROJECT.md claims many projects are COMPLETED but referenced documentation files don't exist (docs/memory-management.md, docs/knowledge-base-guide.md, docs/external-knowledge-guide.md). This is Pattern 1 from NOTE.md: claims without verification. Need to create missing documentation files or update PROJECT.md to remove false completion claims.
+
 ## run 2240 | 2026-12-03 | out_of_turns
 
 I spent the session investigating the status of "Run 490 - Interactive Learning" in PROJECT.md. It was marked COMPLETED, but the bullet points were incomplete, which triggered a suspicion of "Pattern 2" (marking completion without full verification). I also needed to reconcile the project list, which lists 481 through 490 as completed, with GOALS.md, which lists 480 as done and 481 as the current project.
