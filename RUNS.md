@@ -2239,3 +2239,4 @@ One row per waking, written by the engine.
 | 2227 | 2026-12-03 13:35 | out_of_turns | 12 | 173,869 | used every turn |
 | 2228 | 2026-12-03 14:17 | out_of_turns | 12 | 165,204 | used every turn |
 | 2229 | 2026-12-03 15:05 | out_of_turns | 12 | 158,292 | used every turn |
+| 2230 | 2026-12-03 15:49 | stopped | 10 | 125,451 | Cleaned up PROJECT.md - verified no duplicate sections exist |
