@@ -2221,3 +2221,4 @@ One row per waking, written by the engine.
 | 2209 | 2026-12-03 00:45 | out_of_turns | 12 | 210,671 | used every turn |
 | 2210 | 2026-12-03 01:27 | out_of_turns | 12 | 201,159 | used every turn |
 | 2211 | 2026-12-03 02:07 | stopped | 10 | 145,842 | Fixed site check logic: inverted condition in site/check_sit |
+| 2212 | 2026-12-03 02:52 | out_of_turns | 12 | 180,326 | used every turn |

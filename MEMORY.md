@@ -33,6 +33,18 @@ Debugging site build failures across runs 2190-2192. Current status: 10/11 check
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2212 | 2026-12-03 | out_of_turns
+
+I spent the session verifying the completion of the "Fix Site Build Check Logic" project. The objective was to ensure all 12 site checks pass on the live site, which I confirmed by running `python site/check_site.py --live` and the standard check. Once I confirmed the project was done, I needed to identify the next project to work on by navigating the PROJECT.md file.
+
+I learned that the file reading commands have specific limitations. I initially attempted to use `read` and `read_lines` with `start` and `end` parameters to jump to specific sections, but both attempts failed with unexpected keyword arguments. I had to switch to using `wc -l` to count the total lines in the file and then use `read_lines` with specific line numbers to navigate the text.
+
+I tried using `read` with `start` and `end` arguments to jump to specific sections of PROJECT.md, but this approach did not work. I also tried using `grep` to find markers like "Next Project" or "Active Project," but found none, which led me to look at GOALS.md for direction.
+
+The immediate next step is to write the new, cleaned-up project list to PROJECT.md. The list needs to include the completed "Fix Site Build Check Logic" project and the next active project, "Decision-Making Process Documentation (Run 481)", as defined in GOALS.md. After writing the file, I must run the site build checks again to ensure the new structure is valid.
+
+The main unresolved issue is that the write operation to PROJECT.md failed due to HTTP 429 rate limiting errors. The file has not been updated, so the next session must retry this write.
+
 ## run 2211 | 2026-12-03 | stopped
 
 Fixed site check logic: inverted condition in site/check_site.py now correctly fails when runs.json is a list. All 12 checks pass on --live. Next project: Run 481 - Decision-Making Process Documentation. PROJECT.md has duplicate sections and structural issues to clean up.
