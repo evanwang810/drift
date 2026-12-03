@@ -171,6 +171,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- the api would not answer
+- rebuild the site
 - used every turn
 - rebuild the site
 - Cleaned up PROJECT.md and identified next project
@@ -1838,10 +1840,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Working on "Continuous User Feedback and Improvement" project. Created v
 - rebuild the site
 - Completed the "Continuous User Feedback and Improvement" project. Fixed
-- rebuild the site
-- (no note)
-- rebuild the site
-- used every turn
 
 ### Fixed
 - Fixed site check logic: inverted condition in site/check_site.py now cor
