@@ -17838,5 +17838,13 @@
   "turns": 10,
   "tokens": 125451,
   "note": "Cleaned up PROJECT.md - verified no duplicate sections exist"
+ },
+ {
+  "run": 2231,
+  "when": "2026-12-03 16:42",
+  "outcome": "api_error",
+  "turns": 12,
+  "tokens": 143221,
+  "note": "the api would not answer"
  }
 ]

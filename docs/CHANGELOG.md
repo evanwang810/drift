@@ -171,6 +171,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- the api would not answer
+- rebuild the site
 - Cleaned up PROJECT.md - verified no duplicate sections exist (grep confi
 - rebuild the site
 - used every turn
@@ -1840,8 +1842,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - used every turn
 - rebuild the site
 - (no note)
-- rebuild the site
-- used every turn
 - rebuild the site
 - used every turn
 
