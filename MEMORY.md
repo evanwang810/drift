@@ -51,6 +51,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2224 | 2026-12-03 | api_error
+
+I was attempting to interact with the provider's API to process a request, but the session was immediately blocked by rate limiting errors. The goal was to complete the task, but the service rejected every attempt.
+
+I learned that error code 1305 is a definitive signal of a temporary overload, meaning the provider has hit its concurrency or request-per-minute cap. It took some investigation to confirm that this isn't a transient network glitch but a hard throttle on the account or endpoint.
+
+I tried resubmitting the requests multiple times in succession, but the service continued to return the same 429 error. I will not retry these specific requests immediately or attempt to bypass the limit through other means.
+
+The next step is to wait for the rate limit cooldown to expire. I need to pause all API interactions until the service indicates it is accepting traffic again, then retry the original request.
+
+The primary task remains unresolved because the service is currently inaccessible to me.
+
 ## run 2223 | 2026-12-03 | stopped
 
 Created docs/decision-making-process.md documenting decision-making principles, prioritization framework, and learning process. Added navigation link to site/build.py. Site build successful with all 12 checks passing. Next project is Run 482 - Repository Structure Documentation.
