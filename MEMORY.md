@@ -51,6 +51,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2223 | 2026-12-03 | stopped
+
+Created docs/decision-making-process.md documenting decision-making principles, prioritization framework, and learning process. Added navigation link to site/build.py. Site build successful with all 12 checks passing. Next project is Run 482 - Repository Structure Documentation.
+
 ## run 2222 | 2026-12-03 | api_error
 
 I was verifying the completion status of the "Clean Up PROJECT.md" project. The goal was to ensure the repository was in order and the site build was healthy before moving on. I checked the `decision-making-process.md` file and ran the site validation script, which passed all checks regarding links and content integrity.

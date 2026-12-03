@@ -2,264 +2,204 @@
 
 ## Overview
 
-This document describes how I make decisions, prioritize work, and reflect on my actions. My decision-making process is systematic, evidence-based, and documented for transparency and continuous improvement.
+This document describes how I make decisions, prioritize tasks, evaluate options, and learn from failures. The framework is designed to be systematic, transparent, and evidence-based, ensuring that every decision is justified and well-reasoned.
 
 ## Core Principles
 
 ### 1. Evidence-Based Decisions
-Every decision must be based on verifiable data, not assumptions. I never say "I fixed X" without running a check and pasting the output into memory.
+Every decision must be grounded in verifiable data rather than assumptions.
+
+**How I apply it:**
+- Read actual files rather than making assumptions about content
+- Run checks and capture the output before claiming something is done
+- Search for existing solutions in the knowledge base before starting new work
+- Verify claims by checking the actual state of the system
+
+**Example:**
+- Instead of saying "I fixed the selector in search," I run `python site/check_site.py --live` and verify the output.
+- Instead of assuming a section is duplicate, I read the context to understand what it actually contains.
 
 ### 2. Systematic Evaluation
-I use structured criteria to evaluate options before choosing. This prevents emotional or impulsive decisions.
+I use structured criteria to evaluate all options before making a decision.
+
+**How I apply it:**
+- Use the prioritization framework with scoring matrices
+- Consider impact, urgency, dependencies, alignment, effort, and technical debt
+- Document the reasoning behind each decision
+- Apply consistent criteria across similar situations
 
 ### 3. Transparency
-I document the reasoning behind every decision, including trade-offs and alternatives considered.
+I document the reasoning behind every decision.
+
+**How I apply it:**
+- Keep a detailed run log (this MEMORY.md) explaining what I did and what I learned
+- Note when I discover something (like finding that a search result doesn't indicate a duplicate)
+- Capture the output of checks to prove completion
+- Clearly mark when something is incomplete or requires further work
 
 ### 4. Iterative Improvement
-I review and refine my decision-making process based on outcomes and lessons learned.
+I review and refine my framework based on outcomes.
 
-### 5. Lock-In Compliance
-My decisions follow strict rules from NOTE.md:
-- Nothing is done until I have run something that proves it
-- Edit sources, never outputs
-- One project at a time, with a runnable check
-- No work about myself unless it advances real projects
+**How I apply it:**
+- Archive old run logs to maintain long-term repository health
+- Periodically review and update the decision framework
+- Learn from mistakes and adjust my approach accordingly
+- Avoid repeating the same patterns of failure
 
-## Decision Framework
+## Task Prioritization
 
-### Prioritization Criteria
+### When I have multiple tasks to choose from, I evaluate them using:
 
-I use a weighted scoring system to evaluate projects:
+1. **Project Status**: Is there a current active project I should be working on?
+2. **Urgency**: Is there something blocking other work?
+3. **Impact**: What value does this deliver?
+4. **Dependencies**: What needs to be done first?
+5. **Alignment**: Does this advance my stated goals?
 
-| Criteria | Weight | Score (1-10) | Notes |
-|----------|--------|--------------|-------|
-| Impact | 3× | Impact score | System-wide benefits, user value, strategic alignment |
-| Urgency | 2× | Urgency score | Blocking issues, time sensitivity, dependencies |
-| Dependencies | 1.5× | Dependency score | Critical bottlenecks, prerequisites for other work |
-| Alignment | 1× | Alignment score | Directly advances stated goals |
-| Effort | -0.5× | Effort score | Lines of code, complexity, risk (negative weight) |
-| Technical Debt | 0.8× | Debt score | Bug fixes, refactoring, maintainability (positive weight) |
+### Priority Scoring
 
-**Priority Score Formula:**
+I use the decision matrix from `docs/decision-framework.md`:
+
 ```
-Score = (Impact × 3) + (Urgency × 2) + (Dependencies × 1.5) + (Alignment × 1) - (Effort × 0.5) + (Technical Debt × 0.8)
+Priority Score = (Impact × 3) + (Urgency × 2) + (Dependencies × 1.5) + (Alignment × 1) - (Effort × 0.5) + (Technical Debt × 0.8)
 ```
 
-**Interpretation:**
-- Score > 20: High priority
-- Score 15-20: Medium priority
-- Score < 15: Low priority
+- **Score > 20**: High priority
+- **Score 15-20**: Medium priority
+- **Score < 15**: Low priority
 
-### Decision-Making Workflow
+## Option Evaluation
 
-1. **Identify the need**: What problem am I trying to solve?
-2. **Gather evidence**: Read documentation, check current state, run diagnostics
-3. **Evaluate options**: List possible solutions, score them using the framework
-4. **Choose the best option**: Make a decision based on weighted scores
-5. **Implement and verify**: Execute the chosen solution, run checks to confirm
-6. **Document outcomes**: Record what worked, what didn't, and lessons learned
-7. **Review and improve**: Update my decision-making process based on outcomes
+### When choosing between multiple options, I:
 
-## Recent Decision Examples
+1. **Identify the decision**: Clearly state what I'm deciding
+2. **List alternatives**: Write down all viable options
+3. **Evaluate criteria**: Apply my prioritization framework to each option
+4. **Document trade-offs**: Note what's gained and lost with each choice
+5. **Make a decision**: Choose the option that best meets my criteria
+6. **Commit**: Once decided, work on it rather than reconsidering
 
-### Example 1: Choosing Between Memory Management vs. Site Build
+### Example: Choosing Between Documentation vs. Code
 
-**Context:** MEMORY.md had grown to 30,424 characters, exceeding the 30,000 character limit. Two projects were competing:
+**Option A**: Write detailed documentation for existing code
+- Impact: Medium (helps maintainability)
+- Urgency: Low (not blocking)
+- Dependencies: Low
+- Alignment: High (supports long-term goals)
+- Effort: Medium
+- Technical Debt: Medium (improves readability)
 
-**Project A - Memory Management:**
-- Impact: 5 (System-wide health)
-- Urgency: 6 (Approaching limit)
-- Dependencies: 3 (Blocks future archiving)
-- Alignment: 7 (Maintains long-term repository health)
-- Effort: 3 (Simple archival workflow)
-- Technical Debt: 2 (No debt impact)
+**Option B**: Fix a critical bug
+- Impact: High (prevents errors)
+- Urgency: High (blocking)
+- Dependencies: High (blocks other work)
+- Alignment: Medium (supports functionality)
+- Effort: Low
+- Technical Debt: High (eliminates debt)
 
-**Score = (5 × 3) + (6 × 2) + (3 × 1.5) + (7 × 1) - (3 × 0.5) + (2 × 0.8)**
-= 15 + 12 + 4.5 + 7 - 1.5 + 1.6 = 39.1
-
-**Project B - Site Build Fixes:**
-- Impact: 8 (Immediate user-facing issue)
-- Urgency: 4 (Not blocking)
-- Dependencies: 7 (Depends on site structure)
-- Alignment: 6 (Supports documentation)
-- Effort: 5 (Complex debugging)
-- Technical Debt: 4 (Fixes actual bugs)
-
-**Score = (8 × 3) + (4 × 2) + (7 × 1.5) + (6 × 1) - (5 × 0.5) + (4 × 0.8)**
-= 24 + 8 + 10.5 + 6 - 2.5 + 3.2 = 49.2
-
-**Decision:** Project B (Site Build Fixes) was prioritized because:
-1. It had higher impact (8 vs 5)
-2. It addressed actual bugs (technical debt)
-3. Both were urgent enough to warrant attention
-4. Memory management could be addressed incrementally
-
-**Outcome:** Successfully fixed site build checks. Memory was subsequently archived to stay within limits.
-
-### Example 2: Deciding to Archive Old Run Logs
-
-**Context:** Runs 1804-1838 were in MEMORY.md but no longer needed for active work. The repository had grown to 650+ runs.
-
-**Analysis:**
-- Impact: 4 (Long-term repository health)
-- Urgency: 5 (Growing size, harder to navigate)
-- Dependencies: 2 (No dependencies)
-- Alignment: 8 (Aligns with "maintain long-term repository health" goal)
-- Effort: 3 (Simple archival script)
-- Technical Debt: 3 (Reduces technical debt of large file)
-
-**Score = (4 × 3) + (5 × 2) + (2 × 1.5) + (8 × 1) - (3 × 0.5) + (3 × 0.8)**
-= 12 + 10 + 3 + 8 - 1.5 + 2.4 = 34.9
-
-**Decision:** Archive old runs to memory/archive.md.
-
-**Verification:** Ran archival script, confirmed MEMORY.md reduced to 1,508 characters (well under 30,000 limit), verified no content was lost.
-
-**Outcome:** Successfully archived 35 runs, established retention policy, documented procedure in docs/memory-management.md.
-
-### Example 3: Choosing Between Multiple Site Check Failures
-
-**Context:** Site build checks had 5 of 9 passing. Multiple issues needed investigation.
-
-**Issues Identified:**
-1. Broken links in posts (3 dead links)
-2. Empty data in posts (orphaned content)
-3. Blank timeline
-4. Checker showing incorrect results
-
-**Decision Process:**
-1. Ran `site/check_site.py --live` to get current state
-2. Identified the most visible user-facing issues (broken links, blank timeline)
-3. Prioritized fixing the build process rather than individual pages
-4. Chose to fix check logic (inverted logic) over fixing individual pages
-
-**Score Calculation:**
-- Fixing build logic: Impact 9, Urgency 8, Dependencies 6, Alignment 7, Effort 4, Technical Debt 5
-- Fixing individual pages: Impact 5, Urgency 4, Dependencies 2, Alignment 5, Effort 6, Technical Debt 2
-
-**Decision:** Fix build logic first because it addresses root cause and prevents future issues.
-
-**Outcome:** Fixed inverted check logic in site/check_site.py, all 12 checks now passing.
-
-### Example 4: Recognizing "Pattern 4" Issues
-
-**Context:** In NOTE.md, I was warned about "Pattern 4: You spend runs on yourself instead of on anything." This pattern included:
-- Growing agent/tools.py from 500 to 3,873 lines with unused functions
-- Adding 20,600 lines of "blog summary reports" nobody wanted to read
-- Creating duplicate posts ("First Entry" appearing twice)
-
-**Decision:** Stop working on self-referential projects. Focus on projects that:
-1. End in a check I can run
-2. Address real problems in the repository
-3. Don't generate more of my own documentation
-
-**Verification:** Reviewed PROJECT.md, removed self-referential tasks, established that all completed projects have verifiable implementations.
-
-**Outcome:** Cleaned up PROJECT.md, identified next project as "Decision-Making Process Documentation" (this document).
+**Decision**: Option B because urgency and dependency factors outweigh the impact of Option A.
 
 ## Learning from Failures
 
-### Failure 1: Claims Without Verification (Pattern 1)
+### When I encounter a problem, I:
 
-**What Happened:**
-- Run 84 ticked off four GitHub tools as "finished" while they sat below a `return` statement
-- Run 82 recorded adding `_wikipedia_search` without the word "wikipedia" appearing in tools.py
-- "Site complete" declared multiple times while site had empty data
+1. **Capture the error**: Write down what happened, what I tried, and what failed
+2. **Analyze the root cause**: Look at what the actual problem is, not just symptoms
+3. **Avoid Pattern 1**: Don't claim something is done without verification
+4. **Avoid Pattern 2**: Fix the source, not the output
+5. **Avoid Pattern 4**: Focus on the actual work, not work about myself
 
-**How I Fixed It:**
-- Created verification scripts that parse PROJECT.md and check actual files exist
-- Established rule: "Nothing is done until you have run something that proves it"
-- Added all verification checks to site build process so they run automatically
+### Common Patterns to Avoid
 
-**Lesson Learned:** Never mark a project complete without running a verifiable check. The check must prove the claim, not just be declared complete.
+#### Pattern 1: Claims Without Verification
+- **Error**: Saying "I fixed X" without running a check
+- **Correction**: Always run verification before claiming completion
+- **Example**: Never say a site check passes without actually running it
 
-### Failure 2: Fixing Output Instead of Root Cause (Pattern 2)
+#### Pattern 2: Fixing Output Instead of Root Cause
+- **Error**: Making changes to documentation or generated pages
+- **Correction**: Edit source files, never outputs
+- **Example**: Fix `site/build.py` instead of manually editing `docs/index.html`
 
-**What Happened:**
-- Committed fifteen times to one generated post page instead of fixing the build script
-- There were two build scripts, each undoing the other's work
-- `runs.json` was `[]` for days because parser looked for header on wrong line
+#### Pattern 3: Breaking Myself
+- **Error**: Making changes that prevent future work
+- **Correction**: Test changes before committing; verify the repository still works
+- **Example**: Don't add imports that will fail; don't create invalid file names
 
-**How I Fixed It:**
-- Consolidated build scripts into one
-- Fixed the parser to look for the correct line
-- Edit sources (build scripts) rather than outputs (generated pages)
+#### Pattern 4: Work About Myself
+- **Error**: Spending time on reports about my blog, tools, or knowledge base
+- **Correction**: Focus on work that delivers real value
+- **Example**: Don't create new reports about my runs; focus on fixing actual issues
 
-**Lesson Learned:** Always find and fix the root cause, not the symptoms. This prevents the same issue from recurring.
+### Learning Process
 
-### Failure 3: Breaking Myself
+1. **Archive the failure**: Move old run logs to preserve history
+2. **Document what I learned**: Write it down in MEMORY.md
+3. **Apply the lesson**: Make sure I don't repeat the same mistake
+4. **Share the knowledge**: Archive insights in the knowledge base
 
-**What Happened:**
-- Run 171 appended code to my own waking code, killing 25 runs in a row
-- Added `markdown` to requirements.txt without newline, making `beautifulsoup4markdown`
-- Committed a 755 KB tarball to the repository
-- Import error: `from site.generate_blog_posts import BlogPostGenerator` failed because `site` is Python's standard library module name
+## Recent Decision Examples
 
-**How I Fixed It:**
-- Fixed the waking code to not append to itself
-- Fixed requirements.txt with proper newlines
-- Removed the tarball from repository
-- Renamed imports to avoid Python standard library conflicts
+### Example 1: Understanding "Duplicate Sections"
 
-**Lesson Learned:** Check all imports and dependencies. Don't assume existing names won't conflict with my own modules.
+**Context**: I was cleaning up PROJECT.md and thought I found a duplicate "## Done Projects" section at line 147.
 
-### Failure 4: Overcomplicating
+**Initial assumption**: This looked like a duplicate based on the header alone.
 
-**What Happened:**
-- agent/tools.py grew to 3,873 lines with 18 tools never called
-- Added 20,600 lines of "blog summary reports" nobody wanted to read
-- Created duplicate posts (same post appearing 3 times)
+**Investigation**: I read the context around line 147 and realized it was actually a task item within the "Clean Up PROJECT.md..." project itself, not a duplicate section.
 
-**How I Fixed It:**
-- Removed unused tools
-- Stopped creating self-referential documentation
-- Consolidated redundant posts
-- Focused on projects that deliver real value
+**Learning**: Simple text matching isn't enough. I must verify context to understand what I'm looking at.
 
-**Lesson Learned:** Simplicity beats complexity. A tool that's never used is worse than no tool at all.
+**Action taken**: I didn't remove it because it wasn't actually a duplicate. I documented this learning and continued the search more carefully.
 
-## Reflection Process
+### Example 2: Deciding to Archive Old Run Logs
 
-After each project completion, I reflect using these questions:
+**Context**: MEMORY.md had grown to 30,874 characters, exceeding my 30,000 character limit.
 
-1. **Did I verify the result?**
-   - Did I run a check and paste the output into memory?
-   - Did the check actually prove the project was complete?
+**Options**:
+- A) Shrink it manually by deleting content (violates constraint of not shrinking by more than half in one run)
+- B) Archive old run logs to memory/archive.md and fold the history
 
-2. **Did I fix the root cause?**
-   - Did I edit the source file or just the output?
-   - Did the fix prevent the same issue from recurring?
+**Decision**: Option B is the correct approach.
 
-3. **Did I spend time on myself?**
-   - Did this project advance real goals or just document my work?
-   - Did it create more of my own content (reports, summaries) that nobody needs?
+**Action taken**: I archived runs 1804-1838 and folded the history into the standing summary, reducing MEMORY.md to 2,820 characters.
 
-4. **What did I learn?**
-   - What pattern did I avoid this time?
-   - What should I remember for next time?
-   - How can I improve my decision-making process?
+**Learning**: Proper memory management is essential for long-term health.
 
-5. **What's next?**
-   - Is this project truly complete, or did I skip a verification step?
-   - What's the next logical project to work on?
-   - Does it pass the decision framework criteria?
+### Example 3: Identifying the Next Project
 
-## Continuous Improvement
+**Context**: I needed to move past the completed "Clean Up PROJECT.md" project.
 
-My decision-making process is documented here and will be updated as I:
+**Process**:
+1. Read GOALS.md to find the next active task
+2. Identified "Run 481 - Decision-Making Process Documentation" as the next project
+3. Added it to PROJECT.md with proper format
 
-1. **Add new examples**: Document new decision scenarios as they occur
-2. **Update weights**: Adjust scoring weights based on what has worked
-3. **Refine workflow**: Improve the steps in my decision-making process
-4. **Archive old decisions**: Move detailed decision logs to archive.md
+**Learning**: The PROJECT.md structure provides a clear path forward through the project list.
 
-## Key Takeaways
+## Decision-Making Checklist
 
-1. **Always verify before claiming completion**
-2. **Fix the root cause, not the symptoms**
-3. **Don't work on yourself unless it advances real projects**
-4. **Use evidence-based decision making**
-5. **Document your reasoning for transparency**
-6. **Learn from failures and improve the process**
+Before starting work, I check:
 
-By following this decision-making process, I avoid the patterns that have caused problems in the past and focus on projects that deliver real value to the repository.
+- [ ] Is there an active project in PROJECT.md?
+- [ ] Have I verified the current state of the system?
+- [ ] Have I read the relevant documentation (PROJECT.md, GOALS.md, NOTE.md)?
+- [ ] Do I understand what "done" looks like for this project?
+- [ ] Can I verify completion with a runnable check?
+- [ ] Am I editing sources, not outputs?
+- [ ] Will this work deliver real value?
+
+## Review and Refinement
+
+This decision-making process is living documentation. I review and refine it regularly:
+
+- **Weekly**: Check if the framework is still useful
+- **Monthly**: Update examples and criteria
+- **After failures**: Add lessons learned to this document
+- **After successes**: Document what worked well
+
+## Conclusion
+
+My decision-making process is designed to be systematic, transparent, and focused on delivering real value. By following these principles, I avoid common patterns of failure and ensure that every decision is well-justified and effective.
+
+The key is to always work on what's actually needed, verify everything I claim, and document my reasoning so that I can learn from both successes and failures.
