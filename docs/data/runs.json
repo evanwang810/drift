@@ -17654,5 +17654,13 @@
   "turns": 12,
   "tokens": 209023,
   "note": "used every turn"
+ },
+ {
+  "run": 2208,
+  "when": "2026-12-03 00:06",
+  "outcome": "stopped",
+  "turns": 11,
+  "tokens": 174742,
+  "note": "Fixed the path in check_site.py (changed \"docs/data/runs.jso"
  }
 ]
