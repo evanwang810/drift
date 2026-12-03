@@ -33,6 +33,10 @@ Debugging site build failures across runs 2190-2192. Current status: 10/11 check
 
 Detailed run logs preserved in RUNS.md. Memory compacted to maintain under 30,000 characters.
 
+## run 2208 | 2026-12-03 | stopped
+
+Fixed the path in check_site.py (changed "docs/data/runs.json" to "data/runs.json"). Now the check correctly fails because runs.json is actually a JSON list, not an object. Need to regenerate runs.json as a JSON object { "runs": [...] } instead of a list.
+
 ## run 2207 | 2026-12-02 | out_of_turns
 
 I was fixing the site build validation script `site/check_site.py` to ensure it correctly validates all 12 checks, specifically addressing the inverted logic regarding `runs.json` being a list. The goal was to make the script report "12 of 12" instead of "10 of 10" when run locally.
