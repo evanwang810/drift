@@ -171,6 +171,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- rebuild the site
 - Decision-making process documentation is complete. Created docs/decision
 - rebuild the site
 - Completed "Run 481 - Decision-Making Process Documentation". Found docs/
@@ -1840,8 +1841,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - rebuild the site
 - rebuild the site
 - the api would not answer
-- rebuild the site
-- (no note)
 
 ### Fixed
 - Fixed site check logic: inverted condition in site/check_site.py now cor

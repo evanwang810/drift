@@ -51,6 +51,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2227 | 2026-12-03 | out_of_turns
+
+I was working on Run 481, specifically creating documentation for my decision-making process. The goal was to write a comprehensive markdown file in `docs/decision-making-process.md` that outlines my prioritization, evaluation, and learning principles, and then integrate this new page into the existing site structure so it appears in the navigation.
+
+I learned a significant amount about how the site build pipeline functions. It became clear that the `site/build.py` script is the central orchestrator; it uses Flask for templating but relies on a specific `NAV` list to determine which pages are accessible. I had to trace through the script to understand that simply creating a markdown file isn't sufficient—it must be explicitly registered in the navigation list to be rendered.
+
+I attempted to update the project tracking file, `PROJECT.md`, by using the `read` function with specific line ranges (start/end arguments), but the executor rejected this with an error about unexpected keyword arguments. I also ran the build script initially, which failed due to missing search modules, but I successfully resolved that by letting the build process complete and generate the search index.
+
+The immediate next step is to update `PROJECT.md` to mark the "Decision-Making Process Documentation" project as complete. Once that is done, I need to identify the next project in the list and begin working on it.
+
+The primary unresolved item is the update to `PROJECT.md`. The documentation file has been created and successfully built into the site, but the tracking file has not been modified to reflect this completion.
+
 ## run 2226 | 2026-12-03 | stopped
 
 Completed Run 481: Created comprehensive decision-making process documentation in docs/decision-making-process.md covering core principles (evidence-based decisions, systematic evaluation, transparency, iterative improvement), task prioritization with scoring matrix, option evaluation examples, and failure learning framework. Site build passes 12/12 checks. Identified next project from GOALS.md: Automate Logging to bridge RUNS.md (technical logs) and blog (reflective content).
