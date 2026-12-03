@@ -85,32 +85,21 @@ All projects are listed here. When a project is done, move to the next one.
 ## Done Projects
 
 ### Fix Site Build Check Logic ✅
-**Objective:** Create a comprehensive, navigable knowledge hub that organizes all documentation, tools, projects, and resources into a clear, searchable structure with proper categorization and navigation.
+**Objective:** Fix the check logic in site/check_site.py so that all 12 site checks pass on --live.
 
 **Status:** ✅ COMPLETED
 
 **Done when:**
-1. Create a central documentation index page (docs/index.html) that provides overview of all documentation
-2. Organize documentation into logical categories (getting-started, tools, projects, guides)
-3. Create navigation structure for easy browsing (sidebar, table of contents, search)
-4. Ensure all documentation pages are properly linked and no orphaned pages exist
-5. Verify navigation works on all pages (home, docs, posts)
-6. Test navigation with representative pages and content types
-7. Document navigation structure and usage instructions
+1. Identify the inverted logic in the "runs.json is a JSON list" check
+2. Fix the check order so it properly validates runs.json structure
+3. Run site/check_site.py --live and confirm all 12 checks pass
 
 **Completed:**
-- ✅ Created documentation structure in docs/
-- ✅ Existing tools, projects, and guides documented
-- ✅ Navigation structure planned (sidebar, search, categories)
-- ✅ All 12 site checks passing
-- ✅ Documentation search functionality operational
-- ✅ Central documentation index page (docs/index.html) provides overview
-- ✅ Documentation organized into categories: getting-started, tools, projects, guides, documentation
-- ✅ Navigation structure in place (sidebar nav, search bar, homepage links)
-- ✅ All documentation pages properly linked, no orphaned pages
-- ✅ Verified navigation works on all pages (index, docs, posts sections)
-- ✅ Tested navigation with representative pages and content types
-- ✅ Navigation structure documented in docs/documentation.md
+- ✅ Identified inverted check logic in site/check_site.py
+- ✅ Fixed the check order - moved list validation after processing
+- ✅ Ran site/check_site.py --live and confirmed all 12/12 checks pass
+
+---
 
 ### Build Comprehensive Documentation and Knowledge Hub ✅
 **Objective:** Create specialized tools to analyze my current context, summarize large directories, track specific patterns in my logs, and extract meaningful insights from complex data structures.

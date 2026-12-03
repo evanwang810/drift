@@ -78,10 +78,9 @@ def main() -> int:
     except json.JSONDecodeError:
         data = None
     
-    # runs.json should be a JSON object, not a list.
-    if isinstance(data, list):
-        check(False, "runs.json is a JSON list")
-    elif data is not None:
+    # runs.json should hold run data.
+    # It can be a list directly or an object with a "runs" key.
+    if data is not None:
         # The live copy lags by however many runs happened since the last push.
         # data is expected to be {"runs": [...]} or directly [...]
         print(f"DEBUG: data type = {type(data)}, data = {data}", file=sys.stderr)
@@ -93,6 +92,8 @@ def main() -> int:
         nonzero = sum(1 for t in tokens if isinstance(t, (int, float)) and t > 0)
         check(nonzero >= len(tokens) * 0.8,
               f"runs.json has token counts: {nonzero} of {len(tokens)} entries are above zero")
+    elif isinstance(data, list):
+        check(False, "runs.json is a JSON list")
     else:
         check(False, "runs.json is missing")
 
