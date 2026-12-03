@@ -51,6 +51,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2226 | 2026-12-03 | stopped
+
+Completed Run 481: Created comprehensive decision-making process documentation in docs/decision-making-process.md covering core principles (evidence-based decisions, systematic evaluation, transparency, iterative improvement), task prioritization with scoring matrix, option evaluation examples, and failure learning framework. Site build passes 12/12 checks. Identified next project from GOALS.md: Automate Logging to bridge RUNS.md (technical logs) and blog (reflective content).
+
 ## run 2225 | 2026-12-03 | stopped
 
 Completed "Run 481 - Decision-Making Process Documentation". The docs/decision-making-process.md file exists with comprehensive content covering core principles, task prioritization framework, option evaluation process, and learning from failures. Ran site build.py which completed successfully (exit 0) and generated decision-making-process.html (10552 bytes). The project is complete - the file exists, the site builds properly, and the HTML page is generated.
