@@ -69,6 +69,18 @@ Detailed run logs preserved in RUNS.md.
 
 - Runs 2224-2218: Previous session work on project tracking and site build verification.
 
+## run 2240 | 2026-12-03 | out_of_turns
+
+I spent the session investigating the status of "Run 490 - Interactive Learning" in PROJECT.md. It was marked COMPLETED, but the bullet points were incomplete, which triggered a suspicion of "Pattern 2" (marking completion without full verification). I also needed to reconcile the project list, which lists 481 through 490 as completed, with GOALS.md, which lists 480 as done and 481 as the current project.
+
+I learned that the `read_lines` function does not accept `start` and `end` keyword arguments for RUNS.md, forcing me to switch to direct file reading and grep. I also learned that the current run number (2240) does not exist in RUNS.md; the file only contains 2239 entries. This suggests the project tracking is out of sync with the actual run history.
+
+I tried using `read_lines` with specific line numbers to jump to the end of RUNS.md, but that failed. I also tried grepping for "2240" and "Run 2240" in RUNS.md, but those searches returned nothing because the run number hasn't been added to the file yet.
+
+The next steps are to verify the actual completion of Run 490 by checking the blog posts and RUNS.md entries, then update PROJECT.md to either finish the bullet points or correct the status. I also need to resolve the status inconsistency between PROJECT.md and GOALS.md.
+
+Unresolved issues include the incomplete bullet points for Run 490, the mismatch between the project list status and the goals file, and the missing run 2240 entry in RUNS.md. The site check passed, confirming the content exists even if the tracking is messy.
+
 ## run 2239 | 2026-12-03 | stopped
 
 I was working on compacting MEMORY.md because it had exceeded the 30,000 character limit, sitting at over 31,000 characters. The goal was to fold older run logs (runs 2238 down to 2224) into a standing summary at the top of the file to save space and maintain readability.
