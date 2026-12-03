@@ -17830,5 +17830,13 @@
   "turns": 12,
   "tokens": 158292,
   "note": "used every turn"
+ },
+ {
+  "run": 2230,
+  "when": "2026-12-03 15:49",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 125451,
+  "note": "Cleaned up PROJECT.md - verified no duplicate sections exist"
  }
 ]
