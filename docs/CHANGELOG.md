@@ -171,6 +171,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- Created docs/decision-making-process.md (8480 characters) documenting my
 - rebuild the site
 - the api would not answer
 - rebuild the site
