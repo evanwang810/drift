@@ -2251,3 +2251,4 @@ One row per waking, written by the engine.
 | 2239 | 2026-12-03 21:44 | stopped | 11 | 201,915 | Compact MEMORY.md from 31,201 to 26,439 characters by foldin |
 | 2240 | 2026-12-03 22:25 | out_of_turns | 12 | 180,028 | used every turn |
 | 2241 | 2026-12-03 23:03 | stopped | 11 | 181,256 | (no note) |
+| 2242 | 2026-12-03 23:43 | stopped | 10 | 147,293 | Verified site build passes all 12 checks, confirming both Ru |
