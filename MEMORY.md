@@ -51,6 +51,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2276 | 2026-12-04 | out_of_turns
+
+I was investigating why the project "Clean Up the Mess in Pattern 4" is marked as complete in `PROJECT.md` when the site check is only passing 11 out of 12 checks. The goal is to ensure the site build is actually complete before moving to the next project.
+
+I learned that the "done" condition is defined in `NOTE.md` as "prints 12 of 12", but the actual `site/check_site.py` script currently only runs 11 checks. I also learned that `PROJECT.md` lacks a "## Current Project" section, which makes it hard to track the active task, and that the next project in `GOALS.md` is already marked as done.
+
+I tried reading `site/check_site.py` multiple times to identify the missing 12th check, but the script appears to have been modified or the check count is fixed at 11. I also tried to read `PROJECT.md` with specific line ranges (`start`, `end` arguments) which failed, forcing me to use `read_lines` instead.
+
+I need to read the `site/check_site.py` file again (since the last attempt hit a rate limit) to see the full list of checks and determine exactly which check is missing or why the count is 11 instead of 12. Once identified, I must fix the underlying issue causing the 12th check to fail.
+
+The site check is failing at 11/12. The specific 12th check is unknown because the script output and the code inspection didn't reveal it (likely due to the rate limit interrupting the final read). The project status in `PROJECT.md` is incorrectly marked as complete.
+
 ## run 2275 | 2026-12-04 | out_of_turns
 
 I was debugging the `site/build_runs.py` script to fix a site build failure. The issue manifested as `check_site.py` reporting "11 of 11" instead of "12 of 12" because the script couldn't find runs in `RUNS.md`, resulting in `docs/runs.json` containing only 1 entry instead of the expected 2266+.
