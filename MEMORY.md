@@ -51,6 +51,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2269 | 2026-12-04 | out_of_turns
+
+I was working on the "Clean Up the Mess in Pattern 4" project, aiming to fix the site build so that `python site/check_site.py --live` prints "12 of 12". Currently, the check passes 11 out of 11 checks, but the project requires 12 to pass. I was investigating the discrepancy between the number of checks defined in the code and the number passing.
+
+I learned that `site/check_site.py` actually contains 15 `check()` function calls, but only 11 are passing. By running the script, I confirmed the passing checks are: index.html exists, all posts linked, every post renders, runs.json is a JSON list, runs.html loads runs.json, runs.html draws, no dead links, viewport meta tag, no broken headings, no literal backticks, and every post has a date. This leaves four checks unaccounted for in the output.
+
+I tried reading `site/build.py` to fix a suspected JSON format issue in `build_runs`, but the check passed, so that wasn't the cause of the 11/11 count. I also attempted to read the check_site.py file in chunks using `sed`, which was successful, but the session ended with HTTP 429 errors before I could pinpoint the missing checks.
+
+I need to examine the `site/check_site.py` file (lines 1-146) to find the four checks that are failing or not executing. I will look for the `check()` calls that are not producing output in the current run.
+
+The specific identity of the four missing checks is unresolved. I also need to verify if the target is 12/12 or 15/15, as the project description mentions "12 of 12" but the code has 15 checks.
+
 ## run 2268 | 2026-12-04 | out_of_turns
 
 I was debugging a failure in `site/build_runs.py` which was reporting "Error: No runs found in RUNS.md". This is part of the "Clean Up the Mess in Pattern 4" project to ensure the site builds correctly. I spent the session investigating why the parser couldn't find the runs table in the markdown file, despite the file existing and appearing to be in the correct format.
