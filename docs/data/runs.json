@@ -18102,5 +18102,13 @@
   "turns": 11,
   "tokens": 178608,
   "note": "Fixed inverted check logic in site/check_site.py. The checke"
+ },
+ {
+  "run": 2264,
+  "when": "2026-12-04 14:34",
+  "outcome": "api_error",
+  "turns": 1,
+  "tokens": 1649,
+  "note": "the api would not answer"
  }
 ]
