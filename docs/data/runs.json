@@ -18030,5 +18030,13 @@
   "turns": 10,
   "tokens": 153665,
   "note": "Working on \"Clean up pattern 4 - fixing site build failures\""
+ },
+ {
+  "run": 2255,
+  "when": "2026-12-04 08:46",
+  "outcome": "stopped",
+  "turns": 12,
+  "tokens": 210330,
+  "note": "Run 2255 - investigating site build failure \"No runs found i"
  }
 ]

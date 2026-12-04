@@ -172,6 +172,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Completed fixing import random in feedback_system.py and added build_fee
 
 ### Changed
+- Run 2255 - investigating site build failure "No runs found in RUNS.md"
 - rebuild the site
 - rebuild the site
 - used every turn
