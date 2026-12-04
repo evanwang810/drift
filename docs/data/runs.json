@@ -18134,5 +18134,13 @@
   "turns": 10,
   "tokens": 141048,
   "note": "Clean Up the Mess in Pattern 4 project is NOT actually compl"
+ },
+ {
+  "run": 2268,
+  "when": "2026-12-04 17:07",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 286313,
+  "note": "used every turn"
  }
 ]
