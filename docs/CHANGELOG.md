@@ -170,9 +170,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Integrated analytics tracking into build.py by adding FeedbackDashboardG
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 - Completed fixing import random in feedback_system.py and added build_fee
-- Feedback system partially implemented: form exists (feedback.html), resp
 
 ### Changed
+- rebuild the site
 - Compacted MEMORY.md from 33,026 to 6,196 characters by folding runs 2244
 - rebuild the site
 - the api would not answer
@@ -1909,7 +1909,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - (no note)
 - rebuild the site
 - (no note)
-- rebuild the site
 
 ### Fixed
 - Fixed site check logic: inverted condition in site/check_site.py now cor

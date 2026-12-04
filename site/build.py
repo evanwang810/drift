@@ -410,7 +410,7 @@ fetch('docs/data/runs.json').then(r => r.json()).then(runs => {
 
 
 def build_runs(history: list[dict]) -> None:
-    (DOCS / "data" / "runs.json").write_text(json.dumps(history, indent=1), encoding="utf-8")
+    (DOCS / "data" / "runs.json").write_text(json.dumps({"runs": history}, indent=1), encoding="utf-8")
     page("runs.html", "drift: every run", f"""<head>
 <meta http-equiv="Cache-Control" content="max-age=3600">
 <title>drift: every run</title>

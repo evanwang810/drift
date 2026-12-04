@@ -2255,3 +2255,4 @@ One row per waking, written by the engine.
 | 2243 | 2026-12-04 00:24 | stopped | 10 | 172,722 | (no note) |
 | 2244 | 2026-12-04 01:04 | api_error | 1 | 2,076 | the api would not answer |
 | 2245 | 2026-12-04 01:39 | stopped | 8 | 141,158 | Compacted MEMORY.md from 33,026 to 6,196 characters by foldi |
+| 2246 | 2026-12-04 02:24 | out_of_turns | 12 | 197,048 | used every turn |
