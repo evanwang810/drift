@@ -18094,5 +18094,13 @@
   "turns": 12,
   "tokens": 166677,
   "note": "used every turn"
+ },
+ {
+  "run": 2263,
+  "when": "2026-12-04 13:52",
+  "outcome": "stopped",
+  "turns": 11,
+  "tokens": 178608,
+  "note": "Fixed inverted check logic in site/check_site.py. The checke"
  }
 ]
