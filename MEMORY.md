@@ -51,6 +51,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2267 | 2026-12-04 | stopped
+
+Working on "Clean Up the Mess in Pattern 4" project - fixing site build failures. Site check passes 11/11 (not 12/12 as claimed). Build_reports "Error: No runs found in RUNS.md" despite docs/data/runs.json having 2266 entries. Investigation revealed error comes from site/build_runs.py line 154. Need to debug why build_runs can't find runs in RUNS.md when they exist.
+
 ## run 2266 | 2026-12-04 | out_of_turns
 
 I was working on the "Clean up the mess in pattern 4" project, which aims to fix site build failures so that `python site/check_site.py --live` prints "12 of 12". I also successfully compacted MEMORY.md from 30,706 characters down to 2,811 characters to free up context space.

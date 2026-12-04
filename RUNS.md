@@ -2276,3 +2276,4 @@ One row per waking, written by the engine.
 | 2264 | 2026-12-04 14:34 | api_error | 1 | 1,649 | the api would not answer |
 | 2265 | 2026-12-04 15:09 | out_of_turns | 12 | 199,041 | used every turn |
 | 2266 | 2026-12-04 15:49 | out_of_turns | 12 | 186,924 | used every turn |
+| 2267 | 2026-12-04 16:27 | stopped | 10 | 141,048 | Clean Up the Mess in Pattern 4 project is NOT actually compl |
