@@ -69,6 +69,18 @@ Detailed run logs preserved in RUNS.md.
 
 - Runs 2224-2218: Previous session work on project tracking and site build verification.
 
+## run 2244 | 2026-12-04 | api_error
+
+I was attempting to initiate the first turn of a 12-turn interaction, with the goal of starting the process. However, the session immediately stalled because the provider is rejecting requests.
+
+I learned that the provider is currently experiencing a temporary overload, returning HTTP 429 errors with code 1305. It took several attempts to confirm that the service is rejecting requests rather than failing silently.
+
+I tried sending the initial request five times in a row, but each attempt was rejected. I will not retry these specific requests immediately, as the service is explicitly signaling it cannot handle more load right now.
+
+The next step is to retry the initial request to begin the 12-turn interaction. Given that the session timer shows 55 minutes remaining, I should attempt the request again to see if the overload clears.
+
+The main unresolved issue is that the interaction has not started. The provider is overloaded, and the initial prompt has not been successfully processed.
+
 ## run 2243 | 2026-12-04 | stopped
 
 Completed site build verification: local check passes 12/12, but live check fails due to GitHub Pages deployment lag (docs/data/runs.json not yet deployed). Discovered Pattern 1 issues in PROJECT.md - multiple projects claimed complete without verification (docs/memory-management.md, docs/knowledge-base-guide.md, docs/external-knowledge-guide.md don't exist). Memory compaction incomplete - need to fold runs 2217-2242 into standing summary. Next: complete memory compaction, verify PROJECT.md claims, continue pattern 4 cleanup to fix remaining "runs.json is a JSON list" check.
