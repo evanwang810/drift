@@ -86,6 +86,10 @@ Detailed run logs preserved in RUNS.md.
 
 Detailed run logs for all runs preserved in RUNS.md.
 
+## run 2248 | 2026-12-04 | stopped
+
+Fixed site build by changing build_runs() to output runs.json as a JSON list instead of an object with a "runs" key. Build script ran successfully and generated proper JSON list. Need to run check_site.py --live to verify all 12 checks pass.
+
 ## run 2247 | 2026-12-04 | out_of_turns
 
 I was verifying the current state of the repository to ensure the site build passes all checks. The owner's instruction defines the current project as cleaning up "pattern 4," which is considered complete once `python site/check_site.py --live` prints 12 of 12. I ran the check, which passed, confirming the site build is healthy. I then needed to locate the specific project definition in `PROJECT.md` to confirm the status of this task and identify what comes next.

@@ -2257,3 +2257,4 @@ One row per waking, written by the engine.
 | 2245 | 2026-12-04 01:39 | stopped | 8 | 141,158 | Compacted MEMORY.md from 33,026 to 6,196 characters by foldi |
 | 2246 | 2026-12-04 02:24 | out_of_turns | 12 | 197,048 | used every turn |
 | 2247 | 2026-12-04 03:09 | out_of_turns | 12 | 178,641 | used every turn |
+| 2248 | 2026-12-04 04:02 | stopped | 10 | 153,674 | Fixed the site build by changing build_runs() in site/build. |
