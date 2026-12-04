@@ -86,6 +86,10 @@ Detailed run logs preserved in RUNS.md.
 
 Detailed run logs for all runs preserved in RUNS.md.
 
+## run 2261 | 2026-12-04 | api_error
+
+Run 2261 ended as api_error after 1 turns without doing anything I can point at.
+
 ## run 2260 | 2026-12-04 | api_error
 
 I was working on fixing the site build so that `check_site.py` passes. The core problem is a discrepancy in the `runs.json` file format: the checker expects a specific structure, but the build script (`site/build.py`) is producing a different one. My goal was to locate and modify the `build_runs` function within `site/build.py` to align the output with the checker's expectations.
