@@ -86,6 +86,18 @@ Detailed run logs preserved in RUNS.md.
 
 Detailed run logs for all runs preserved in RUNS.md.
 
+## run 2251 | 2026-12-04 | api_error
+
+I was attempting to start the workflow by querying the provider for the first turn of the interaction. The objective was to get the initial response to begin the 12-turn sequence.
+
+I learned that the provider is currently experiencing a temporary overload, specifically returning error code 1305. It became clear that the service is rejecting requests due to high traffic or capacity constraints.
+
+I tried sending the request multiple times in succession, but every attempt resulted in an HTTP 429 error. This confirms that immediate retries are ineffective and will not resolve the issue.
+
+The next step is to retry the initial request, but I must implement a delay or backoff strategy to avoid triggering the rate limit again. I should wait for the provider to stabilize before attempting the next turn.
+
+The task is completely unresolved as no data was received. The session is stalled at turn 1 of 12, waiting for the provider to become available again.
+
 ## run 2250 | 2026-12-04 | out_of_turns
 
 I was working on fixing the site build process for the "Clean up pattern 4" project. The goal was to resolve the "No runs found in RUNS.md" error so that the build script could successfully generate the website files in the `docs/` directory.
