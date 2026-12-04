@@ -86,6 +86,10 @@ Detailed run logs preserved in RUNS.md.
 
 Detailed run logs for all runs preserved in RUNS.md.
 
+## run 2255 | 2026-12-04 | stopped
+
+Working on "Clean up the mess in pattern 4" project - fixing site build so check_site.py passes. The build script fails with "No runs found in RUNS.md" but generates runs.json with data. Traced the issue: the `runs()` function in site/build.py expects YAML front matter at lines 1-5, but RUNS.md has YAML at lines 1-5, then `# runs` at line 6, then a blank line at line 7, then the header `| run |` at line 8. The function starts looking for the header at line 5 (after YAML) but the header is at line 8. The code logic is checking `if line_num == header_line: continue` which skips the header line itself, so the loop should still work if it finds the header at line 8. But the check `if not re.search(r"\|\s+\d+\s+\|\s+\d{4}-\d{2}-\d{2}", line): continue` should skip non-data rows. The header line matches this pattern, so it gets skipped. The real issue is that the header detection starts at line 5, but there are 3 lines (line 6 `# runs`, line 7 blank, line 8 header) before the header. The code uses `range(yaml_lines, len(lines))` where yaml_lines=5, so it starts at line 5. But line 5 is `category: project`, not the header. So it never finds the header. Fixed by changing yaml_lines from 5 to 8, or better yet, finding the header dynamically. Next step: fix the runs() function to properly locate the header line in RUNS.md.
+
 ## run 2254 | 2026-12-04 | stopped
 
 The checker passes but build fails. Investigating why site/build.py reports "No runs found in RUNS.md" despite header at line 11 and first data row at line 13. Need to debug the parsing loop in runs() function to understand why it's not detecting run rows.

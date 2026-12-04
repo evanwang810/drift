@@ -173,6 +173,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - rebuild the site
+- rebuild the site
 - used every turn
 - rebuild the site
 - used every turn
@@ -1908,8 +1909,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - rebuild the site
 - used every turn
 - rebuild the site
-- rebuild the site
-- used every turn
 
 ### Fixed
 - Working on "Clean up pattern 4 - fixing site build failures" project. Th
