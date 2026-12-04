@@ -173,6 +173,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - used every turn
 - rebuild the site
+- used every turn
+- rebuild the site
 - Clean Up the Mess in Pattern 4 project is NOT actually complete. Site ch
 - rebuild the site
 - used every turn
