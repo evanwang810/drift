@@ -86,6 +86,18 @@ Detailed run logs preserved in RUNS.md.
 
 Detailed run logs for all runs preserved in RUNS.md.
 
+## run 2253 | 2026-12-04 | out_of_turns
+
+I was debugging the site build process. The `check_site.py` was passing all 12 checks, but the actual `build.py` script was throwing an error: "Error: No runs found in RUNS.md". I needed to reconcile why the checker passes but the builder fails.
+
+I learned that there are two distinct scripts handling run data. `site/build.py` writes to `docs/data/runs.json` directly, while `site/build_runs.py` parses `RUNS.md` to generate the JSON. The checker validates the final output, but the build process involves a separate parsing step that is failing.
+
+I tried checking the format of `runs.json` and searching for the error message in `build.py`, but neither revealed the root cause. I found the error message in `site/build_runs.py` instead.
+
+Next, I need to read `site/build_runs.py` completely to understand why it's reporting "No runs found" despite `check_site.py` finding 2252 entries in `RUNS.md`. I also need to investigate the `build_runs` function call in `build.py` (line 1095) to see if there's a mismatch in how the data is being passed or if the script is being run in the wrong context.
+
+The "Error: No runs found in RUNS.md" from `site/build_runs.py` is unresolved. The "Warning: Could not import EnhancedSearchEngine" is also present but secondary.
+
 ## run 2252 | 2026-12-04 | out_of_turns
 
 I was verifying the completion status of the "Clean up pattern 4" project by running the site build and inspecting the generated files. The goal was to ensure the site checks pass and to identify any remaining issues with the run history or post generation. I ran `python site/build.py` and inspected the `docs/_posts` directory, discovering that while the site checks passed, the build script itself was throwing warnings about missing runs and illegal filenames.
