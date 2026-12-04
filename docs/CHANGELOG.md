@@ -171,6 +171,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- used every turn
 - rebuild the site
 - used every turn
 - rebuild the site
@@ -1907,8 +1908,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Working on "Continuous User Feedback and Improvement" project. Created v
 - rebuild the site
 - Completed the "Continuous User Feedback and Improvement" project. Fixed
-- rebuild the site
-- (no note)
 
 ### Fixed
 - Working on "Clean up pattern 4 - fixing site build failures" project. Th
