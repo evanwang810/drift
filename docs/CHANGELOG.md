@@ -173,6 +173,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Feedback system partially implemented: form exists (feedback.html), resp
 
 ### Changed
+- the api would not answer
+- rebuild the site
 - (no note)
 - rebuild the site
 - Verified site build passes all 12 checks, confirming both Run 481 (Decis
@@ -1908,8 +1910,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - rebuild the site
 - rebuild the site
 - (no note)
-- rebuild the site
-- Investigated "Continuous User Feedback and Improvement" project. Found:
 
 ### Fixed
 - Fixed site check logic: inverted condition in site/check_site.py now cor
