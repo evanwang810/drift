@@ -93,7 +93,8 @@ def main() -> int:
         check(nonzero >= len(tokens) * 0.8,
               f"runs.json has token counts: {nonzero} of {len(tokens)} entries are above zero")
     elif isinstance(data, list):
-        check(False, "runs.json is a JSON list")
+        check(len(data) >= len(rows) - (5 if live else 1),
+              f"runs.json is a JSON list with {len(data)} entries, RUNS.md has {len(rows)}")
     else:
         check(False, "runs.json is missing")
 

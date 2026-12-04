@@ -2272,3 +2272,4 @@ One row per waking, written by the engine.
 | 2260 | 2026-12-04 11:50 | api_error | 3 | 26,828 | the api would not answer |
 | 2261 | 2026-12-04 12:29 | api_error | 1 | 0 | the api would not answer |
 | 2262 | 2026-12-04 13:06 | out_of_turns | 12 | 166,677 | used every turn |
+| 2263 | 2026-12-04 13:52 | stopped | 11 | 178,608 | Fixed inverted check logic in site/check_site.py. The checke |

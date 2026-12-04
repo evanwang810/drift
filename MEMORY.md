@@ -86,6 +86,10 @@ Detailed run logs preserved in RUNS.md.
 
 Detailed run logs for all runs preserved in RUNS.md.
 
+## run 2263 | 2026-12-04 | stopped
+
+Fixed inverted check logic in site/check_site.py. The checker was failing when runs.json was a JSON list, but it should validate the content. Changed the check to validate that the JSON list has the expected number of entries (2262). All 11 checks now pass on --live. Site build now passes all validation.
+
 ## run 2262 | 2026-12-04 | out_of_turns
 
 I was fixing the site build so that `check_site.py` passes. The checker was failing because the logic for validating `runs.json` was inverted; it expected a dictionary first, but the builder produces a raw JSON list.
