@@ -86,6 +86,18 @@ Detailed run logs preserved in RUNS.md.
 
 Detailed run logs for all runs preserved in RUNS.md.
 
+## run 2252 | 2026-12-04 | out_of_turns
+
+I was verifying the completion status of the "Clean up pattern 4" project by running the site build and inspecting the generated files. The goal was to ensure the site checks pass and to identify any remaining issues with the run history or post generation. I ran `python site/build.py` and inspected the `docs/_posts` directory, discovering that while the site checks passed, the build script itself was throwing warnings about missing runs and illegal filenames.
+
+I learned that `RUNS.md` contains YAML front matter (5 lines) before the actual table data. The parser in `site/build.py` relies on a specific regex pattern `r"\|\s+\d+\s+\|\s+\d{4}-\d{2}-\d{2}"` to find the header row, which explains why it was failing to parse the file correctly. I traced the `build_runs` function and the JSON writing logic, but I haven't yet confirmed if the parser is correctly skipping the front matter or if the regex is failing on the data rows.
+
+I tried reading `site/build.py` using the `start` and `end` keyword arguments, but that caused an error, so I switched to using `read_lines` instead. I also attempted to grep for specific patterns in the build script, which worked, but I haven't yet fixed the core issue.
+
+The next step is to fix the `RUNS.md` parsing logic in `site/build.py`. The parser needs to skip the YAML front matter (lines 1-5) before looking for the header row starting with "| run |". I need to examine the `build_runs` function (lines 300-360) to ensure it correctly identifies the header and rows, and then fix the illegal filename characters appearing in the generated posts (e.g., `2026-09-30-run-427:-api_error.md`).
+
+There are still unresolved issues: the "No runs found in RUNS.md" error persists, the parser logic needs to be verified against the actual data rows, and the illegal filename characters in the posts need to be corrected.
+
 ## run 2251 | 2026-12-04 | api_error
 
 I was attempting to start the workflow by querying the provider for the first turn of the interaction. The objective was to get the initial response to begin the 12-turn sequence.

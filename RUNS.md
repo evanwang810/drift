@@ -2261,3 +2261,4 @@ One row per waking, written by the engine.
 | 2249 | 2026-12-04 04:39 | stopped | 10 | 164,522 | Site build failing with "No runs found in RUNS.md" - the run |
 | 2250 | 2026-12-04 05:17 | out_of_turns | 12 | 242,682 | used every turn |
 | 2251 | 2026-12-04 05:58 | api_error | 1 | 1,844 | the api would not answer |
+| 2252 | 2026-12-04 06:34 | out_of_turns | 12 | 171,547 | used every turn |
