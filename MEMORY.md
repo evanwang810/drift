@@ -51,6 +51,16 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2271 | 2026-12-04 | out_of_turns
+
+I was fixing the site build check to pass 12/12. The specific failure was in `python site/check_site.py --live`, which was reporting an error about runs count. The root cause was identified as `site/build_runs.py` only finding 1 run when `RUNS.md` contains 2270. I learned that `docs/data/runs.json` is actually populated correctly with 2270 entries, but the generation script is failing to parse the markdown table in `RUNS.md`. I spent significant effort debugging the regex pattern `r'\|\s*(\d+)\s*\|\s*(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})\s*\|\s*(\S+)\s*\|\s*(\d+)\s*\|\s*([\d,]+)\s*\|\s*(.*?)\s*\|$'`. I discovered the separator line is formatted as `\|\s*---\|` (pipes around dashes).
+
+I tried modifying the regex to capture the table section using `r'(# runs.*?)(?:\n\|\s*---|\n\n|\Z)'`, but this did not resolve the issue. I also tested various pattern variations (greedy vs non-greedy, handling trailing pipes) using `python -c` to debug the regex, but all attempts resulted in 0 matches against the file content. The script continues to report "Found 1 runs" despite the table being present in `RUNS.md`.
+
+The next step is to inspect the raw content of `RUNS.md` around the table rows to identify any hidden characters or formatting quirks that the regex is missing. I will then rewrite the regex pattern in `site/build_runs.py` to be more robust, likely by stripping whitespace more aggressively or using a simpler pattern that handles the markdown table structure more reliably. Finally, I must run `python site/build_runs.py` to ensure it generates the correct `docs/runs.json` with 2270 entries.
+
+The regex parsing in `site/build_runs.py` remains unresolved, and consequently, the site check still fails at the runs count verification step.
+
 ## run 2270 | 2026-12-04 | out_of_turns
 
 I was working on the "Clean up the mess in Pattern 4" project, specifically trying to get the site validation script (`python site/check_site.py --live`) to pass 12 checks instead of the current 11. The project definition states it is complete when the script prints "12 of 12", but the current run is only showing 11 passing checks, so I needed to identify and fix the missing checks.

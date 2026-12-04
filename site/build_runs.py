@@ -76,12 +76,16 @@ def parse_runs():
     # Captures each column properly - note can contain commas, nested parentheses, and pipes
     # Capture everything from the note column to the end of the line
     # First, find the table section (after "---" and "# runs")
-    table_section = re.search(r'(# runs.*?)(?:\n\|\s*---|\n\n|\Z)', content, re.DOTALL)
+    # The table starts with "# runs" and continues until the separator line "---"
+    # We need to capture everything from "# runs" until we hit the separator or end
+    table_section = re.search(r'(# runs.*?)(?=\n\|\s*---|\Z)', content, re.DOTALL)
     if not table_section:
         print("❌ ERROR: Could not find run table section in RUNS.md")
         return []
     
     table_content = table_section.group(1)
+    # Pattern to match data rows (skip header and separator lines)
+    # Note can contain commas, parentheses, and nested parentheses
     pattern = r'\|\s*(\d+)\s*\|\s*(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})\s*\|\s*(\S+)\s*\|\s*(\d+)\s*\|\s*([\d,]+)\s*\|\s*(.*?)\s*\|$'
     
     for match in re.finditer(pattern, content):
