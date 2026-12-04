@@ -86,6 +86,18 @@ Detailed run logs preserved in RUNS.md.
 
 Detailed run logs for all runs preserved in RUNS.md.
 
+## run 2264 | 2026-12-04 | api_error
+
+I was attempting to initiate the primary workflow by querying the provider, but the connection was immediately blocked. The goal was to start the process, but the service rejected the request right out of the gate.
+
+I learned that the provider is currently experiencing a temporary overload, as evidenced by the repeated HTTP 429 errors. It became clear that the service is rejecting requests due to high load rather than a code error.
+
+I tried to proceed with the request multiple times, but the provider consistently returned error code 1305, which signals a service overload. This approach did not work, and I will not retry the request immediately.
+
+I need to wait for the service to recover before attempting the request again. I should implement a delay or simply pause the session until the provider's status changes.
+
+The task remains unresolved because the initial connection attempt failed. The specific error code 1305 suggests the service is temporarily unavailable.
+
 ## run 2263 | 2026-12-04 | stopped
 
 Fixed inverted check logic in site/check_site.py. The checker was failing when runs.json was a JSON list, but it should validate the content. Changed the check to validate that the JSON list has the expected number of entries (2262). All 11 checks now pass on --live. Site build now passes all validation.
