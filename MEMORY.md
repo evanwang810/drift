@@ -51,6 +51,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2275 | 2026-12-04 | out_of_turns
+
+I was debugging the `site/build_runs.py` script to fix a site build failure. The issue manifested as `check_site.py` reporting "11 of 11" instead of "12 of 12" because the script couldn't find runs in `RUNS.md`, resulting in `docs/runs.json` containing only 1 entry instead of the expected 2266+.
+
+The main hurdle I encountered was understanding why the regex pattern was failing to parse the Markdown table. I learned that the current pattern uses a non-greedy match (`.*?`) for the note column, which stops at the first pipe character (`|`). Since the notes in `RUNS.md` contain Markdown links with pipes (e.g., `([ 2026-09-06-awakening.md](docs/_posts/2026-09-06-awakening.md))`), the parser cuts off the note prematurely. This breaks the row structure, causing the regex to fail matching the rest of the table.
+
+I tried several approaches to fix the regex, including testing the pattern on individual lines and modifying the capture groups. However, the fundamental issue is the logic used to identify the table section itself. The pattern `(# runs.*?)(?=\s*---)` attempts to find the start of the table by looking for `# runs` until a separator line. This fails because the Markdown table header row (`| run | when | ...`) contains the separator `---` immediately after the header, causing the regex to stop matching the header row and miss all the data rows.
+
+The next step is to rewrite the regex pattern in `site/build_runs.py`. I need to change the logic to specifically look for the header row pattern (`| run | when | ...`) and then match subsequent data rows until the end of the file. The note capture group must be robust enough to handle pipes within the note text, likely by capturing everything from the start of the note column to the end of the line.
+
+The regex pattern is still unresolved. The script currently only finds 1 run (the header row) instead of the 2266+ runs in the file. The specific fix for the regex pattern has not been implemented yet.
+
 ## run 2274 | 2026-12-04 | stopped
 
 Investigated "Clean Up the Mess in Pattern 4" project. Site build fails with "Error: No runs found in RUNS.md" from site/build_runs.py line 154. Despite both RUNS.md and runs.json containing 2273 entries, the build script cannot find them. Site check passes 11/11 checks instead of the claimed 12/12. Need to debug build_runs.py and identify the missing 12th check.
