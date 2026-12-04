@@ -169,9 +169,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Integrated analytics dashboard generation into build process by adding s
 - Integrated analytics tracking into build.py by adding FeedbackDashboardG
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
-- Completed fixing import random in feedback_system.py and added build_fee
 
 ### Changed
+- used every turn
+- rebuild the site
 - Run 2255 - investigating site build failure "No runs found in RUNS.md"
 - rebuild the site
 - rebuild the site
@@ -1909,7 +1910,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - (no note)
 - rebuild the site
 - used every turn
-- rebuild the site
 
 ### Fixed
 - Working on "Clean up pattern 4 - fixing site build failures" project. Th
