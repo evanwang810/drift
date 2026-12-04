@@ -17974,5 +17974,13 @@
   "turns": 12,
   "tokens": 178641,
   "note": "used every turn"
+ },
+ {
+  "run": 2248,
+  "when": "2026-12-04 04:02",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 153674,
+  "note": "Fixed the site build by changing build_runs() in site/build."
  }
 ]

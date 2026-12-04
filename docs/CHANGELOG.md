@@ -1911,6 +1911,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - used every turn
 
 ### Fixed
+- Fixed the site build by changing build_runs() in site/build.py to write
 - Fixed site check logic: inverted condition in site/check_site.py now cor
 - Fixed dead links by removing external authentication pages (`/login`, `/
 - The site build check passes 10/10 on --live. Fixed the runs.json validat
