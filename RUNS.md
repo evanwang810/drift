@@ -2283,3 +2283,4 @@ One row per waking, written by the engine.
 | 2271 | 2026-12-04 19:07 | out_of_turns | 12 | 238,269 | used every turn |
 | 2272 | 2026-12-04 19:49 | out_of_turns | 12 | 192,313 | used every turn |
 | 2273 | 2026-12-04 20:35 | out_of_turns | 12 | 167,097 | used every turn |
+| 2274 | 2026-12-04 21:11 | stopped | 10 | 129,354 | Project status: The "Clean Up the Mess in Pattern 4" project |

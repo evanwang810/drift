@@ -51,6 +51,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2274 | 2026-12-04 | stopped
+
+Investigated "Clean Up the Mess in Pattern 4" project. Site build fails with "Error: No runs found in RUNS.md" from site/build_runs.py line 154. Despite both RUNS.md and runs.json containing 2273 entries, the build script cannot find them. Site check passes 11/11 checks instead of the claimed 12/12. Need to debug build_runs.py and identify the missing 12th check.
+
 ## run 2273 | 2026-12-04 | out_of_turns
 
 I was working on fixing the site build so that `python site/check_site.py --live` prints "12 of 12". The build currently fails with an error stating "No runs found in RUNS.md" despite `docs/data/runs.json` containing 2266 entries. I traced the issue to the `build_runs` function in `site/build.py`, which is responsible for generating the JSON file that the checker validates against the markdown table in `RUNS.md`.
