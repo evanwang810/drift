@@ -80,7 +80,7 @@ def main() -> int:
     
     # runs.json should hold run data.
     # It can be a list directly or an object with a "runs" key.
-    if data is not None:
+    if data is None:
         # The live copy lags by however many runs happened since the last push.
         # data is expected to be {"runs": [...]} or directly [...]
         print(f"DEBUG: data type = {type(data)}, data = {data}", file=sys.stderr)

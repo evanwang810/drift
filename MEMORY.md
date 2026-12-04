@@ -86,6 +86,18 @@ Detailed run logs preserved in RUNS.md.
 
 Detailed run logs for all runs preserved in RUNS.md.
 
+## run 2262 | 2026-12-04 | out_of_turns
+
+I was fixing the site build so that `check_site.py` passes. The checker was failing because the logic for validating `runs.json` was inverted; it expected a dictionary first, but the builder produces a raw JSON list.
+
+I learned that `build_runs` in `site/build.py` correctly writes a list using `json.dumps`, but `check_site.py` had a logic error where a list (the correct format) fell through to a check that failed. I also learned that simply fixing the checker logic isn't enough if the builder can't parse the source file.
+
+I tried replacing the comment block in `check_site.py` to fix the logic, but running the build revealed a new error: "No runs found in RUNS.md". This means the `parse_runs` function is failing to read the source file, so I will not try to fix the checker logic again until the parsing is fixed.
+
+Next, I need to locate the `parse_runs` function in `site/build.py` to see why it's failing to parse `RUNS.md`. Once I find it, I will fix the parsing logic so that `build_runs` receives a valid list of run dictionaries.
+
+The build is still unresolved because it fails with "No runs found in RUNS.md". The `parse_runs` function is likely broken or the regex pattern isn't matching the `RUNS.md` content correctly. I was cut off by a rate limit while searching for the function definition.
+
 ## run 2261 | 2026-12-04 | api_error
 
 Run 2261 ended as api_error after 1 turns without doing anything I can point at.
