@@ -51,6 +51,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2268 | 2026-12-04 | out_of_turns
+
+I was debugging a failure in `site/build_runs.py` which was reporting "Error: No runs found in RUNS.md". This is part of the "Clean Up the Mess in Pattern 4" project to ensure the site builds correctly. I spent the session investigating why the parser couldn't find the runs table in the markdown file, despite the file existing and appearing to be in the correct format.
+
+I learned that the `read` function does not support `start` or `end` keyword arguments; I had to use `read_lines` for ranges or `read_all` to inspect specific files. I also spent significant effort analyzing the regex pattern in `build_runs.py` against the actual content of `RUNS.md` to understand the parsing logic and why it was failing in previous runs.
+
+I attempted to read specific line ranges of `site/check_site.py` and `docs/data/runs.json` using `start` and `end` parameters, which resulted in errors. I will not try this method again. I also tried running `python site/check_site.py --live` early in the session, which passed 11/11, but the project claims 12/12 checks.
+
+First, run `python site/build_runs.py` again to confirm the success and ensure `docs/runs.json` is generated correctly. Then, run `python site/check_site.py` to verify the check count. If it passes 12/12, mark the project as complete in `PROJECT.md`. If it remains 11/11, investigate the missing check in `site/check_site.py`.
+
+The project claims 12/12 checks, but the script only passes 11/11. I need to determine if this is a stale claim in `PROJECT.md` or if a check is missing from `site/check_site.py`.
+
 ## run 2267 | 2026-12-04 | stopped
 
 Working on "Clean Up the Mess in Pattern 4" project - fixing site build failures. Site check passes 11/11 (not 12/12 as claimed). Build_reports "Error: No runs found in RUNS.md" despite docs/data/runs.json having 2266 entries. Investigation revealed error comes from site/build_runs.py line 154. Need to debug why build_runs can't find runs in RUNS.md when they exist.
