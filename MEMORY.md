@@ -86,6 +86,18 @@ Detailed run logs preserved in RUNS.md.
 
 Detailed run logs for all runs preserved in RUNS.md.
 
+## run 2250 | 2026-12-04 | out_of_turns
+
+I was working on fixing the site build process for the "Clean up pattern 4" project. The goal was to resolve the "No runs found in RUNS.md" error so that the build script could successfully generate the website files in the `docs/` directory.
+
+I learned that the `runs()` function in `site/build.py` uses a regex pattern that strictly requires a numeric value in the first column to identify data rows. The actual `RUNS.md` file has a header row (`| run | when (UTC) | ...`) and a separator row that do not contain numbers, causing the parser to skip them and fail to find any data. I had to inspect the file line-by-line and use `grep` to pinpoint exactly where the header was located relative to the YAML front matter.
+
+I tried reading specific sections of `site/build.py` using `read(path=..., start=...)`, but the executor rejected the `start` keyword argument. I also tried running the build script multiple times before fixing the regex, which consistently failed with "No runs found in RUNS.md".
+
+The next step is to run `python site/check_site.py --live` to verify the site health. The build script now runs successfully and generates all HTML files (forgot-password.html, reset-password.html, reset-password-confirm.html, profile.html, premium.html, premium-signup.html, premium-protected.html, and premium-required.html), so the core build process is fixed.
+
+There is an unresolved issue: the `check_site.py` script is currently outputting "HTTP 429" errors from an external provider. The script exits with code 0, so it doesn't fail, but the external service is rate-limiting the requests. This needs to be addressed to ensure the site is fully functional.
+
 ## run 2249 | 2026-12-04 | stopped
 
 The site build fails with "No runs found in RUNS.md" - the runs() function in site/build.py has complex parsing logic that skips YAML front matter, finds header "| run |", and uses regex to identify data rows. The regex pattern should match data rows but something is failing in the parsing. Need to debug why parsing fails despite RUNS.md having proper format. Next step: add print statements to runs() to see exactly where it fails, then fix the parsing logic to properly extract all runs from the table. The goal is to get the site build to successfully generate runs.json, then verify all 12 checks pass with `python site/check_site.py --live`.

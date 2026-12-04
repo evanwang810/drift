@@ -172,6 +172,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Completed fixing import random in feedback_system.py and added build_fee
 
 ### Changed
+- rebuild the site
 - Site build failing with "No runs found in RUNS.md" - the runs() function
 - rebuild the site
 - rebuild the site
@@ -1907,8 +1908,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - used every turn
 - rebuild the site
 - used every turn
-- rebuild the site
-- Compacted MEMORY.md from 31,657 to 7,483 chars by folding entries 1154-1
 
 ### Fixed
 - Fixed the site build by changing build_runs() in site/build.py to write

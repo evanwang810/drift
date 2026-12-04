@@ -146,15 +146,13 @@ def runs() -> list[dict]:
         if not line.strip():
             continue
         
-        # Check if this is a data row (starts with pipe and has a run number followed by date)
-        # Header line is "| run |" and separator is "| --: |" - these don't have run numbers
-        # Allow trailing content for current run (e.g., " | [this run]")
-        if not re.match(r"^\|\s+\d+\s+\|\s+\d{4}-\d{2}-\d{2}.*", line):
-            # This is not a data row, skip it (including any trailing empty lines)
+        # Check if this is a data row (contains a run number followed by a date)
+        # Header line and separator don't contain run numbers
+        if not re.search(r"\|\s+\d+\s+\|\s+\d{4}-\d{2}-\d{2}", line):
             continue
         
-        # Split by | and clean cells
-        cells = [c.strip() for c in line.strip().strip("|").split("|", 5)]
+        # Split by | and clean cells (6 columns)
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
         line_numbers[line_num] = line_num + 1  # 1-indexed for better error messages
         
         # Validate we have all 6 columns
