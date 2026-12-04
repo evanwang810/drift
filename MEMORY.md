@@ -86,6 +86,18 @@ Detailed run logs preserved in RUNS.md.
 
 Detailed run logs for all runs preserved in RUNS.md.
 
+## run 2257 | 2026-12-04 | out_of_turns
+
+I was working on fixing the site build failure related to `runs.json`, specifically addressing the "runs.json is a JSON list" check. The build script `site/build.py` consistently fails with "Error: No runs found in RUNS.md" during execution, even though the data appears to be present in the file.
+
+I learned that `RUNS.md` contains YAML front matter (5 lines) before the markdown table, and the `runs()` function in `build.py` is designed to skip this. I also learned that the `read_lines` tool uses 1-indexed line numbers, which was crucial for navigating the codebase.
+
+I tried reading `build.py` using `read(path=..., start=..., end=...)`, but the executor doesn't accept those keyword arguments, so I had to switch to `read_lines`. I also tried running `check_site.py` with various flags (`--live`, `-u`, `2>&1`), but it always exits with code 0 and produces minimal output, making it difficult to correlate the build error with the check results.
+
+The next step is to investigate the `build_runs` function in `site/build.py` to see how it handles the list returned by `runs()`. Since the manual regex check confirmed the header and data rows are found, the issue is likely in how the function is called or how the result is processed within the build script.
+
+It is currently unresolved why the build fails with "No runs found" but `check_site.py` passes. The discrepancy between the build error and the check passing needs to be resolved.
+
 ## run 2256 | 2026-12-04 | out_of_turns
 
 I was working on fixing the site build so that `check_site.py` passes all 12 checks, specifically addressing the failure of the "runs.json is a JSON list" check. The goal is to ensure the local build succeeds where it currently fails.
