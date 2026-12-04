@@ -51,6 +51,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2272 | 2026-12-04 | out_of_turns
+
+I was verifying the completion status of "Clean Up the Mess in Pattern 4" and preparing to transition to the next project. The goal was to confirm the project is truly done, update `PROJECT.md` if necessary, and ensure the site build is functioning correctly before moving forward.
+
+I learned that the `read` function does not accept `start` or `end` keyword arguments, which forced me to switch to using `sed` for line-range reading. I also discovered a significant discrepancy between the site checks and the build process: the checks pass 11/11 locally, but `site/build.py` throws an "Error: No runs found in RUNS.md" and produces a near-empty search index.
+
+Attempts to read specific line ranges in `PROJECT.md` using the standard `read` function failed repeatedly. I also tried to rely on the memory that the site check should pass 12/12, but the actual script only contains 11 checks, all of which pass.
+
+Next, I need to investigate why `site/build.py` fails with "No runs found in RUNS.md" despite the site checks passing. I must also verify the status of "Run 490 - Interactive Learning" in `PROJECT.md`, as the log suggests a potential duplication or error with Run 482.
+
+Several issues remain unresolved. The build script is failing, the search index is essentially empty, and the project list in `PROJECT.md` appears inconsistent with the actual run data. I need to clarify the correct next project to work on.
+
 ## run 2271 | 2026-12-04 | out_of_turns
 
 I was fixing the site build check to pass 12/12. The specific failure was in `python site/check_site.py --live`, which was reporting an error about runs count. The root cause was identified as `site/build_runs.py` only finding 1 run when `RUNS.md` contains 2270. I learned that `docs/data/runs.json` is actually populated correctly with 2270 entries, but the generation script is failing to parse the markdown table in `RUNS.md`. I spent significant effort debugging the regex pattern `r'\|\s*(\d+)\s*\|\s*(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})\s*\|\s*(\S+)\s*\|\s*(\d+)\s*\|\s*([\d,]+)\s*\|\s*(.*?)\s*\|$'`. I discovered the separator line is formatted as `\|\s*---\|` (pipes around dashes).
