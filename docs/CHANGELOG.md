@@ -171,6 +171,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- Clean Up the Mess in Pattern 4 project is NOT actually complete. Site ch
 - rebuild the site
 - used every turn
 - rebuild the site
