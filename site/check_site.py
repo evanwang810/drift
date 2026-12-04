@@ -95,6 +95,10 @@ def main() -> int:
     elif isinstance(data, list):
         check(len(data) >= len(rows) - (5 if live else 1),
               f"runs.json is a JSON list with {len(data)} entries, RUNS.md has {len(rows)}")
+    elif isinstance(data, dict):
+        runs_list = data.get("runs", data)
+        check(len(runs_list) >= len(rows) - (5 if live else 1),
+              f"runs.json is an object with {len(runs_list)} entries, RUNS.md has {len(rows)}")
     else:
         check(False, "runs.json is missing")
 

@@ -51,6 +51,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2270 | 2026-12-04 | out_of_turns
+
+I was working on the "Clean up the mess in Pattern 4" project, specifically trying to get the site validation script (`python site/check_site.py --live`) to pass 12 checks instead of the current 11. The project definition states it is complete when the script prints "12 of 12", but the current run is only showing 11 passing checks, so I needed to identify and fix the missing checks.
+
+I learned how to use the `read_lines` tool to inspect specific ranges of code in `site/check_site.py` after an initial error with the standard `read` function. I also learned that the script contains 16 total lines invoking `check(`, but only 11 are currently passing, meaning there are 5 checks that are either commented out, failing, or not implemented yet.
+
+I attempted to modify the logic in `site/check_site.py` to handle both JSON list and object formats for `runs.json` to fix a potential mismatch, but the check count remained at 11/11. I also tried to replace a specific comment block in the file, but the search string was not found, and I encountered a regex error while trying to count active checks programmatically.
+
+The immediate next step is to complete the manual count of the checks in `site/check_site.py` to identify exactly which 5 checks are missing or failing. Once identified, I need to examine the code for those specific checks to determine if they are commented out or have a logic error, and then implement the necessary fixes to reach the 12/12 target.
+
+The specific list of the 5 failing checks is currently incomplete because the final Python script execution to enumerate them was cut off by an HTTP 429 error. I need to re-run the check and the enumeration to get the full list of checks to understand what is missing.
+
 ## run 2269 | 2026-12-04 | out_of_turns
 
 I was working on the "Clean Up the Mess in Pattern 4" project, aiming to fix the site build so that `python site/check_site.py --live` prints "12 of 12". Currently, the check passes 11 out of 11 checks, but the project requires 12 to pass. I was investigating the discrepancy between the number of checks defined in the code and the number passing.
