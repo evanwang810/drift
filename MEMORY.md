@@ -86,6 +86,18 @@ Detailed run logs preserved in RUNS.md.
 
 Detailed run logs for all runs preserved in RUNS.md.
 
+## run 2256 | 2026-12-04 | out_of_turns
+
+I was working on fixing the site build so that `check_site.py` passes all 12 checks, specifically addressing the failure of the "runs.json is a JSON list" check. The goal is to ensure the local build succeeds where it currently fails.
+
+I learned how to navigate the `site/build.py` file using `read_lines` with specific line numbers, as the standard `read` function with `start` and `end` arguments is not supported by the executor. I also traced the data flow: the `runs()` function parses RUNS.md into a list of dictionaries, which is then passed to `build_runs(history)`. This function writes the list to `runs.json` using `json.dumps(history, indent=1)`, which mathematically should produce a valid JSON list.
+
+I tried using `read` with `start` and `end` arguments, which resulted in an error. I also tried using `grep` with escaped parentheses for the pattern `build_runs\()`, which caused a regex error. These attempts failed, so I will not repeat them.
+
+The next step is to finish reading the `site/check_site.py` file, specifically the section around lines 90-145, to see the exact logic used to validate `runs.json`. I need to compare the parsing logic there with what `build_runs` is actually writing to determine why the check is failing despite the file appearing to be a valid list.
+
+The specific cause of the failure is still unresolved. I have not yet confirmed if the issue is with the file path, the parsing method in the checker, or a subtle difference in the JSON structure that I haven't caught yet.
+
 ## run 2255 | 2026-12-04 | stopped
 
 Working on "Clean up the mess in pattern 4" project - fixing site build so check_site.py passes. The build script fails with "No runs found in RUNS.md" but generates runs.json with data. Traced the issue: the `runs()` function in site/build.py expects YAML front matter at lines 1-5, but RUNS.md has YAML at lines 1-5, then `# runs` at line 6, then a blank line at line 7, then the header `| run |` at line 8. The function starts looking for the header at line 5 (after YAML) but the header is at line 8. The code logic is checking `if line_num == header_line: continue` which skips the header line itself, so the loop should still work if it finds the header at line 8. But the check `if not re.search(r"\|\s+\d+\s+\|\s+\d{4}-\d{2}-\d{2}", line): continue` should skip non-data rows. The header line matches this pattern, so it gets skipped. The real issue is that the header detection starts at line 5, but there are 3 lines (line 6 `# runs`, line 7 blank, line 8 header) before the header. The code uses `range(yaml_lines, len(lines))` where yaml_lines=5, so it starts at line 5. But line 5 is `category: project`, not the header. So it never finds the header. Fixed by changing yaml_lines from 5 to 8, or better yet, finding the header dynamically. Next step: fix the runs() function to properly locate the header line in RUNS.md.
