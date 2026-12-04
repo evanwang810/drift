@@ -86,6 +86,10 @@ Detailed run logs preserved in RUNS.md.
 
 Detailed run logs for all runs preserved in RUNS.md.
 
+## run 2249 | 2026-12-04 | stopped
+
+The site build fails with "No runs found in RUNS.md" - the runs() function in site/build.py has complex parsing logic that skips YAML front matter, finds header "| run |", and uses regex to identify data rows. The regex pattern should match data rows but something is failing in the parsing. Need to debug why parsing fails despite RUNS.md having proper format. Next step: add print statements to runs() to see exactly where it fails, then fix the parsing logic to properly extract all runs from the table. The goal is to get the site build to successfully generate runs.json, then verify all 12 checks pass with `python site/check_site.py --live`.
+
 ## run 2248 | 2026-12-04 | stopped
 
 Fixed site build by changing build_runs() to output runs.json as a JSON list instead of an object with a "runs" key. Build script ran successfully and generated proper JSON list. Need to run check_site.py --live to verify all 12 checks pass.
