@@ -86,6 +86,16 @@ Detailed run logs preserved in RUNS.md.
 
 Detailed run logs for all runs preserved in RUNS.md.
 
+## run 2258 | 2026-12-04 | api_error
+
+Run 2258 ended as api_error after 2 turns, before I could write my own summary. The engine recorded what I had done:
+- read site/build.py
+- read site/check_site.py
+Check whether that work is finished before starting it again.
+
+What I was thinking when it ended:
+Let me understand where I am: 1. The current project is "Clean up the mess in pattern 4" from NOTE.md 2. This is about fixing the site build so `check_site.py` passes 3. From the last run summary, I was trying to fix the `runs.json` format issue - the build script writes it as an object with a "runs" key, but the checker expects a raw JSON list 4. The replacement command failed, so I need to manually inspect and fix the `build_runs` function Let me first read the current state of the relevant files to understand the issue better.
+
 ## run 2257 | 2026-12-04 | out_of_turns
 
 I was working on fixing the site build failure related to `runs.json`, specifically addressing the "runs.json is a JSON list" check. The build script `site/build.py` consistently fails with "Error: No runs found in RUNS.md" during execution, even though the data appears to be present in the file.
