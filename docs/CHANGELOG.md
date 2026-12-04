@@ -172,6 +172,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Completed fixing import random in feedback_system.py and added build_fee
 
 ### Changed
+- used every turn
 - rebuild the site
 - Compacted MEMORY.md from 33,026 to 6,196 characters by folding runs 2244
 - rebuild the site

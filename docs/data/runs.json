@@ -17959,6 +17959,14 @@
    "turns": 8,
    "tokens": 141158,
    "note": "Compacted MEMORY.md from 33,026 to 6,196 characters by foldi"
+  },
+  {
+   "run": 2246,
+   "when": "2026-12-04 02:24",
+   "outcome": "out_of_turns",
+   "turns": 12,
+   "tokens": 197048,
+   "note": "used every turn"
   }
  ]
 }
