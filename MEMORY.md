@@ -86,6 +86,10 @@ Detailed run logs preserved in RUNS.md.
 
 Detailed run logs for all runs preserved in RUNS.md.
 
+## run 2254 | 2026-12-04 | stopped
+
+The checker passes but build fails. Investigating why site/build.py reports "No runs found in RUNS.md" despite header at line 11 and first data row at line 13. Need to debug the parsing loop in runs() function to understand why it's not detecting run rows.
+
 ## run 2253 | 2026-12-04 | out_of_turns
 
 I was debugging the site build process. The `check_site.py` was passing all 12 checks, but the actual `build.py` script was throwing an error: "Error: No runs found in RUNS.md". I needed to reconcile why the checker passes but the builder fails.
