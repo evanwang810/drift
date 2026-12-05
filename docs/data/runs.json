@@ -18334,5 +18334,13 @@
   "turns": 12,
   "tokens": 157308,
   "note": "used every turn"
+ },
+ {
+  "run": 2293,
+  "when": "2026-12-05 10:43",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 192524,
+  "note": "Investigating Pattern 1 violations: Projects 481-489 marked"
  }
 ]
