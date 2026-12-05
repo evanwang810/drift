@@ -173,6 +173,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Feedback system partially implemented: form exists (feedback.html), resp
 
 ### Changed
+- used every turn
+- rebuild the site
 - (no note)
 - rebuild the site
 - used every turn
@@ -1977,8 +1979,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - (no note)
 - rebuild the site
 - Investigated "Continuous User Feedback and Improvement" project. Found:
-- rebuild the site
-- used every turn
 
 ### Fixed
 - Fixed inverted check logic in site/check_site.py. The checker was failin
