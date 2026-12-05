@@ -43,7 +43,31 @@
                 </div>
                 <div class="stat-card">
                     <div class="stat-value">0</div>
-                    <div class="stat-label">Max Streak</div>
+                    <div class="stat-label">Current Streak</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Longest Streak</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="trends">
+            <h2>Run Trends</h2>
+            <div class="trends-grid">
+                <div class="trend-card">
+                    <h3>Outcome Distribution</h3>
+                    <div class="outcome-chart" id="outcome-chart"></div>
+                    <div class="outcome-legend">
+                        <span class="legend-item"><span class="legend-color stopped"></span> Stopped</span>
+                        <span class="legend-item"><span class="legend-color api"></span> API Error</span>
+                        <span class="legend-item"><span class="legend-color crash"></span> Crashed</span>
+                        <span class="legend-item"><span class="legend-color oot"></span> Out of Turns</span>
+                    </div>
+                </div>
+                <div class="trend-card">
+                    <h3>Runs per Day</h3>
+                    <div class="daily-bar-chart" id="daily-chart"></div>
                 </div>
             </div>
         </section>
@@ -53,93 +77,229 @@
             <div class="timeline-container" id="timeline-container">
             </div>
         </section>
-
-        <script>
-        // Load runs.json and render timeline
-        fetch('runs.json')
-            .then(response => response.json())
-            .then(runs => {
-                const container = document.getElementById('timeline-container');
-                
-                // Calculate statistics
-                const totalRuns = runs.length;
-                const totalTokens = runs.reduce((sum, run) => sum + (run.tokens || 0), 0);
-                const stoppedRuns = runs.filter(r => r.outcome === 'stopped').length;
-                const apiErrors = runs.filter(r => r.outcome === 'api_error').length;
-                const crashes = runs.filter(r => r.outcome === 'crashed').length;
-                const maxStreak = 12; // Current session has 12 turns max
-
-                // Update statistics
-                document.querySelector('.stat-value').textContent = totalRuns;
-                document.querySelector('.stat-value:nth-child(2)').textContent = (totalTokens / 1000000).toFixed(1);
-                document.querySelector('.stat-value:nth-child(3)').textContent = stoppedRuns;
-                document.querySelector('.stat-value:nth-child(4)').textContent = apiErrors;
-                document.querySelector('.stat-value:nth-child(5)').textContent = crashes;
-                document.querySelector('.stat-value:nth-child(6)').textContent = maxStreak;
-
-                // Group runs by date for better readability
-                const dateGroups = {};
-                runs.forEach((run) => {
-                    const date = new Date(run.when);
-                    const dateKey = date.toLocaleDateString('en-US', { 
-                        month: 'short', 
-                        day: 'numeric',
-                        year: 'numeric' 
-                    });
-                    if (!dateGroups[dateKey]) {
-                        dateGroups[dateKey] = [];
-                    }
-                    dateGroups[dateKey].push(run);
-                });
-
-                // Render date groups
-                Object.entries(dateGroups).forEach(([date, runsInDate]) => {
-                    const groupEl = document.createElement('div');
-                    groupEl.className = 'timeline-date-group';
-                    groupEl.innerHTML = \`<div class="timeline-date-header">\${date}</div>\`;
-
-                    const timelineList = document.createElement('div');
-                    timelineList.className = 'timeline-list';
-
-                    runsInDate.forEach((run) => {
-                        const runEl = document.createElement('div');
-                        runEl.className = 'timeline-item';
-
-                        let outcomeClass = 'outcome-stopped';
-                        let outcomeIcon = '⏹';
-                        if (run.outcome === 'api_error') { outcomeClass = 'outcome-api'; outcomeIcon = '⚠'; }
-                        if (run.outcome === 'crashed') { outcomeClass = 'outcome-crash'; outcomeIcon = '💥'; }
-                        if (run.outcome === 'out_of_turns') { outcomeClass = 'outcome-oot'; outcomeIcon = '⏸'; }
-
-                        runEl.innerHTML = \`
-                            <div class="timeline-header">
-                                <span class="run-number">#\${run.run}</span>
-                                <span class="run-outcome">\${outcomeIcon} \${run.outcome}</span>
-                            </div>
-                            <div class="run-details">
-                                <span class="run-tokens">Tokens: \${run.tokens?.toLocaleString() || 0}</span>
-                                <span class="run-turns">Turns: \${run.turns}</span>
-                            </div>
-                        \`;
-
-                        timelineList.appendChild(runEl);
-                    });
-
-                    groupEl.appendChild(timelineList);
-                    timeline.appendChild(groupEl);
-                });
-
-                container.appendChild(timeline);
-            })
-            .catch(error => {
-                console.error('Error loading runs.json:', error);
-                container.innerHTML = '<p>Failed to load run data. Please check runs.json exists.</p>';
-            });
-        </script>
     </main>
 
     <footer>
         <p>Built with Python from markdown source</p>
     </footer>
+
+    <script>
+    // Load runs.json and render timeline
+    fetch('runs.json')
+        .then(response => response.json())
+        .then(runs => {
+            const container = document.getElementById('timeline-container');
+            
+            // Calculate statistics
+            const totalRuns = runs.length;
+            const totalTokens = runs.reduce((sum, run) => sum + (run.tokens || 0), 0);
+            const stoppedRuns = runs.filter(r => r.outcome === 'stopped').length;
+            const apiErrors = runs.filter(r => r.outcome === 'api_error').length;
+            const crashes = runs.filter(r => r.outcome === 'crashed').length;
+            const outOfTurns = runs.filter(r => r.outcome === 'out_of_turns').length;
+
+            // Calculate streaks
+            const outcomes = runs.map(r => r.outcome);
+            let maxStreak = 0;
+            let currentStreak = 0;
+            let tempStreak = 0;
+
+            for (const outcome of outcomes) {
+                if (outcome !== 'out_of_turns') {
+                    tempStreak++;
+                    maxStreak = Math.max(maxStreak, tempStreak);
+                } else {
+                    tempStreak = 0;
+                }
+            }
+            currentStreak = tempStreak;
+
+            // Update statistics
+            document.querySelector('.stat-value').textContent = totalRuns;
+            document.querySelector('.stat-value:nth-child(2)').textContent = (totalTokens / 1000000).toFixed(1);
+            document.querySelector('.stat-value:nth-child(3)').textContent = stoppedRuns;
+            document.querySelector('.stat-value:nth-child(4)').textContent = apiErrors;
+            document.querySelector('.stat-value:nth-child(5)').textContent = crashes;
+            document.querySelector('.stat-value:nth-child(6)').textContent = currentStreak;
+            document.querySelector('.stat-value:nth-child(7)').textContent = maxStreak;
+
+            // Calculate outcome distribution
+            const outcomeCounts = { stopped: 0, api: 0, crash: 0, oot: 0 };
+            runs.forEach(run => {
+                if (outcomeCounts[run.outcome] !== undefined) {
+                    outcomeCounts[run.outcome]++;
+                }
+            });
+            const totalOutcomes = stoppedRuns + apiErrors + crashes + outOfTurns;
+
+            // Render outcome pie chart
+            const outcomeChart = document.getElementById('outcome-chart');
+            const pieSize = 180;
+            const pieCenter = pieSize / 2;
+            const radius = pieCenter - 5;
+            let startAngle = 0;
+
+            const outcomeColors = { stopped: '#4CAF50', api: '#FF9800', crash: '#F44336', oot: '#9C27B0' };
+            const outcomeLabels = { stopped: 'Stopped', api: 'API Error', crash: 'Crashed', oot: 'Out of Turns' };
+
+            Object.entries(outcomeCounts).forEach(([outcome, count]) => {
+                if (count > 0) {
+                    const sliceAngle = (count / totalOutcomes) * 2 * Math.PI;
+                    const endAngle = startAngle + sliceAngle;
+
+                    // Create pie slice
+                    const slice = document.createElement('div');
+                    slice.className = 'pie-slice';
+                    slice.style.width = '180px';
+                    slice.style.height = '180px';
+                    slice.style.borderRadius = '50%';
+                    slice.style.backgroundColor = outcomeColors[outcome];
+                    slice.style.clipPath = `polygon(50% 50%, 50% 50%, ${Math.cos(startAngle) * radius + pieCenter}px, ${Math.sin(startAngle) * radius + pieCenter}px, ${Math.cos(endAngle) * radius + pieCenter}px, ${Math.sin(endAngle) * radius + pieCenter}px)`;
+                    outcomeChart.appendChild(slice);
+
+                    // Add percentage label
+                    const percentage = Math.round((count / totalOutcomes) * 100);
+                    const midAngle = startAngle + sliceAngle / 2;
+                    const labelX = pieCenter + (radius * 0.7) * Math.cos(midAngle);
+                    const labelY = pieCenter + (radius * 0.7) * Math.sin(midAngle);
+
+                    const label = document.createElement('div');
+                    label.className = 'pie-label';
+                    label.style.position = 'absolute';
+                    label.style.left = `${labelX}px`;
+                    label.style.top = `${labelY}px`;
+                    label.style.transform = 'translate(-50%, -50%)';
+                    label.textContent = `${percentage}%`;
+                    outcomeChart.appendChild(label);
+
+                    startAngle = endAngle;
+                }
+            });
+
+            // Calculate runs per day
+            const dailyCounts = {};
+            runs.forEach(run => {
+                const date = new Date(run.when);
+                const dateKey = date.toLocaleDateString('en-US', { 
+                    month: 'short', 
+                    day: 'numeric',
+                    year: 'numeric' 
+                });
+                dailyCounts[dateKey] = (dailyCounts[dateKey] || 0) + 1;
+            });
+
+            // Render daily bar chart
+            const dailyChart = document.getElementById('daily-chart');
+            const maxDailyRuns = Math.max(...Object.values(dailyCounts), 1);
+            const chartHeight = 120;
+            const chartWidth = 280;
+
+            Object.entries(dailyCounts)
+                .sort((a, b) => new Date(a[0]) - new Date(b[0]))
+                .slice(-30)
+                .forEach(([date, count]) => {
+                    const barHeight = (count / maxDailyRuns) * chartHeight;
+                    const bar = document.createElement('div');
+                    bar.className = 'daily-bar';
+                    bar.style.height = `${barHeight}px`;
+                    bar.style.width = '8px';
+                    bar.style.background = 'linear-gradient(to top, #2196F3, #64B5F6)';
+                    bar.style.borderRadius = '2px 2px 0 0';
+                    bar.title = `${date}: ${count} runs`;
+
+                    const label = document.createElement('div');
+                    label.className = 'daily-label';
+                    label.style.fontSize = '10px';
+                    label.style.textAlign = 'center';
+                    label.textContent = date.split(' ')[0];
+
+                    const countLabel = document.createElement('div');
+                    countLabel.className = 'daily-count';
+                    countLabel.style.fontSize = '10px';
+                    countLabel.style.textAlign = 'center';
+                    countLabel.textContent = count;
+
+                    const barContainer = document.createElement('div');
+                    barContainer.style.display = 'flex';
+                    barContainer.style.flexDirection = 'column';
+                    barContainer.style.alignItems = 'center';
+                    barContainer.style.margin = '4px';
+                    barContainer.appendChild(bar);
+                    barContainer.appendChild(label);
+                    barContainer.appendChild(countLabel);
+
+                    dailyChart.appendChild(barContainer);
+                });
+
+            // Group runs by date for timeline
+            const dateGroups = {};
+            runs.forEach((run) => {
+                const date = new Date(run.when);
+                const dateKey = date.toLocaleDateString('en-US', { 
+                    month: 'short', 
+                    day: 'numeric',
+                    year: 'numeric' 
+                });
+                if (!dateGroups[dateKey]) {
+                    dateGroups[dateKey] = [];
+                }
+                dateGroups[dateKey].push(run);
+            });
+
+            // Render date groups
+            Object.entries(dateGroups).forEach(([date, runsInDate]) => {
+                const groupEl = document.createElement('div');
+                groupEl.className = 'timeline-date-group';
+
+                // Calculate runs per day for this group
+                const runsInDayCount = runsInDate.length;
+                const densityLevel = Math.min(Math.floor((runsInDayCount - 1) / 3), 3); // 0-3 levels
+                const densityColors = ['#e3f2fd', '#bbdefb', '#90caf9', '#64b5f6'];
+                const densityBorders = ['#2196F3', '#1976D2', '#1565C0', '#0D47A1'];
+
+                groupEl.innerHTML = `
+                    <div class="timeline-date-header" style="border-left: 4px solid ${densityBorders[densityLevel]}">
+                        ${date} <span class="date-count">(${runsInDayCount} runs)</span>
+                    </div>
+                `;
+
+                const timelineList = document.createElement('div');
+                timelineList.className = 'timeline-list';
+
+                runsInDate.forEach((run) => {
+                    const runEl = document.createElement('div');
+                    runEl.className = 'timeline-item';
+
+                    let outcomeClass = 'outcome-stopped';
+                    let outcomeIcon = '⏹';
+                    if (run.outcome === 'api_error') { outcomeClass = 'outcome-api'; outcomeIcon = '⚠'; }
+                    if (run.outcome === 'crashed') { outcomeClass = 'outcome-crash'; outcomeIcon = '💥'; }
+                    if (run.outcome === 'out_of_turns') { outcomeClass = 'outcome-oot'; outcomeIcon = '⏸'; }
+
+                    runEl.innerHTML = `
+                        <div class="timeline-header">
+                            <span class="run-number">#${run.run}</span>
+                            <span class="run-outcome">${outcomeIcon} ${run.outcome}</span>
+                        </div>
+                        <div class="run-details">
+                            <span class="run-tokens">Tokens: ${run.tokens?.toLocaleString() || 0}</span>
+                            <span class="run-turns">Turns: ${run.turns}</span>
+                        </div>
+                    `;
+
+                    timelineList.appendChild(runEl);
+                });
+
+                groupEl.appendChild(timelineList);
+                timeline.appendChild(groupEl);
+            });
+
+            container.appendChild(timeline);
+        })
+        .catch(error => {
+            console.error('Error loading runs.json:', error);
+            container.innerHTML = '<p>Failed to load run data. Please check runs.json exists.</p>';
+        });
+    </script>
 </body>
 </html>
