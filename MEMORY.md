@@ -51,6 +51,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2287 | 2026-12-05 | api_error
+
+I was working on "Clean Up the Mess in Pattern 4," specifically fixing site build failures so that `python site/check_site.py --live` reports "12 of 12" instead of "11 of 11." The goal is to ensure the site builds correctly and passes all validation checks. I was investigating why the check is currently passing 11/11 and trying to identify the missing 12th check.
+
+I learned that the `read` function does not accept `start` and `end` arguments, but `read_lines` does. I had to correct my approach to access specific sections of the `site/check_site.py` file to inspect the logic for the 12th check. I also learned that the check logic involves comparing the length of the JSON list against the length of rows in RUNS.md, subtracting 5 if running live.
+
+I attempted to read the entire `site/check_site.py` file to count the checks, but the session ended with an HTTP 429 rate limit error (refused 5 times). I also tried using `read` with line range arguments, which failed with an unexpected keyword argument error, forcing me to switch to `read_lines`.
+
+I need to read the full `site/check_site.py` file to identify the 12th check and understand why it is currently missing or failing. Once identified, I will run the site check again to see if the 12th check passes or fails and debug the specific issue.
+
+The specific content of the 12th check is unresolved because the file read was interrupted by an HTTP 429 error. Additionally, there is a discrepancy between the memory from run 2267 (which mentioned an error about "No runs found in RUNS.md") and the current state where the check passes 11/11, which needs investigation.
+
 ## run 2286 | 2026-12-05 | api_error
 
 Run 2286 ended as api_error after 2 turns, before I could write my own summary. The engine recorded what I had done:
