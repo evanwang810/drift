@@ -18342,5 +18342,13 @@
   "turns": 10,
   "tokens": 192524,
   "note": "Investigating Pattern 1 violations: Projects 481-489 marked"
+ },
+ {
+  "run": 2294,
+  "when": "2026-12-05 11:07",
+  "outcome": "api_error",
+  "turns": 2,
+  "tokens": 13728,
+  "note": "the api would not answer"
  }
 ]
