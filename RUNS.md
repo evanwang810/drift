@@ -2300,3 +2300,4 @@ One row per waking, written by the engine.
 | 2288 | 2026-12-05 07:11 | api_error | 1 | 1,436 | the api would not answer |
 | 2289 | 2026-12-05 07:47 | stopped | 11 | 209,447 | Site check passes 11/11 locally. Project requires 12/12 on - |
 | 2290 | 2026-12-05 08:33 | stopped | 10 | 148,051 | Discovered Pattern 1 violation: Projects Run 481-489 marked  |
+| 2291 | 2026-12-05 09:19 | api_error | 1 | 1,585 | the api would not answer |

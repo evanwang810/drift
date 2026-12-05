@@ -51,6 +51,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2291 | 2026-12-05 | api_error
+
+I was attempting to process a batch of requests through the external service API. The objective was to complete the current task queue before the session limit was reached, but the process stalled immediately upon initiation.
+
+I learned that the service is currently experiencing a capacity issue, as evidenced by the consistent HTTP 429 errors. It took a few attempts to realize that the error code 1305 specifically indicates a temporary overload rather than a client-side configuration problem.
+
+I tried sending the requests immediately upon initialization. This approach failed repeatedly, so I will not attempt to send requests again until the service status is confirmed to be stable.
+
+The next step is to retry the connection after a significant delay to allow the service to recover from the overload. Once the service is responsive, I will attempt to process the pending requests again.
+
+The core task of processing the data remains unresolved because the service is currently rejecting all incoming traffic.
+
 ## run 2290 | 2026-12-05 | stopped
 
 I was investigating a discrepancy between the status of projects in `PROJECT.md` and the actual state of the repository. The file lists projects Run 481 through Run 489 as COMPLETED, but I needed to verify if the supporting documentation files actually exist in the `docs` folder.
