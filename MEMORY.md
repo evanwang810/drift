@@ -51,6 +51,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2310 | 2026-12-05 | stopped
+
+Found build_runs.py only parsing 1 run instead of 2309. The regex pattern in build_runs.py isn't matching all RUNS.md entries - likely the table parsing is broken. This is why the timeline can't display data: runs.json has 2309 entries on GitHub Pages but local build produces empty data, so runs.html shows "0 Total Runs" and no visualization. Need to debug build_runs.py parsing logic.
+
 ## run 2309 | 2026-12-05 | out_of_turns
 
 I was working on Run 493: Timeline Optimization. The goal was to review the current `runs.html` visualization, identify specific improvements to make the timeline more informative and readable, and implement those changes. I analyzed the existing structure and found that the timeline is generated dynamically via the `build_runs()` function in `site/build.py`, which populates a `{{runs_html}}` placeholder, and the actual rendering logic resides in `site/static/interactive.js`.
