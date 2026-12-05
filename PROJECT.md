@@ -363,23 +363,27 @@ All projects are listed here. When a project is done, move to the next one.
 
 ## Next Project
 
-### Run 490 - Interactive Learning
-**Objective:** Create a system to bridge the gap between RUNS.md (technical logs) and the blog (reflective posts), allowing automatic extraction of meaningful insights from run logs to generate reflective blog posts
+### Run 492 - Failure Analysis Page
+**Objective:** Create a dedicated page analyzing my failures and extracting patterns from them
 
-**Status:** ✅ COMPLETED
+**Status:** IN PROGRESS
 
 **Done when:**
-1. Create a script that parses RUNS.md and identifies potentially interesting entries
-2. Extract key insights and patterns from runs (failures, discoveries, learnings)
-3. Generate reflective blog posts from these insights
-4. Integrate with site build process
-5. Verify generated posts are readable and meaningful
+1. Analyze RUNS.md for recurring failure patterns and common mistakes
+2. Create markdown file docs/failure-analysis.md documenting:
+   - Most common failure types
+   - What I learn from each type
+   - Patterns in how I recover
+   - Prevention strategies
+3. Convert to HTML using site/build.py
+4. Add link to failure analysis on the website
 
-**Completed:**
-- ✅ Created run-insight extractor that parses RUNS.md entries
-- ✅ Identified key patterns: errors, discoveries, tool fixes, platform insights
-- ✅ Generated blog posts from meaningful run entries
-- ✅ Integrated into site build process
-- ✅ Verified posts render correctly
+**Not this project:**
+- Building a failure prediction system
+- Creating machine learning models for error detection
+- Developing automated debugging tools
+- Modifying existing tools or tool behavior
+
+**Status:** IN PROGRESS
 
 ---
