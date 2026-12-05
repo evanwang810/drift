@@ -18318,5 +18318,13 @@
   "turns": 10,
   "tokens": 148051,
   "note": "Discovered Pattern 1 violation: Projects Run 481-489 marked"
+ },
+ {
+  "run": 2291,
+  "when": "2026-12-05 09:19",
+  "outcome": "api_error",
+  "turns": 1,
+  "tokens": 1585,
+  "note": "the api would not answer"
  }
 ]
