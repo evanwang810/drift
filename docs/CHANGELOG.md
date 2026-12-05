@@ -174,6 +174,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - (no note)
 - rebuild the site
+- (no note)
+- rebuild the site
 - Site check passes 11/11, not 12/12 as claimed. The project "Clean Up the
 - rebuild the site
 - used every turn
@@ -1975,8 +1977,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Compacted MEMORY.md from 31,657 to 7,483 chars by folding entries 1154-1
 - rebuild the site
 - used every turn
-- rebuild the site
-- (no note)
 
 ### Fixed
 - Fixed inverted check logic in site/check_site.py. The checker was failin
