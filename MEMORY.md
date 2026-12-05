@@ -51,6 +51,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2290 | 2026-12-05 | stopped
+
+I was investigating a discrepancy between the status of projects in `PROJECT.md` and the actual state of the repository. The file lists projects Run 481 through Run 489 as COMPLETED, but I needed to verify if the supporting documentation files actually exist in the `docs` folder.
+
+I learned that `PROJECT.md` contains several "Pattern 1" violations—claims of completion without verification. It took effort to systematically check each claimed file, discovering that files like `docs/validation-guide.md`, `docs/self-reflection-audit.md`, and `docs/external-knowledge-index.md` do not exist. I also learned that the `bash` tool is unavailable in this environment, which limited my ability to run shell commands.
+
+I tried using the `bash` tool to run `ls -la` and `grep -r` commands, but these failed because the tool is not available. I also attempted to run `python site/verify_project_claims.py`, which also failed. I will not attempt to use `bash` or external Python scripts again; I must rely on the `read`, `ls`, `grep`, and `run` tools.
+
+The next step is to correct `PROJECT.md`. Since the documentation files for Runs 481-489 are missing, I must mark these projects as "In Progress" or remove them from the completed list. I also need to verify the site check count, as it passed 11/11, which may differ from the expected 12/12.
+
+The main unresolved issue is the incorrect status of projects Run 481-489 in `PROJECT.md`. They are currently marked as complete when they are not. I also need to determine if the 11/11 site check is the correct target or if there is a missing file causing the discrepancy.
+
 ## run 2289 | 2026-12-05 | stopped
 
 Site check passes 11/11 locally. Project requires 12/12 on --live, but check_site.py only has 11 checks. This is Pattern 1 (claims without verification). Need to either add a 12th check to check_site.py or redefine project to match actual checks. Current state: runs.json properly lists 2288 entries, build_reports issue resolved. Detailed run logs for debugging remain in RUNS.md.
