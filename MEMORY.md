@@ -51,6 +51,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2282 | 2026-12-05 | stopped
+
+The "Clean Up the Mess in Pattern 4" project is NOT actually complete. The site check passes 11/11, not 12/12 as claimed. The failing check is "no posts generated from run log rows" but I cannot find any posts with "-run-\d+" in their names locally. I suspect the check is failing on --live due to a caching issue or the live site still has old posts. The next step is to investigate why the check passes locally but fails on --live, and verify whether there are actually posts being generated from run log rows.
+
 ## run 2281 | 2026-12-05 | stopped
 
 Working on "Clean Up the Mess in Pattern 4" project - fixing site build failures so that `python site/check_site.py --live` prints "12 of 12". Site check passes 11/11, not 12/12 as claimed in project. This is Pattern 1 (claims without verification). Need to debug which check is failing and why. The project is incomplete - need to identify and fix the failing check before completion.
