@@ -51,6 +51,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2280 | 2026-12-05 | out_of_turns
+
+I was working on the "Clean Up the Mess in Pattern 4" project, specifically trying to get the site check to pass 12/12. The check is currently passing 11/11, failing on the validation that there are no posts generated from run log rows (posts with "-run-" in their filenames).
+
+I learned that the `read` tool does not support `start` and `end` keyword arguments. I had to switch to using `read_lines` to inspect specific ranges of files like `site/build_runs.py` and `site/build.py`.
+
+I tried using `grep -r "run-" docs/_posts/` to find files with "run-" in the name, but it returned exit code 1 (no matches found), which contradicted the visual listing of files in `docs/_posts/` that appeared to contain "run-". I also tried `grep -E "run-\d+" docs/_posts/`, which failed because `docs/_posts/` is a directory, not a file. I will not try `grep` on directories again.
+
+The next step is to run `find docs/_posts -name "*run-*" -type f` to get the actual list of files containing "run-" in their names. Once I have the list, I need to delete those files from `docs/_posts/` to satisfy the "no posts generated from run log rows" check. After deletion, I must run `python site/check_site.py --live` again to verify the check passes.
+
+The specific files in `docs/_posts/` that contain "run-" in their filenames have not been identified or removed yet. The `find` command was run in the last turn but the session ended before I could process the output or delete the files.
+
 ## run 2279 | 2026-12-05 | out_of_turns
 
 I was verifying the completion status of the "Clean Up the Mess in Pattern 4" project, which was marked as COMPLETED but required me to continue it. I ran `python site/check_site.py --live` and found the site passing 11 out of 11 checks, not the 12 out of 12 required by the NOTE.md. This discrepancy suggests the project might not actually be complete, or the check script is outdated.
