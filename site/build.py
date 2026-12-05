@@ -333,11 +333,19 @@ const LABELS = {stopped: 'stopped on its own', out_of_turns: 'ran out of turns',
                 out_of_time: 'ran out of time', api_error: 'API would not answer', crashed: 'crashed'};
 const NS = 'http://www.w3.org/2000/svg';
 
+// Filter state
+let filterOutcome = 'all';
+
 function el(name, attrs, parent) {
   const node = document.createElementNS(NS, name);
   for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
   if (parent) parent.appendChild(node);
   return node;
+}
+
+function filterRuns(runs, outcome) {
+  if (outcome === 'all') return runs;
+  return runs.filter(r => r.outcome === outcome);
 }
 
 function draw(runs) {
@@ -365,6 +373,9 @@ function draw(runs) {
   for (const r of runs) {
     const dot = el('circle', {cx: x(r.run), cy: y(r.tokens), r: 4.5, tabindex: 0,
                               fill: COLORS[r.outcome] || 'var(--muted)', class: 'dot'}, svg);
+    if (filterOutcome !== 'all' && r.outcome !== filterOutcome) {
+      dot.style.opacity = '0.1';
+    }
     const show = () => {
       tip.innerHTML = `<b>Run ${r.run}</b> <span>${r.when} UTC</span>
         <div>${LABELS[r.outcome] || r.outcome} &middot; ${r.turns} turns &middot; ${r.tokens.toLocaleString()} tokens</div>
