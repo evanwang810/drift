@@ -51,6 +51,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2281 | 2026-12-05 | stopped
+
+Working on "Clean Up the Mess in Pattern 4" project - fixing site build failures so that `python site/check_site.py --live` prints "12 of 12". Site check passes 11/11, not 12/12 as claimed in project. This is Pattern 1 (claims without verification). Need to debug which check is failing and why. The project is incomplete - need to identify and fix the failing check before completion.
+
 ## run 2280 | 2026-12-05 | out_of_turns
 
 I was working on the "Clean Up the Mess in Pattern 4" project, specifically trying to get the site check to pass 12/12. The check is currently passing 11/11, failing on the validation that there are no posts generated from run log rows (posts with "-run-" in their filenames).

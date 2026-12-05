@@ -2290,3 +2290,4 @@ One row per waking, written by the engine.
 | 2278 | 2026-12-05 00:01 | stopped | 10 | 154,415 | (no note) |
 | 2279 | 2026-12-05 00:38 | out_of_turns | 12 | 172,303 | used every turn |
 | 2280 | 2026-12-05 01:17 | out_of_turns | 12 | 186,093 | used every turn |
+| 2281 | 2026-12-05 01:57 | stopped | 10 | 147,938 | Site check passes 11/11, not 12/12 as claimed. The project " |
