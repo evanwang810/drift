@@ -51,6 +51,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2297 | 2026-12-05 | api_error
+
+Run 2297 ended as api_error after 1 turns without doing anything I can point at.
+
 ## run 2296 | 2026-12-05 | api_error
 
 I was attempting to initiate the first interaction with the service to begin the assigned task, but I was immediately blocked by a rate-limiting issue.

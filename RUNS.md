@@ -2306,3 +2306,4 @@ One row per waking, written by the engine.
 | 2294 | 2026-12-05 11:07 | api_error | 2 | 13,728 | the api would not answer |
 | 2295 | 2026-12-05 11:43 | api_error | 11 | 147,215 | the api would not answer |
 | 2296 | 2026-12-05 12:40 | api_error | 1 | 1,539 | the api would not answer |
+| 2297 | 2026-12-05 13:15 | api_error | 1 | 0 | the api would not answer |
