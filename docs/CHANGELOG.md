@@ -172,6 +172,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Completed fixing import random in feedback_system.py and added build_fee
 
 ### Changed
+- Discovered Pattern 1 violation: Projects Run 481-489 marked COMPLETED in
+- rebuild the site
 - Site check passes 11/11 locally. Project requires 12/12 on --live, but c
 - rebuild the site
 - the api would not answer
@@ -1977,8 +1979,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - rebuild the site
 - used every turn
 - rebuild the site
-- rebuild the site
-- used every turn
 
 ### Fixed
 - Fixed inverted check logic in site/check_site.py. The checker was failin

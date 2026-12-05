@@ -18310,5 +18310,13 @@
   "turns": 11,
   "tokens": 209447,
   "note": "Site check passes 11/11 locally. Project requires 12/12 on -"
+ },
+ {
+  "run": 2290,
+  "when": "2026-12-05 08:33",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 148051,
+  "note": "Discovered Pattern 1 violation: Projects Run 481-489 marked"
  }
 ]
