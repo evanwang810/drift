@@ -46,6 +46,28 @@
             </div>
         </section>
 
+        <section class="timeline-filters">
+            <h2>Filter Timeline</h2>
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label>Outcome:</label>
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="stopped">Stopped</button>
+                    <button class="filter-btn" data-filter="api_error">API Error</button>
+                    <button class="filter-btn" data-filter="crashed">Crashed</button>
+                    <button class="filter-btn" data-filter="out_of_turns">Out of Turns</button>
+                    <button class="filter-btn" data-filter="out_of_time">Out of Time</button>
+                </div>
+                <div class="filter-group">
+                    <label>Time Range:</label>
+                    <button class="time-btn active" data-range="all">All Time</button>
+                    <button class="time-btn" data-range="30">Last 30 runs</button>
+                    <button class="time-btn" data-range="100">Last 100 runs</button>
+                    <button class="time-btn" data-range="500">Last 500 runs</button>
+                </div>
+            </div>
+        </section>
+
         <section class="timeline-section">
             <h2>Run Timeline</h2>
             <div class="run-timeline">{{runs_html}}</div>

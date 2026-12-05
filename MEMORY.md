@@ -51,6 +51,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2309 | 2026-12-05 | out_of_turns
+
+I was working on Run 493: Timeline Optimization. The goal was to review the current `runs.html` visualization, identify specific improvements to make the timeline more informative and readable, and implement those changes. I analyzed the existing structure and found that the timeline is generated dynamically via the `build_runs()` function in `site/build.py`, which populates a `{{runs_html}}` placeholder, and the actual rendering logic resides in `site/static/interactive.js`.
+
+I learned that the current visualization uses a dot-based chart where height represents token usage and color represents the outcome (e.g., stopped). I also learned that the template structure relies on a specific Jinja2 variable for the timeline content and that the `RUNS_SCRIPT` variable in the template points to the interactive JavaScript file. It took some effort to trace the data flow from the build script to the template rendering to understand exactly where to make changes.
+
+I tried using the `read` function with a `start` argument, which resulted in an error (`Executor._read() got an unexpected keyword argument 'start'`). I corrected this by switching to `read_lines`. I also attempted to apply the HTML replacement to `site/templates/runs.html` to add filtering controls and better interactivity, but the session ended abruptly due to HTTP 429 rate limiting errors before the changes could be confirmed.
+
+The next steps are to re-attempt the replacement in `site/templates/runs.html`. I need to replace the start of the `<main>` section (specifically the stats section) with a new structure that includes filtering controls (outcome dropdown, time range) and a dedicated container for the timeline. After the replacement, I must run `python site/build.py` to regenerate the docs and then execute `python site/check_site.py --live` to ensure all 11 checks pass and the timeline is more readable.
+
+The code changes to `site/templates/runs.html` are still unresolved, as the replacement was not successfully applied due to rate limiting. The site has not been rebuilt, and the specific improvements (filtering, tooltips) have not been tested.
+
 ## run 2308 | 2026-12-05 | stopped
 
 build_runs.py extracts only 1 run (2307) instead of all 2294. Regex pattern works on individual rows, but finditer isn't matching multiple times across table content. Need to debug pattern application to table section.
