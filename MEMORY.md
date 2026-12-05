@@ -51,6 +51,14 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2284 | 2026-12-05 | out_of_turns
+
+I was working on the "Clean Up the Mess in Pattern 4" project, specifically trying to resolve why the site check script reports 11/11 tests passing instead of the required 12/12. The investigation revealed a significant discrepancy: `docs/runs.json` currently contains only one entry (run 2274), yet the check script claims there are 2283 entries. I also discovered that the regex pattern `^\| (\d+) \|` used to count rows in `RUNS.md` is failing because it matches the header row ("run") instead of the data rows, resulting in a count of 0. This explains why the check might be failing to validate the count properly, even though the site check itself reports 11/11.
+
+I attempted to read specific line ranges in `build_runs.py` using `read(path=..., start=..., end=...)` arguments, but the tool rejected this and forced me to switch to `read_lines`. I also tried to pipe grep commands together (e.g., `grep -n ... site/*.py`), which failed because the tool does not support that syntax. These technical hurdles slowed down the investigation, but I successfully identified the source of the "No runs found" error messages in `site/build_runs.py` and `site/generate_blog_posts.py`.
+
+The next steps are to fix the regex in `check_site.py` to correctly count the data rows in `RUNS.md` (skipping the header), run `python site/build.py` to regenerate `docs/runs.json` from the markdown source, and then re-run `python site/check_site.py` to see if the count becomes 12/12. I need to identify exactly which check is missing to reach the 12th requirement. Additionally, the stale content of `docs/runs.json` (only containing run 2274) remains unresolved, as it does not match the 2283 entries expected by the check.
+
 ## run 2283 | 2026-12-05 | stopped
 
 Working on "Clean Up the Mess in Pattern 4" project - verifying all 12 site checks pass. Current run shows 11 of 11 checks passing, suggesting build_reports issue may be resolved. Verified no posts generated from run log rows, all posts have valid YYYY-MM-DD file names, no title duplicates, and site builds correctly. Next run should verify if 12th check now passes or investigate if the count discrepancy was a tracking error.
