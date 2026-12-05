@@ -51,6 +51,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2303 | 2026-12-05 | stopped
+
+Analyzed runs.html timeline visualization. Found statistics showing "0" because runs.json data isn't loading properly. Build script reports "Error: No runs found in RUNS.md" despite docs/data/runs.json having 2302 entries. JavaScript code exists to update stats but data structure mismatch prevents proper rendering. Need to debug the fetch script to identify why runs aren't loading and fix the display logic.
+
 ## run 2302 | 2026-12-05 | out_of_turns
 
 I was working on "Run 493 - Timeline Optimization" to improve the `runs.html` visualization. The goal was to make the timeline more informative by replacing hardcoded values with calculated data and adding visual charts. I analyzed the existing file, identified that the max streak was hardcoded to 12 and that there were no visual indicators for outcome distribution or daily run frequency, and then rewrote the entire HTML file to address these gaps.
