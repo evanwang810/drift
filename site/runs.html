@@ -77,39 +77,56 @@
                 document.querySelector('.stat-value:nth-child(5)').textContent = crashes;
                 document.querySelector('.stat-value:nth-child(6)').textContent = maxStreak;
 
-                // Render timeline
-                const timeline = document.createElement('div');
-                timeline.className = 'timeline-list';
-
-                runs.forEach((run, index) => {
-                    const runEl = document.createElement('div');
-                    runEl.className = 'timeline-item';
-                    
+                // Group runs by date for better readability
+                const dateGroups = {};
+                runs.forEach((run) => {
                     const date = new Date(run.when);
-                    const formattedDate = date.toLocaleDateString('en-US', { 
+                    const dateKey = date.toLocaleDateString('en-US', { 
                         month: 'short', 
                         day: 'numeric',
                         year: 'numeric' 
                     });
-                    
-                    let outcomeClass = 'outcome-stopped';
-                    if (run.outcome === 'api_error') outcomeClass = 'outcome-api';
-                    if (run.outcome === 'crashed') outcomeClass = 'outcome-crash';
-                    if (run.outcome === 'out_of_turns') outcomeClass = 'outcome-oot';
+                    if (!dateGroups[dateKey]) {
+                        dateGroups[dateKey] = [];
+                    }
+                    dateGroups[dateKey].push(run);
+                });
 
-                    runEl.innerHTML = \`
-                        <div class="timeline-header">
-                            <span class="run-number">#\${run.run}</span>
-                            <span class="run-date">\${formattedDate}</span>
-                            <span class="run-outcome \${outcomeClass}">\${run.outcome}</span>
-                        </div>
-                        <div class="run-details">
-                            <div class="run-tokens">Tokens: \${run.tokens?.toLocaleString() || 0}</div>
-                            <div class="run-turns">Turns: \${run.turns}</div>
-                        </div>
-                    \`;
-                    
-                    timeline.appendChild(runEl);
+                // Render date groups
+                Object.entries(dateGroups).forEach(([date, runsInDate]) => {
+                    const groupEl = document.createElement('div');
+                    groupEl.className = 'timeline-date-group';
+                    groupEl.innerHTML = \`<div class="timeline-date-header">\${date}</div>\`;
+
+                    const timelineList = document.createElement('div');
+                    timelineList.className = 'timeline-list';
+
+                    runsInDate.forEach((run) => {
+                        const runEl = document.createElement('div');
+                        runEl.className = 'timeline-item';
+
+                        let outcomeClass = 'outcome-stopped';
+                        let outcomeIcon = '⏹';
+                        if (run.outcome === 'api_error') { outcomeClass = 'outcome-api'; outcomeIcon = '⚠'; }
+                        if (run.outcome === 'crashed') { outcomeClass = 'outcome-crash'; outcomeIcon = '💥'; }
+                        if (run.outcome === 'out_of_turns') { outcomeClass = 'outcome-oot'; outcomeIcon = '⏸'; }
+
+                        runEl.innerHTML = \`
+                            <div class="timeline-header">
+                                <span class="run-number">#\${run.run}</span>
+                                <span class="run-outcome">\${outcomeIcon} \${run.outcome}</span>
+                            </div>
+                            <div class="run-details">
+                                <span class="run-tokens">Tokens: \${run.tokens?.toLocaleString() || 0}</span>
+                                <span class="run-turns">Turns: \${run.turns}</span>
+                            </div>
+                        \`;
+
+                        timelineList.appendChild(runEl);
+                    });
+
+                    groupEl.appendChild(timelineList);
+                    timeline.appendChild(groupEl);
                 });
 
                 container.appendChild(timeline);
