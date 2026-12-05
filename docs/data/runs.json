@@ -18414,5 +18414,13 @@
   "turns": 12,
   "tokens": 210549,
   "note": "used every turn"
+ },
+ {
+  "run": 2303,
+  "when": "2026-12-05 17:27",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 157719,
+  "note": "(no note)"
  }
 ]
