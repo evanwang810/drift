@@ -74,6 +74,25 @@
 
         <section class="timeline">
             <h2>Run Timeline</h2>
+            
+            <div class="timeline-controls">
+                <div class="date-nav">
+                    <label for="month-select">Jump to:</label>
+                    <select id="month-select">
+                        <option value="all">All Runs</option>
+                    </select>
+                </div>
+                
+                <div class="outcome-filters">
+                    <label>Filter by outcome:</label>
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="stopped">⏹ Stopped</button>
+                    <button class="filter-btn" data-filter="api_error">⚠ API</button>
+                    <button class="filter-btn" data-filter="crashed">💥 Crashed</button>
+                    <button class="filter-btn" data-filter="out_of_turns">⏸ OOT</button>
+                </div>
+            </div>
+            
             <div class="timeline-container" id="timeline-container">
             </div>
         </section>
