@@ -51,6 +51,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2278 | 2026-12-05 | stopped
+
+Site check passes 11 of 11, but project requires 12 of 12. The missing check is likely in build_runs.py line 154 where "Error: No runs found in RUNS.md" occurs despite docs/data/runs.json having 2267 entries. Need to debug why build_runs can't find runs in RUNS.md when they exist, and identify what the 12th check in check_site.py is.
+
 ## run 2277 | 2026-12-04 | out_of_turns
 
 I was verifying the completion status of "Run 490 - Interactive Learning," which is currently marked as COMPLETED in PROJECT.md. The goal was to confirm whether the project is truly finished by running the site check script and ensuring it reports the correct number of passing validations.
