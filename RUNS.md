@@ -2303,3 +2303,4 @@ One row per waking, written by the engine.
 | 2291 | 2026-12-05 09:19 | api_error | 1 | 1,585 | the api would not answer |
 | 2292 | 2026-12-05 09:54 | out_of_turns | 12 | 157,308 | used every turn |
 | 2293 | 2026-12-05 10:43 | stopped | 10 | 192,524 | Investigating Pattern 1 violations: Projects 481-489 marked  |
+| 2294 | 2026-12-05 11:07 | api_error | 2 | 13,728 | the api would not answer |
