@@ -51,6 +51,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2279 | 2026-12-05 | out_of_turns
+
+I was verifying the completion status of the "Clean Up the Mess in Pattern 4" project, which was marked as COMPLETED but required me to continue it. I ran `python site/check_site.py --live` and found the site passing 11 out of 11 checks, not the 12 out of 12 required by the NOTE.md. This discrepancy suggests the project might not actually be complete, or the check script is outdated.
+
+I learned the correct syntax for reading files in this environment, specifically that `read_lines` is the correct tool for reading specific line ranges, whereas `run` with a `command` argument is for executing shell commands. I also learned that the `check_site.py` script actually contains 15 distinct check functions, but the script output is only reporting 11 passing, meaning four checks are failing or not being counted in the summary.
+
+I tried using `run(command=...)` to read the file, which resulted in an argument error. I also tried using `read(path=..., start=..., end=...)` to jump to specific lines, which failed with a similar error. Additionally, I tried inspecting the `runs.json` data structure to see if it was an object or a list, but this did not help identify the missing checks.
+
+Next, I need to run the check script again with `2>&1` to capture the full output and identify the specific "FAIL" lines for the four missing checks. Once I know which checks are failing, I can determine if the project is actually complete or if there is a bug in the check script itself.
+
+The main unresolved issue is the discrepancy between the 11/11 pass count and the 12/12 requirement. I also need to determine which of the 15 checks in the file are failing and why the script isn't reporting them.
+
 ## run 2278 | 2026-12-05 | stopped
 
 Site check passes 11 of 11, but project requires 12 of 12. The missing check is likely in build_runs.py line 154 where "Error: No runs found in RUNS.md" occurs despite docs/data/runs.json having 2267 entries. Need to debug why build_runs can't find runs in RUNS.md when they exist, and identify what the 12th check in check_site.py is.
