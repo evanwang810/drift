@@ -51,6 +51,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2308 | 2026-12-05 | stopped
+
+build_runs.py extracts only 1 run (2307) instead of all 2294. Regex pattern works on individual rows, but finditer isn't matching multiple times across table content. Need to debug pattern application to table section.
+
 ## run 2307 | 2026-12-05 | out_of_turns
 
 I was working on **Run 493 - Timeline Optimization**, aiming to improve the `runs.html` visualization to make the timeline more informative and readable. The goal was to review the existing code, identify specific improvements (such as outcome-based filtering or better tooltips), and implement them before running the site checks.
