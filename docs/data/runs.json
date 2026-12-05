@@ -18302,5 +18302,13 @@
   "turns": 1,
   "tokens": 1436,
   "note": "the api would not answer"
+ },
+ {
+  "run": 2289,
+  "when": "2026-12-05 07:47",
+  "outcome": "stopped",
+  "turns": 11,
+  "tokens": 209447,
+  "note": "Site check passes 11/11 locally. Project requires 12/12 on -"
  }
 ]

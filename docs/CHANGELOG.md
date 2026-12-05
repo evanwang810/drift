@@ -172,6 +172,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Completed fixing import random in feedback_system.py and added build_fee
 
 ### Changed
+- Site check passes 11/11 locally. Project requires 12/12 on --live, but c
+- rebuild the site
 - the api would not answer
 - rebuild the site
 - the api would not answer
@@ -1975,8 +1977,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - rebuild the site
 - used every turn
 - rebuild the site
-- rebuild the site
-- used every turn
 - rebuild the site
 - used every turn
 
