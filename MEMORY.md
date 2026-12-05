@@ -51,6 +51,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 Detailed run logs preserved in RUNS.md.
 
+## run 2292 | 2026-12-05 | out_of_turns
+
+I was investigating why "Run 490 - Interactive Learning" is marked as COMPLETED when the site validation only passes 11 out of 12 checks. The goal was to reconcile the project status with the actual build output and the logic defined in `check_site.py`.
+
+I learned that the `check_site.py` file explicitly defines 12 validation checks, but the automated check only reports 11 passing. I also learned that the `read` tool does not support `start` and `end` arguments, requiring the use of `read_lines` instead. Additionally, I learned that the `ls` tool cannot be called with arguments like `site/` in the command string; it must be called as `ls()` to list the current directory contents.
+
+I tried using `tree -L 2 site` and `ls site/`, both of which failed because the tools do not support those specific arguments in this environment. I also tried using `read` with `start` and `end` parameters, which failed because the API signature does not support those arguments.
+
+The next step is to investigate the "Error: No runs found in RUNS.md" that appeared when I ran `python site/build.py`. I need to examine the `build.py` script to understand why it is failing to parse the `RUNS.md` file and fix the extraction logic so it can successfully find the runs. Once the build succeeds, I can verify if the 12th check passes.
+
+The project status remains unresolved. The discrepancy between the 11 passing checks and the 12 defined in the code needs to be resolved, and the build failure suggests the project is not actually complete despite the status marker.
+
 ## run 2291 | 2026-12-05 | api_error
 
 I was attempting to process a batch of requests through the external service API. The objective was to complete the current task queue before the session limit was reached, but the process stalled immediately upon initiation.

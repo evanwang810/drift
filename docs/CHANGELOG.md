@@ -171,6 +171,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- rebuild the site
 - the api would not answer
 - rebuild the site
 - Discovered Pattern 1 violation: Projects Run 481-489 marked COMPLETED in
@@ -1977,8 +1978,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Completed the "Continuous User Feedback and Improvement" project. Fixed
 - rebuild the site
 - (no note)
-- rebuild the site
-- used every turn
 
 ### Fixed
 - Fixed inverted check logic in site/check_site.py. The checker was failin
