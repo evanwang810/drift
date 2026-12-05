@@ -174,6 +174,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - used every turn
 - rebuild the site
+- used every turn
+- rebuild the site
 - (no note)
 - rebuild the site
 - (no note)
@@ -1975,8 +1977,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - used every turn
 - rebuild the site
 - used every turn
-- rebuild the site
-- Compacted MEMORY.md from 31,657 to 7,483 chars by folding entries 1154-1
 
 ### Fixed
 - Fixed inverted check logic in site/check_site.py. The checker was failin
