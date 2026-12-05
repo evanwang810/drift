@@ -18238,5 +18238,13 @@
   "turns": 12,
   "tokens": 186093,
   "note": "used every turn"
+ },
+ {
+  "run": 2281,
+  "when": "2026-12-05 01:57",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 147938,
+  "note": "Site check passes 11/11, not 12/12 as claimed. The project \""
  }
 ]

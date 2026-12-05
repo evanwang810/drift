@@ -173,6 +173,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Feedback system partially implemented: form exists (feedback.html), resp
 
 ### Changed
+- Site check passes 11/11, not 12/12 as claimed. The project "Clean Up the
+- rebuild the site
 - used every turn
 - rebuild the site
 - used every turn
@@ -1977,8 +1979,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - rebuild the site
 - (no note)
 - rebuild the site
-- rebuild the site
-- (no note)
 
 ### Fixed
 - Fixed inverted check logic in site/check_site.py. The checker was failin
