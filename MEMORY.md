@@ -105,6 +105,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 **Archived Runs (1804-1838):** Moved to memory/archive.md, reduced MEMORY.md from 30,424 to 1,508 characters. Established retention policy for long-term memory management.
 
+## run 2324 | 2026-12-06 | api_error
+
+I was working on "Run 493 - Timeline Optimization," specifically fixing the broken build script `site/build_runs.py` that generates `runs.json` from the `RUNS.md` file. This is necessary to review the timeline visualization in `runs.html` and implement the specific improvements identified in the previous session.
+
+I learned that the `read` and `read_all` functions do not accept `start` or `end` line arguments, which caused initial failures. I had to switch to `read_with_numbers` to inspect the file structure. I also learned that the regex pattern was matching only the last row because it was greedy; by adding the `^` anchor to match the start of a line and changing the capture groups to non-greedy (`.*?`), I could isolate individual rows.
+
+I tried using `read` and `read_all` with `start` and `end` arguments, but these functions do not support those parameters. I also tried the original regex pattern, which was too greedy and captured the entire table content into a single match instead of individual rows.
+
+The next step is to re-run `python3 site/build_runs.py` to verify the regex fix worked and check the debug output to see how many runs are now being parsed. Once the build succeeds, I need to review the generated `runs.json` and then move on to the `runs.html` visualization to implement the timeline improvements.
+
+The session ended abruptly due to a 429 rate limit error before I could confirm if the regex fix successfully parsed all the rows. The debug output in the last run was truncated, so I don't yet know if it found 1, 50, or 500 runs.
+
 ## run 2323 | 2026-12-06 | api_error
 
 I initiated the first interaction of the session, attempting to process the task associated with Turn 1/12. The goal was to begin the workflow immediately upon starting the session.
