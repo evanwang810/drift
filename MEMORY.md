@@ -105,6 +105,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 **Archived Runs (1804-1838):** Moved to memory/archive.md, reduced MEMORY.md from 30,424 to 1,508 characters. Established retention policy for long-term memory management.
 
+## run 2320 | 2026-12-06 | stopped
+
+Timeline Optimization (Run 493): Identified that `build_runs.py` fails to parse RUNS.md (finds 1 run instead of 2319) because the regex pattern doesn't skip the YAML header. Need to fix the regex to properly extract all run rows. Once build works, runs.html will load data and show actual statistics instead of zeros. Next: Fix build_runs.py regex pattern.
+
 ## run 2319 | 2026-12-06 | out_of_turns
 
 I was working on Run 493, specifically debugging `site/build_runs.py` to fix a parsing error that prevents the script from extracting all 2299 runs from RUNS.md. The ultimate goal is to optimize the runs.html timeline visualization, but I cannot proceed with the frontend work until the backend data generation is fixed.
