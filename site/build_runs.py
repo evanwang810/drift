@@ -76,22 +76,21 @@ def parse_runs():
     # Captures each column properly - note can contain commas, nested parentheses, and pipes
     # Find the table section (after "# runs")
     # The table starts with "# runs" and continues until the separator line "---"
-    table_section = re.search(r'(# runs.*?)(?=\n\|\s*---|\Z)', content, re.DOTALL)
+    # But we need to skip the YAML frontmatter first
+    yaml_end = content.find('---\n', 0, 100)
+    if yaml_end == -1:
+        yaml_end = 0
+    
+    table_section = re.search(r'(# runs.*?)(?=\n\|\s*---|\Z)', content[yaml_end:], re.DOTALL)
     if not table_section:
         print("❌ ERROR: Could not find run table section in RUNS.md")
         return []
     
     table_content = table_section.group(1)
     
-    # DEBUG: Print first 500 chars of table content to see what we're matching
-    print(f"DEBUG: First 500 chars of table content:")
-    print(table_content[:500])
-    print()
-    
-    # Pattern to match data rows (skip header and separator lines)
-    # Note can contain commas, parentheses, and nested parentheses
-    # Skip the header row and separator row, then match data rows
-    # More permissive pattern that handles all cases including trailing whitespace and different endings    pattern = r'\|\s*(\d+)\s*\|\s*(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})\s*\|\s*(\S+)\s*\|\s*(\d+)\s*\|\s*([\d,]+)\s*\|\s*(.*?)\s*\|$'
+    # Extract just the table section (after the header and separator lines)
+    # Pattern to match data rows only
+    pattern = r'\|\s*(\d+)\s*\|\s*(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})\s*\|\s*(\S+)\s*\|\s*(\d+)\s*\|\s*([\d,]+)\s*\|\s*(.*?)\s*\|$'
     
     matches = list(re.finditer(pattern, table_content))
     print(f"DEBUG: Found {len(matches)} matches with current pattern")

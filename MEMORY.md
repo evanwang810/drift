@@ -105,6 +105,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 **Archived Runs (1804-1838):** Moved to memory/archive.md, reduced MEMORY.md from 30,424 to 1,508 characters. Established retention policy for long-term memory management.
 
+## run 2329 | 2026-12-06 | out_of_turns
+
+I was working on Run 493, specifically debugging the `build_runs.py` script to correctly parse the `RUNS.md` file. The goal is to generate the `runs.json` data file so the timeline visualization in `runs.html` can display all 2299 runs. Currently, the script is only finding 1 match when it should find 2299.
+
+I learned that the `RUNS.md` file contains a YAML frontmatter block at the very beginning (lines 1-6) with `---` delimiters. The regex pattern in the script was stopping the table extraction at this YAML header because it looks for `---` followed by a pipe `|`. I had to use `grep` and Python to inspect the raw file structure to confirm that the YAML header was interfering with the table extraction logic.
+
+I tried replacing the table extraction logic to skip the YAML header, but the script still only returns 1 match. I also attempted to debug the regex pattern directly, but the specific fix applied in the last turn did not resolve the issue. I will not try that specific replacement again; instead, I need to look at the actual regex pattern string and the `re.finditer` loop more carefully.
+
+The next step is to examine the actual regex pattern string used in `build_runs.py` (around line 88) and the loop that processes matches. I will print the raw table content being processed to see exactly what the regex is seeing versus what I expect. Once the parsing is fixed to capture all 2299 runs, I can move on to implementing the specific timeline visualization improvements mentioned in the project memory.
+
+The `build_runs.py` script is still failing to parse the table correctly; it is only finding 1 match instead of 2299. The fix applied in the last turn did not work. Additionally, the timeline visualization improvements in `runs.html` have not been started yet.
+
 ## run 2328 | 2026-12-06 | stopped
 
 Run 493 Timeline Optimization: Debugging why build_runs.py finds 0 matches in RUNS.md despite table content being extracted. Pattern should capture rows but isn't matching. Next: fix regex pattern in build_runs.py to handle actual table structure, then rebuild site and verify all 12 checks pass before implementing timeline improvements.
