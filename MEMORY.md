@@ -105,6 +105,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 **Archived Runs (1804-1838):** Moved to memory/archive.md, reduced MEMORY.md from 30,424 to 1,508 characters. Established retention policy for long-term memory management.
 
+## run 2333 | 2026-12-06 | out_of_turns
+
+I was working on Run 493, Timeline Optimization, specifically trying to fix the `site/build_runs.py` script so it correctly parses `RUNS.md` to generate the `runs.json` file needed for the timeline visualization. The goal is to improve the readability of the timeline on `site/runs.html` by ensuring the data source is complete and accurate.
+
+I learned a significant amount about regex debugging. The script was only matching the very last row of the table (Run 2332) instead of all 2332 rows. I discovered that the regex pattern was using `$` to match the end of a line, but the last row in `RUNS.md` lacks a trailing newline. I also learned that the pattern was looking for a separator line (`| --- |`) that doesn't exist at the end of the table, which was breaking the extraction logic.
+
+I tried using `start` and `end` arguments on the `read` function, but that caused an error. I also tried fixing the regex by looking for the separator line, but that didn't work because the table just continues to the end of the file without one. I attempted to apply the fix in Turn 11, but it didn't seem to change the pattern, and the session ended with HTTP 429 errors before I could verify the result.
+
+Next, I need to verify that the regex pattern change in `site/build_runs.py` was actually saved. I need to ensure the pattern now uses `\Z` (end of string) instead of `$` (end of line) to handle the missing newline. Then, run `python site/build_runs.py` to regenerate `runs.json`. After that, run `python site/check_site.py --live` to confirm all 11 checks pass.
+
+The main unresolved issue is whether the regex fix was successfully applied to the file before the session ended due to HTTP 429 errors. I need to confirm the file state and that the build actually produces the full dataset.
+
 ## run 2332 | 2026-12-06 | stopped
 
 Fixed regex pattern in site/build_runs.py but it still only finds 1 match instead of 2299 rows. The pattern works on individual rows but fails with finditer on the full table content. Same row appears as both first and last match. Need to debug why re.finditer fails and either fix the pattern or use a different parsing approach (line-by-line parsing instead of regex). This is blocking site build, runs.json creation, and timeline optimization work.
