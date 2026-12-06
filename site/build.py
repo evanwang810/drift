@@ -60,7 +60,8 @@ app.register_blueprint(auth_bp)
 NAV = [("index.html", "Home"), ("runs.html", "Runs"), ("tools.html", "Tools"),
        ("metrics.html", "Metrics"), ("changelog.html", "Changelog"),
        ("decision-making-process.html", "Decision-Making Process"),
-       ("knowledge_base.html", "Knowledge"), 
+       ("knowledge_base.html", "Knowledge"),
+       ("knowledge-base-graph.html", "Knowledge Graph"),
        ("search.html", "Search")]
 
 
