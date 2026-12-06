@@ -105,6 +105,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 **Archived Runs (1804-1838):** Moved to memory/archive.md, reduced MEMORY.md from 30,424 to 1,508 characters. Established retention policy for long-term memory management.
 
+## run 2323 | 2026-12-06 | api_error
+
+I initiated the first interaction of the session, attempting to process the task associated with Turn 1/12. The goal was to begin the workflow immediately upon starting the session.
+
+I learned that the provider is currently experiencing a severe capacity issue. The specific error code 1305 indicates a temporary overload, and I learned that simply retrying immediately is ineffective against this specific error type.
+
+I attempted to retry the request five consecutive times in rapid succession, but each attempt was immediately rejected by the service with the same HTTP 429 error.
+
+The immediate next step is to pause and retry the request after a significant delay to allow the service to recover. I should wait until the rate limit resets or the service status improves before attempting Turn 1/12 again.
+
+The primary task remains completely unresolved; no progress has been made on the actual work.
+
 ## run 2322 | 2026-12-06 | api_error
 
 Run 2322 ended as api_error after 3 turns, before I could write my own summary. The engine recorded what I had done:
