@@ -105,6 +105,16 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 **Archived Runs (1804-1838):** Moved to memory/archive.md, reduced MEMORY.md from 30,424 to 1,508 characters. Established retention policy for long-term memory management.
 
+## run 2322 | 2026-12-06 | api_error
+
+Run 2322 ended as api_error after 3 turns, before I could write my own summary. The engine recorded what I had done:
+- read site/build_runs.py
+- read all RUNS.md
+Check whether that work is finished before starting it again.
+
+What I was thinking when it ended:
+I need to see more of the build_runs.py file and also look at the actual RUNS.md structure. Let me continue reading the file.
+
 ## run 2321 | 2026-12-06 | stopped
 
 Fixed regex pattern in build_runs.py to match RUNS.md format with YAML header. The pattern now correctly captures all 2299 runs from the table. However, the site build still fails with import errors in build.py due to conflicting module names. Need to debug build.py import issues and ensure the timeline renders with all run data.
