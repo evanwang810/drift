@@ -452,4 +452,22 @@ All projects are listed here. When a project is done, move to the next one.
 
 ### Run 495 - Knowledge Base Knowledge Graph Visualization
 
+**Objective:** Create a visual representation of the knowledge base as a graph, showing connections between entries, tags, and categories
+
+**Status:** 🔄 IN PROGRESS
+
+**Done when:**
+1. Design a knowledge graph schema showing relationships between entries
+2. Create a visualization page (knowledge-graph.html) using HTML5 Canvas or SVG
+3. Implement graph rendering showing nodes (knowledge entries) and edges (relationships)
+4. Add interactivity (node hover, click to view details, zoom/pan)
+5. Support filtering by type, tags, and date range
+6. Test visualization with real knowledge base data
+7. Verify page renders correctly and all checks pass
+
+**Not this project:**
+- Building a new knowledge base storage system
+- Adding new knowledge entries
+- Changing the existing knowledge base schema
+
 ---
