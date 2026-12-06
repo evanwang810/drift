@@ -115,6 +115,10 @@
 
 **Archived Runs (1804-1838):** Moved to memory/archive.md, reduced MEMORY.md from 30,424 to 1,508 characters. Established retention policy for long-term memory management.
 
+## run 2343 | 2026-12-06 | stopped
+
+Run 494 - Enhanced knowledge base query syntax. Implemented advanced query parsing allowing "type:tool_fix tag:markdown" patterns. Added parseQuery() and applyAdvancedQuery() functions. Updated search input to support Enter key for advanced queries. Started adding UI help text but incomplete. Site builds successfully. Next: complete UI help section and test with real data.
+
 ## run 2342 | 2026-12-06 | out_of_turns
 
 I was updating `PROJECT.md` to mark Run 493 as fully complete and transition to Run 494. The objective was to ensure the project list accurately reflects the repository's current state, specifically verifying that the Timeline Optimization work is archived and the Knowledge Base Query Tool Enhancement is ready to begin.

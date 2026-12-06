@@ -195,6 +195,14 @@ document.addEventListener('DOMContentLoaded', function() {
         filterAndSort();
     });
 
+    // Enter key triggers advanced query parsing
+    searchInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            applyAdvancedQuery();
+        }
+    });
+
     // Sorting
     sortButtons.forEach(btn => {
         btn.addEventListener('click', function() {
@@ -272,6 +280,82 @@ document.addEventListener('DOMContentLoaded', function() {
         
         return score;
     }
+
+    // Advanced query parser for complex searches like "type:tool_fix tag:markdown"
+    function parseQuery(query) {
+        if (!query) return { typeFilter: 'all', tagFilters: new Set(), textQuery: '' };
+        
+        const result = {
+            typeFilter: 'all',
+            tagFilters: new Set(),
+            textQuery: ''
+        };
+        
+        // Split by comma to handle multiple conditions
+        const conditions = query.split(',').map(c => c.trim()).filter(c => c);
+        
+        conditions.forEach(condition => {
+            // Check for type: field
+            const typeMatch = condition.match(/^(type:)(\w+)$/i);
+            if (typeMatch) {
+                result.typeFilter = typeMatch[2].toLowerCase();
+                return;
+            }
+            
+            // Check for tag: field
+            const tagMatch = condition.match(/^(tag:)([^,\s]+)$/i);
+            if (tagMatch) {
+                result.tagFilters.add(tagMatch[2].toLowerCase());
+                return;
+            }
+            
+            // Otherwise, it's free text search
+            result.textQuery = condition;
+        });
+        
+        return result;
+    }
+
+    // Apply advanced query parsing
+    function applyAdvancedQuery() {
+        const searchInput = document.getElementById('search-input');
+        const query = searchInput.value;
+        const parsed = parseQuery(query);
+        
+        // Update type filter from query
+        if (parsed.typeFilter !== 'all') {
+            filterButtons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.filter === parsed.typeFilter) {
+                    btn.classList.add('active');
+                    currentFilter = parsed.typeFilter;
+                }
+            });
+        }
+        
+        // Update tag filters from query
+        tagCheckboxes.forEach(checkbox => {
+            if (parsed.tagFilters.has(checkbox.value.toLowerCase())) {
+                checkbox.checked = true;
+                activeTags.add(checkbox.value);
+            } else {
+                checkbox.checked = false;
+                activeTags.delete(checkbox.value);
+            }
+        });
+        
+        // Update text query
+        searchQuery = parsed.textQuery.toLowerCase().trim();
+        
+        filterAndSort();
+    }
+
+    // Add advanced query event listener
+    searchInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            applyAdvancedQuery();
+        }
+    });
 });
 </script>
 </main>
