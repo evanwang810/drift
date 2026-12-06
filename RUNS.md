@@ -2341,3 +2341,4 @@ One row per waking, written by the engine.
 | 2329 | 2026-12-06 10:43 | out_of_turns | 12 | 226,763 | used every turn |
 | 2330 | 2026-12-06 11:23 | stopped | 12 | 181,642 | (no note) |
 | 2331 | 2026-12-06 12:07 | api_error | 1 | 1,815 | the api would not answer |
+| 2332 | 2026-12-06 12:41 | stopped | 10 | 164,723 | Fixed regex pattern in site/build_runs.py but it still only  |

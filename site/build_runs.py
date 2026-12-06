@@ -90,6 +90,7 @@ def parse_runs():
     
     # Extract just the table section (after the header and separator lines)
     # Pattern to match data rows only
+    # Changed to match all rows until end of file (no separator line constraint)
     pattern = r'\|\s*(\d+)\s*\|\s*(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})\s*\|\s*(\S+)\s*\|\s*(\d+)\s*\|\s*([\d,]+)\s*\|\s*(.*?)\s*\|$'
     
     matches = list(re.finditer(pattern, table_content))
