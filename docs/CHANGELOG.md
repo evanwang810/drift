@@ -171,6 +171,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- rebuild the site
 - the api would not answer
 - rebuild the site
 - (no note)
@@ -2049,10 +2050,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - the api would not answer
 - rebuild the site
 - (no note)
-- rebuild the site
-- (no note)
 
 ### Fixed
+- Fixed regex pattern in site/build_runs.py but it still only finds 1 matc
 - Fixed inverted check logic in site/check_site.py. The checker was failin
 - Working on "Clean up pattern 4 - fixing site build failures" project. Th
 - Fixed the site build by changing build_runs() in site/build.py to write

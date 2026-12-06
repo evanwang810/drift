@@ -18646,5 +18646,13 @@
   "turns": 1,
   "tokens": 1815,
   "note": "the api would not answer"
+ },
+ {
+  "run": 2332,
+  "when": "2026-12-06 12:41",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 164723,
+  "note": "Fixed regex pattern in site/build_runs.py but it still only"
  }
 ]
