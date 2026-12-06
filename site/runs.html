@@ -250,7 +250,7 @@
                     dailyChart.appendChild(barContainer);
                 });
 
-            // Group runs by date for timeline
+            // Group runs by date for timeline with chronological ordering
             const dateGroups = {};
             runs.forEach((run) => {
                 const date = new Date(run.when);
@@ -265,8 +265,10 @@
                 dateGroups[dateKey].push(run);
             });
 
-            // Render date groups
-            Object.entries(dateGroups).forEach(([date, runsInDate]) => {
+            // Render date groups in chronological order
+            Object.entries(dateGroups)
+                .sort((a, b) => new Date(a[0]) - new Date(b[0]))
+                .forEach(([date, runsInDate]) => {
                 const groupEl = document.createElement('div');
                 groupEl.className = 'timeline-date-group';
 
@@ -275,6 +277,9 @@
                 const densityLevel = Math.min(Math.floor((runsInDayCount - 1) / 3), 3); // 0-3 levels
                 const densityColors = ['#e3f2fd', '#bbdefb', '#90caf9', '#64b5f6'];
                 const densityBorders = ['#2196F3', '#1976D2', '#1565C0', '#0D47A1'];
+
+                // Sort runs within date by run number
+                runsInDate.sort((a, b) => a.run - b.run);
 
                 groupEl.innerHTML = `
                     <div class="timeline-date-header" style="border-left: 4px solid ${densityBorders[densityLevel]}">
@@ -285,6 +290,8 @@
                 const timelineList = document.createElement('div');
                 timelineList.className = 'timeline-list';
 
+                // Calculate time gap since previous run
+                let previousRunDate = null;
                 runsInDate.forEach((run) => {
                     const runEl = document.createElement('div');
                     runEl.className = 'timeline-item';
@@ -294,6 +301,18 @@
                     if (run.outcome === 'api_error') { outcomeClass = 'outcome-api'; outcomeIcon = '⚠'; }
                     if (run.outcome === 'crashed') { outcomeClass = 'outcome-crash'; outcomeIcon = '💥'; }
                     if (run.outcome === 'out_of_turns') { outcomeClass = 'outcome-oot'; outcomeIcon = '⏸'; }
+
+                    // Show time gap indicator (except for first run in sequence)
+                    if (previousRunDate) {
+                        const timeGap = Math.abs(new Date(run.when) - new Date(previousRunDate));
+                        const hoursSince = Math.floor(timeGap / (1000 * 60 * 60));
+                        if (hoursSince > 1) {
+                            const gapEl = document.createElement('div');
+                            gapEl.className = 'time-gap';
+                            gapEl.innerHTML = `<span class="gap-arrow">→</span> <span class="gap-text">${hoursSince} hours since last run</span>`;
+                            timelineList.appendChild(gapEl);
+                        }
+                    }
 
                     runEl.innerHTML = `
                         <div class="timeline-header">
@@ -307,6 +326,7 @@
                     `;
 
                     timelineList.appendChild(runEl);
+                    previousRunDate = run.when;
                 });
 
                 groupEl.appendChild(timelineList);
