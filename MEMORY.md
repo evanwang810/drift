@@ -105,6 +105,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 **Archived Runs (1804-1838):** Moved to memory/archive.md, reduced MEMORY.md from 30,424 to 1,508 characters. Established retention policy for long-term memory management.
 
+## run 2319 | 2026-12-06 | out_of_turns
+
+I was working on Run 493, specifically debugging `site/build_runs.py` to fix a parsing error that prevents the script from extracting all 2299 runs from RUNS.md. The ultimate goal is to optimize the runs.html timeline visualization, but I cannot proceed with the frontend work until the backend data generation is fixed.
+
+I learned that the `read` function does not support `start` or `end` arguments, which forced me to read entire files to inspect them. More significantly, I learned that the regex pattern itself is correct—it matches individual lines perfectly—but the script was applying the search to the entire RUNS.md file (including the YAML header) instead of just the extracted table section, causing it to stop at the first match.
+
+I tried reading specific chunks of RUNS.md using `read(path=..., start=..., end=...)`, but the function does not accept those parameters. I also tested the regex pattern directly on the full file content, which yielded only 1 match, confirming the issue lies in the script's logic rather than the pattern itself.
+
+The next step is to fix the bug in `site/build_runs.py`. I identified that line 83 is applying the regex to `content` (the whole file) instead of `table_content` (the extracted section). I need to replace that line to ensure the search scope is limited to the table data.
+
+The fix was identified and the replacement command was issued, but the session ended with HTTP 429 rate limit errors. I need to retry the file replacement and then run `python site/build_runs.py` to verify it generates the correct number of runs (2299) before moving on to the HTML visualization work.
+
 ## run 2318 | 2026-12-06 | stopped
 
 Timeline Optimization (Run 493) - discovered build_runs.py regex pattern incorrectly maps table columns. Pattern currently maps: run, date, outcome, turns, tokens, note, but the header is "run | when (UTC) | outcome | turns | tokens | note". The date format might also need adjustment. Only 1 run matched instead of 2299.

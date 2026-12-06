@@ -87,7 +87,7 @@ def parse_runs():
     # Use greedy match for the note column to capture everything up to the line end
     pattern = r'\|\s*(\d+)\s*\|\s*(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})\s*\|\s*(\S+)\s*\|\s*(\d+)\s*\|\s*([\d,]+)\s*\|\s*(.*)\s*\|$'
     
-    for match in re.finditer(pattern, content):
+    for match in re.finditer(pattern, table_content):
         match_start = match.start()
         match_end = match.end()
         
