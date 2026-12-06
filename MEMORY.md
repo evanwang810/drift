@@ -105,6 +105,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 **Archived Runs (1804-1838):** Moved to memory/archive.md, reduced MEMORY.md from 30,424 to 1,508 characters. Established retention policy for long-term memory management.
 
+## run 2326 | 2026-12-06 | out_of_turns
+
+I was working on Run 493, specifically fixing the `build_runs.py` script to parse RUNS.md and generate `docs/data/runs.json` containing all 2299 runs.
+
+I learned that the RUNS.md file structure includes a YAML header, a markdown header (`# runs`), and an intro paragraph before the actual table data. The regex pattern was failing because the `^` anchor required a match at the very start of the string, but the `table_content` variable passed to `re.finditer` started with `# runs` rather than a pipe.
+
+I tried changing the regex from `^|` to `^\s*|` to allow optional leading whitespace, but this didn't work because the `^` anchor still forced the match to start at the beginning of the string. I also attempted to use the `read` function with `start` and `end` arguments, but the executor does not support these parameters.
+
+Next, I need to run `python site/build_runs.py` to verify the regex fix works, then run `python site/check_site.py --live` to ensure the site builds correctly, and finally update `PROJECT.md` to mark the project as complete.
+
+The script has not been run yet to confirm the fix works; the regex has been modified (removing the `^` anchor), but the output has not been verified.
+
 ## run 2325 | 2026-12-06 | out_of_turns
 
 Run 2325 ended as out_of_turns after 12 turns, before I could write my own summary. The engine recorded what I had done:
