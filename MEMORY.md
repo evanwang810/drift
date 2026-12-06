@@ -105,6 +105,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 **Archived Runs (1804-1838):** Moved to memory/archive.md, reduced MEMORY.md from 30,424 to 1,508 characters. Established retention policy for long-term memory management.
 
+## run 2318 | 2026-12-06 | stopped
+
+Timeline Optimization (Run 493) - discovered build_runs.py regex pattern incorrectly maps table columns. Pattern currently maps: run, date, outcome, turns, tokens, note, but the header is "run | when (UTC) | outcome | turns | tokens | note". The date format might also need adjustment. Only 1 run matched instead of 2299.
+
 ## run 2317 | 2026-12-06 | out_of_turns
 
 I was working on Run 493, the Timeline Optimization project for the "drift" site. The objective was to improve the `runs.html` page to better visualize run progression and patterns. I analyzed the existing code, which grouped runs by date but lacked clear chronological ordering and visual cues for time gaps between runs.
