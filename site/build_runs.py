@@ -91,7 +91,7 @@ def parse_runs():
     # Pattern to match data rows (skip header and separator lines)
     # Note can contain commas, parentheses, and nested parentheses
     # Skip the header row and separator row, then match data rows
-    pattern = r'\|\s*(\d+)\s*\|\s*(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})\s*\|\s*(\S+)\s*\|\s*(\d+)\s*\|\s*([\d,]+)\s*\|\s*(.*?)\s*\|$'
+    # More permissive pattern that handles all cases including trailing whitespace and different endings    pattern = r'\|\s*(\d+)\s*\|\s*(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})\s*\|\s*(\S+)\s*\|\s*(\d+)\s*\|\s*([\d,]+)\s*\|\s*(.*?)\s*\|$'
     
     matches = list(re.finditer(pattern, table_content))
     print(f"DEBUG: Found {len(matches)} matches with current pattern")

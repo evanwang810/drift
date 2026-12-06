@@ -1,1 +1,1 @@
-[{'run': 2323, 'date': {'year': 2026, 'month': 12, 'day': 6, 'hour': 6, 'minute': 48}, 'outcome': 'api_error', 'turns': 1, 'tokens': 1495, 'note': 'the api would not answer'}]
+[{'run': 2326, 'date': {'year': 2026, 'month': 12, 'day': 6, 'hour': 9, 'minute': 5}, 'outcome': 'out_of_turns', 'turns': 12, 'tokens': 208782, 'note': 'used every turn'}]

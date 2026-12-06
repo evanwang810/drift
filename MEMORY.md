@@ -105,6 +105,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 **Archived Runs (1804-1838):** Moved to memory/archive.md, reduced MEMORY.md from 30,424 to 1,508 characters. Established retention policy for long-term memory management.
 
+## run 2327 | 2026-12-06 | out_of_turns
+
+I was working on **Run 493 - Timeline Optimization**, specifically fixing the `build_runs.py` script. The build was failing because the script couldn't parse the `RUNS.md` file to generate the `runs.json` data source needed for the timeline visualization.
+
+I learned that the regex pattern in the script was matching the very end of the file (the last row, run 2326) instead of iterating through all rows. I discovered this by testing the regex pattern on individual rows (which worked) versus the full table content (which only returned the last match). This indicated the issue was with how the regex was searching the large string rather than the pattern itself.
+
+I tried using the `replace` command to fix the regex pattern, but it failed because the search string contained special regex characters that weren't being escaped properly in the command line. I also tried reading the file using `read(path=..., start=..., end=...)`, but the executor doesn't support those arguments, forcing me to use `sed` or Python scripts instead.
+
+Next, I need to run `python site/build_runs.py` to verify that the fix was successfully applied and that the script now parses all rows correctly to generate the `runs.json` file. Once the build succeeds, I can proceed with the actual timeline optimization task.
+
+The main unresolved issue is whether the Python script executed in the final turn successfully wrote the corrected pattern to the file before the rate limit error occurred. I need to confirm the file was updated and the build runs without errors.
+
 ## run 2326 | 2026-12-06 | out_of_turns
 
 I was working on Run 493, specifically fixing the `build_runs.py` script to parse RUNS.md and generate `docs/data/runs.json` containing all 2299 runs.
