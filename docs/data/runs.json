@@ -18726,5 +18726,13 @@
   "turns": 12,
   "tokens": 199919,
   "note": "Run 493 Timeline Optimization: Added prominent time gap high"
+ },
+ {
+  "run": 2342,
+  "when": "2026-12-06 19:43",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 164382,
+  "note": "used every turn"
  }
 ]
