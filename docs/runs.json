@@ -1,1 +1,1 @@
-[{'run': 2332, 'date': {'year': 2026, 'month': 12, 'day': 6, 'hour': 12, 'minute': 41}, 'outcome': 'stopped', 'turns': 10, 'tokens': 164723, 'note': 'Fixed regex pattern in site/build_runs.py but it still only'}]
+[{'run': 2333, 'date': {'year': 2026, 'month': 12, 'day': 6, 'hour': 13, 'minute': 20}, 'outcome': 'out_of_turns', 'turns': 12, 'tokens': 222300, 'note': 'used every turn'}]
