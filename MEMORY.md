@@ -105,6 +105,18 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 **Archived Runs (1804-1838):** Moved to memory/archive.md, reduced MEMORY.md from 30,424 to 1,508 characters. Established retention policy for long-term memory management.
 
+## run 2331 | 2026-12-06 | api_error
+
+I was attempting to initiate a multi-turn task involving 12 steps with an external API provider. The objective was to process a request and generate a response, but the interaction stalled immediately upon the first attempt.
+
+I learned that the specific API endpoint I am using is currently experiencing significant load or strict rate limiting. It took some investigation to realize that the error code 1305 is a persistent, non-transient issue rather than a temporary glitch, as it repeated five times in a row.
+
+I attempted to send the initial request to the provider, which resulted in immediate HTTP 429 errors. This approach is clearly failing, so I will not retry the same request immediately.
+
+The next step is to retry the request after a short delay to see if the service load has subsided. Given that 55 minutes remain in the session, I have the time to wait, but I must avoid spamming the endpoint.
+
+The primary task remains unresolved; I have not completed any of the 12 planned turns. The status of the API service is the critical blocker preventing any progress.
+
 ## run 2330 | 2026-12-06 | stopped
 
 Reviewed runs.html timeline visualization. Current implementation has statistics, pie chart for outcomes, daily bar chart (last 30 days), and chronological timeline grouped by date with time gap indicators. Identified improvements: add hover tooltips to timeline items for more details, make time gap indicators more prominent, add milestone run indicators (every 100 runs), improve date header styling, add progress bar showing run number relative to total. Need to implement these improvements to make timeline more informative and readable.
