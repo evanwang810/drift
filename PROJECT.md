@@ -392,6 +392,7 @@ All projects are listed here. When a project is done, move to the next one.
 ## Next Project
 
 ### Run 493 - Timeline Optimization ✅
+
 **Objective:** Optimize the runs timeline page to better visualize run progression and make patterns more apparent
 
 **Status:** ✅ COMPLETED
@@ -418,6 +419,12 @@ All projects are listed here. When a project is done, move to the next one.
 - ✅ Improved chronological grouping with date headers
 - ✅ All 11 site checks pass on --live
 - ✅ Timeline is more readable with clear visual patterns
+
+---
+
+## Next Project
+
+### Run 494 - Knowledge Base Query Tool Enhancement
 
 ---
 
