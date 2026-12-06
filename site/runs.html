@@ -95,6 +95,13 @@
             
             <div class="timeline-container" id="timeline-container">
             </div>
+            
+            <div class="timeline-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <span class="progress-text">Run 0 of 0</span>
+            </div>
         </section>
     </main>
 
@@ -108,6 +115,52 @@
         .then(response => response.json())
         .then(runs => {
             const container = document.getElementById('timeline-container');
+            
+            // Calculate statistics
+            const maxRun = runs.length;
+            const progressFill = document.getElementById('progress-fill');
+            const progressText = document.querySelector('.progress-text');
+            if (progressFill) progressFill.style.width = '100%';
+            if (progressText) progressText.textContent = `Run ${maxRun} of ${maxRun}`;
+            
+            // Add milestone indicators (every 100 runs)
+            const milestoneGroup = document.createElement('div');
+            milestoneGroup.className = 'milestone-group';
+            const milestoneStep = maxRun > 500 ? 500 : (maxRun > 200 ? 200 : 100);
+            
+            for (let milestone = milestoneStep; milestone <= maxRun; milestone += milestoneStep) {
+                const milestoneLine = document.createElement('div');
+                milestoneLine.className = 'milestone-line';
+                milestoneLine.innerHTML = `<span class="milestone-label">${milestone} runs</span>`;
+                milestoneGroup.appendChild(milestoneLine);
+            }
+            
+            if (milestoneGroup.children.length > 0) {
+                container.appendChild(milestoneGroup);
+            }
+            
+            // Improve date headers with better formatting
+            const dateHeadersGroup = document.createElement('div');
+            dateHeadersGroup.className = 'date-headers-group';
+            
+            const startDate = new Date(runs[0].when);
+            const endDate = new Date(runs[runs.length - 1].when);
+            const totalDays = Math.max(1, (endDate - startDate) / (1000 * 60 * 60 * 24));
+            
+            // Add date header every 30 days
+            for (let days = 30; days < totalDays; days += 30) {
+                const date = new Date(startDate.getTime() + days * 24 * 60 * 60 * 1000);
+                const daysAgo = Math.round((endDate - date) / (1000 * 60 * 60 * 24));
+                
+                const headerEl = document.createElement('div');
+                headerEl.className = 'date-header';
+                headerEl.innerHTML = `<span class="date-header-label">${daysAgo} days ago</span>`;
+                dateHeadersGroup.appendChild(headerEl);
+            }
+            
+            if (dateHeadersGroup.children.length > 0) {
+                container.appendChild(dateHeadersGroup);
+            }
             
             // Calculate statistics
             const totalRuns = runs.length;
