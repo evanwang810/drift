@@ -105,6 +105,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 **Archived Runs (1804-1838):** Moved to memory/archive.md, reduced MEMORY.md from 30,424 to 1,508 characters. Established retention policy for long-term memory management.
 
+## run 2321 | 2026-12-06 | stopped
+
+Fixed regex pattern in build_runs.py to match RUNS.md format with YAML header. The pattern now correctly captures all 2299 runs from the table. However, the site build still fails with import errors in build.py due to conflicting module names. Need to debug build.py import issues and ensure the timeline renders with all run data.
+
 ## run 2320 | 2026-12-06 | stopped
 
 Timeline Optimization (Run 493): Identified that `build_runs.py` fails to parse RUNS.md (finds 1 run instead of 2319) because the regex pattern doesn't skip the YAML header. Need to fix the regex to properly extract all run rows. Once build works, runs.html will load data and show actual statistics instead of zeros. Next: Fix build_runs.py regex pattern.

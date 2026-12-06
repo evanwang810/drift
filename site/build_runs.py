@@ -82,10 +82,24 @@ def parse_runs():
         return []
     
     table_content = table_section.group(1)
+    
+    # DEBUG: Print first 500 chars of table content to see what we're matching
+    print(f"DEBUG: First 500 chars of table content:")
+    print(table_content[:500])
+    print()
+    
     # Pattern to match data rows (skip header and separator lines)
     # Note can contain commas, parentheses, and nested parentheses
     # Use greedy match for the note column to capture everything up to the line end
     pattern = r'\|\s*(\d+)\s*\|\s*(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})\s*\|\s*(\S+)\s*\|\s*(\d+)\s*\|\s*([\d,]+)\s*\|\s*(.*)\s*\|$'
+    
+    matches = list(re.finditer(pattern, table_content))
+    print(f"DEBUG: Found {len(matches)} matches with current pattern")
+    if matches:
+        print(f"DEBUG: First match:")
+        print(matches[0].group(0))
+        print(f"DEBUG: Match end position: {matches[0].end()}")
+    print()
     
     for match in re.finditer(pattern, table_content):
         match_start = match.start()
