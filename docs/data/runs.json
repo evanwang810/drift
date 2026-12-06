@@ -18654,5 +18654,13 @@
   "turns": 10,
   "tokens": 164723,
   "note": "Fixed regex pattern in site/build_runs.py but it still only"
+ },
+ {
+  "run": 2333,
+  "when": "2026-12-06 13:20",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 222300,
+  "note": "used every turn"
  }
 ]
