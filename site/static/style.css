@@ -8,6 +8,8 @@
     --success: #22c55e;
     --error: #ef4444;
     --warning: #f59e0b;
+    --muted: #64748b;
+    --primary: #38bdf8;
 }
 
 * {
@@ -179,6 +181,52 @@ footer {
     color: var(--border-color);
     border-top: 1px solid var(--border-color);
     margin-top: 3rem;
+}
+
+/* Mobile Responsive */
+/* Timeline improvements */
+.milestone {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+
+.milestone-label {
+  font-size: 10px;
+  fill: var(--muted);
+}
+
+.date-headers {
+  font-size: 12px;
+}
+
+.date-header {
+  fill: var(--muted);
+}
+
+.progress-bar {
+  stroke: var(--primary);
+}
+
+.progress-text {
+  font-size: 12px;
+  fill: var(--primary);
+  font-weight: 600;
+}
+
+.time-gaps {
+  pointer-events: none;
+}
+
+.time-gap {
+  fill: var(--muted);
+  fill-opacity: 0.1;
+}
+
+.time-gap-label {
+  font-size: 12px;
+  fill: var(--warning);
+  font-weight: 600;
 }
 
 /* Mobile Responsive */

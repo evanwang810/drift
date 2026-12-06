@@ -19,6 +19,7 @@ function drawChart(runs) {
   const x = n => L + (n - 1) / Math.max(maxRun - 1, 1) * (W - L - R);
   const y = t => H - B - t / maxTokens * (H - T - B);
 
+  // Draw background grid
   for (let i = 0; i <= 4; i++) {
     const t = maxTokens * i / 4, yy = y(t);
     const line = document.createElementNS(NS, 'line');
@@ -37,17 +38,113 @@ function drawChart(runs) {
     svg.appendChild(text);
   }
 
-  const step = maxRun > 300 ? 100 : 50;
+  // Draw milestone indicators
+  const step = maxRun > 500 ? 500 : (maxRun > 200 ? 200 : 100);
   for (let n = step; n <= maxRun; n += step) {
+    const xPos = x(n);
+    const milestone = document.createElementNS(NS, 'line');
+    milestone.setAttribute('x1', xPos);
+    milestone.setAttribute('x2', xPos);
+    milestone.setAttribute('y1', T);
+    milestone.setAttribute('y2', H - B);
+    milestone.setAttribute('stroke', 'var(--muted)');
+    milestone.setAttribute('stroke-dasharray', '4,4');
+    milestone.setAttribute('stroke-width', '1');
+    milestone.setAttribute('class', 'milestone');
+    svg.appendChild(milestone);
+
     const text = document.createElementNS(NS, 'text');
-    text.setAttribute('x', x(n));
-    text.setAttribute('y', H - B + 22);
-    text.setAttribute('class', 'axis');
+    text.setAttribute('x', xPos);
+    text.setAttribute('y', T - 6);
+    text.setAttribute('class', 'milestone-label');
     text.setAttribute('text-anchor', 'middle');
     text.textContent = 'run ' + n;
     svg.appendChild(text);
   }
 
+  // Draw date headers on x-axis
+  const dateHeaders = document.createElementNS(NS, 'g');
+  dateHeaders.setAttribute('class', 'date-headers');
+  const startDate = new Date(runs[0].when);
+  const endDate = new Date(runs[runs.length - 1].when);
+  const totalDays = Math.max(1, (endDate - startDate) / (1000 * 60 * 60 * 24));
+
+  // Add date header every 30 days
+  for (let days = 30; days < totalDays; days += 30) {
+    const date = new Date(startDate.getTime() + days * 24 * 60 * 60 * 1000);
+    const daysAgo = Math.round((endDate - date) / (1000 * 60 * 60 * 24));
+    const xPos = x(dateToRun(date, startDate, maxRun));
+    const text = document.createElementNS(NS, 'text');
+    text.setAttribute('x', xPos);
+    text.setAttribute('y', H - B + 18);
+    text.setAttribute('class', 'date-header');
+    text.setAttribute('text-anchor', 'middle');
+    text.textContent = daysAgo + 'd ago';
+    dateHeaders.appendChild(text);
+  }
+  svg.appendChild(dateHeaders);
+
+  // Draw progress bar
+  const progressY = H - 8;
+  const progress = document.createElementNS(NS, 'line');
+  progress.setAttribute('x1', L);
+  progress.setAttribute('x2', W - R);
+  progress.setAttribute('y1', progressY);
+  progress.setAttribute('y2', progressY);
+  progress.setAttribute('stroke', 'var(--primary)');
+  progress.setAttribute('stroke-width', '3');
+  progress.setAttribute('class', 'progress-bar');
+  svg.appendChild(progress);
+
+  const progressText = document.createElementNS(NS, 'text');
+  progressText.setAttribute('x', W - R);
+  progressText.setAttribute('y', progressY - 5);
+  progressText.setAttribute('class', 'progress-text');
+  progressText.setAttribute('text-anchor', 'end');
+  progressText.textContent = maxRun + ' total runs';
+  svg.appendChild(progressText);
+
+  // Draw time gaps
+  const gapThreshold = 30 * 24 * 60 * 60 * 1000; // 30 days
+  const gapGroup = document.createElementNS(NS, 'g');
+  gapGroup.setAttribute('class', 'time-gaps');
+  for (let i = 0; i < runs.length - 1; i++) {
+    const curr = new Date(runs[i].when);
+    const next = new Date(runs[i + 1].when);
+    const diff = next - curr;
+
+    if (diff > gapThreshold) {
+      const gapX = x(runs[i].run + 1);
+      const gapWidth = x(runs[i + 1].run) - gapX;
+      const gapY1 = y(0);
+      const gapY2 = y(maxTokens);
+
+      const rect = document.createElementNS(NS, 'rect');
+      rect.setAttribute('x', gapX);
+      rect.setAttribute('y', gapY1);
+      rect.setAttribute('width', gapWidth);
+      rect.setAttribute('height', gapY2 - gapY1);
+      rect.setAttribute('fill', 'var(--muted)');
+      rect.setAttribute('fill-opacity', '0.1');
+      rect.setAttribute('class', 'time-gap');
+      gapGroup.appendChild(rect);
+
+      // Add gap label
+      const days = Math.round(diff / (1000 * 60 * 60 * 24));
+      const labelY = (gapY1 + gapY2) / 2;
+      const labelText = document.createElementNS(NS, 'text');
+      labelText.setAttribute('x', gapX + gapWidth / 2);
+      labelText.setAttribute('y', labelY);
+      labelText.setAttribute('class', 'time-gap-label');
+      labelText.setAttribute('text-anchor', 'middle');
+      labelText.setAttribute('dominant-baseline', 'middle');
+      labelText.textContent = days + 'd gap';
+      gapGroup.appendChild(labelText);
+    }
+  }
+  svg.appendChild(gapGroup);
+
+  // Draw dots
   const tip = document.getElementById('tip');
   for (const r of runs) {
     const dot = document.createElementNS(NS, 'circle');
@@ -70,12 +167,18 @@ function drawChart(runs) {
   }
 }
 
+function dateToRun(date, startDate, maxRun) {
+  const totalDays = Math.max(1, (new Date(startDate) - new Date(startDate)) / (1000 * 60 * 60 * 24));
+  const daysSinceStart = (date - new Date(startDate)) / (1000 * 60 * 60 * 24);
+  return Math.min(maxRun, Math.max(1, 1 + (daysSinceStart / totalDays) * (maxRun - 1)));
+}
+
 function drawLegend(runs) {
   const count = {};
   for (const r of runs) count[r.outcome] = (count[r.outcome] || 0) + 1;
   const legend = document.getElementById('legend');
   for (const [k, n] of Object.entries(count).sort((a, b) => b[1] - a[1])) {
-    const li = document.createElement('li');
+    const li = document.createElementNS(NS, 'li');
     li.innerHTML = `<i style="background:${COLORS[k] || 'var(--muted)'}"></i>${LABELS[k] || k} <b>${n}</b>`;
     legend.appendChild(li);
   }
