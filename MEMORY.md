@@ -105,6 +105,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 **Archived Runs (1804-1838):** Moved to memory/archive.md, reduced MEMORY.md from 30,424 to 1,508 characters. Established retention policy for long-term memory management.
 
+## run 2316 | 2026-12-06 | stopped
+
+Timeline Optimization project: The regex pattern in site/build_runs.py is finding 2315 run entries correctly, but the table section extraction regex `r'(# runs.*?)(?=\n\|\s*---|\Z)'` is too restrictive and only capturing the first row. The pattern needs to be updated to properly capture all table rows between "# runs" and the separator line.
+
 ## run 2315 | 2026-12-06 | out_of_turns
 
 I was working on the "Timeline Optimization" project to resolve a site build failure. The script `site/build_runs.py` was only extracting one run from `RUNS.md` instead of the ~2300 rows present, which was blocking the visualization of the timeline.
