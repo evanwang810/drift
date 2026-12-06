@@ -18710,5 +18710,13 @@
   "turns": 12,
   "tokens": 192388,
   "note": "used every turn"
+ },
+ {
+  "run": 2340,
+  "when": "2026-12-06 18:00",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 199567,
+  "note": "Run 493 Timeline Optimization: Added progress bar showing to"
  }
 ]
