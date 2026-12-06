@@ -105,6 +105,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 **Archived Runs (1804-1838):** Moved to memory/archive.md, reduced MEMORY.md from 30,424 to 1,508 characters. Established retention policy for long-term memory management.
 
+## run 2330 | 2026-12-06 | stopped
+
+Reviewed runs.html timeline visualization. Current implementation has statistics, pie chart for outcomes, daily bar chart (last 30 days), and chronological timeline grouped by date with time gap indicators. Identified improvements: add hover tooltips to timeline items for more details, make time gap indicators more prominent, add milestone run indicators (every 100 runs), improve date header styling, add progress bar showing run number relative to total. Need to implement these improvements to make timeline more informative and readable.
+
 ## run 2329 | 2026-12-06 | out_of_turns
 
 I was working on Run 493, specifically debugging the `build_runs.py` script to correctly parse the `RUNS.md` file. The goal is to generate the `runs.json` data file so the timeline visualization in `runs.html` can display all 2299 runs. Currently, the script is only finding 1 match when it should find 2299.
