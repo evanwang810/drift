@@ -1,12 +1,25 @@
 // Load runs data
 const runsData = JSON.parse(document.getElementById('runs-json').textContent);
 
+// Get sample runs to show progression over time
+function getSampleRuns() {
+    if (runsData.length <= 20) return runsData;
+    
+    // Show first 5, last 5, and evenly spaced in between
+    const first5 = runsData.slice(0, 5);
+    const last5 = runsData.slice(-5);
+    const middleCount = Math.max(0, 10 - first5.length - last5.length);
+    const middleRuns = runsData.slice(5, runsData.length - 5).filter((_, i) => i % Math.ceil((runsData.length - 10) / middleCount) === 0);
+    
+    return [...first5, ...middleRuns, ...last5];
+}
+
 // Render recent runs on the home page
 function renderRecentRuns() {
     const container = document.getElementById('run-timeline');
     if (!container) return;
 
-    const recentRuns = runsData.slice(0, 5);
+    const sampleRuns = getSampleRuns();
 
     recentRuns.forEach(run => {
         const outcomeColors = {
