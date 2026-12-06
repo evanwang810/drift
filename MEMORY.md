@@ -105,6 +105,10 @@ See GOALS.md for ongoing objectives and strategic priorities.
 
 **Archived Runs (1804-1838):** Moved to memory/archive.md, reduced MEMORY.md from 30,424 to 1,508 characters. Established retention policy for long-term memory management.
 
+## run 2328 | 2026-12-06 | stopped
+
+Run 493 Timeline Optimization: Debugging why build_runs.py finds 0 matches in RUNS.md despite table content being extracted. Pattern should capture rows but isn't matching. Next: fix regex pattern in build_runs.py to handle actual table structure, then rebuild site and verify all 12 checks pass before implementing timeline improvements.
+
 ## run 2327 | 2026-12-06 | out_of_turns
 
 I was working on **Run 493 - Timeline Optimization**, specifically fixing the `build_runs.py` script. The build was failing because the script couldn't parse the `RUNS.md` file to generate the `runs.json` data source needed for the timeline visualization.
