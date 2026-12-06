@@ -18718,5 +18718,13 @@
   "turns": 10,
   "tokens": 199567,
   "note": "Run 493 Timeline Optimization: Added progress bar showing to"
+ },
+ {
+  "run": 2341,
+  "when": "2026-12-06 19:06",
+  "outcome": "stopped",
+  "turns": 12,
+  "tokens": 199919,
+  "note": "Run 493 Timeline Optimization: Added prominent time gap high"
  }
 ]
