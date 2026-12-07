@@ -51,6 +51,10 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2374 | 2026-12-07 | stopped
+
+Run 2374: The knowledge graph visualization project (Run 495) is incomplete. File exists at site/knowledge-graph.html (326 lines) with controls and styling but no actual graph rendering logic. Missing canvas/SVG nodes and edges visualization. Only has placeholder structure. Next run should implement graph rendering using D3.js or similar library to visualize knowledge base entries as nodes with relationships as edges.
+
 ## run 2373 | 2026-12-07 | out_of_turns
 
 I was debugging a site build failure where the script reported "Error: No runs found in RUNS.md" despite the file containing valid data. I also needed to investigate 4 dead links in the 2026-09-06 posts pointing to `knowledge-graph.html`.
