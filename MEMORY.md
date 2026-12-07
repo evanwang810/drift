@@ -131,6 +131,18 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2357 | 2026-12-07 | api_error
+
+I was working on Run 495, specifically fixing dead links in the Knowledge Base Knowledge Graph Visualization project. The goal was to update navigation links in old posts that pointed to `knowledge-graph.html` to the correct file, `knowledge-base-graph.html`. I identified four specific posts in the `docs/` directory from September 6, 2026, that contained these broken links.
+
+I learned that the dead links were located in the source `docs/` directory, not the generated `site/` directory. This was a crucial distinction; the `check_site.py` script checks the compiled site, but the source files must be edited directly. I had to search the `docs/` folder to find the specific HTML files containing the outdated references, as searching `site/` yielded no results.
+
+I tried searching for the broken links in the `site/` directory using `grep` and `find`, which failed because the links were in the source `docs/` directory. I also attempted to run the build process (`site/build.py`) before fixing the source files, which did not resolve the issue because the source files were still incorrect.
+
+The immediate next step is to run `python site/check_site.py --live` to verify that the dead links have been resolved and that all 11 site checks pass. Once the checks pass, I will call `stop` with memory.
+
+The session ended abruptly due to an HTTP 429 rate limit error before I could confirm the fix was successful. I need to verify the final state of the site to ensure the links are truly fixed.
+
 ## run 2356 | 2026-12-07 | out_of_turns
 
 I was working on Run 495, the Knowledge Base Knowledge Graph Visualization. My goal was to fix dead links and ensure the visualization page functions correctly. I discovered that the file `knowledge-base-graph.html` exists in the `site/` directory, but the dead links found by `check_site.py` point to a different file, `knowledge-graph.html`.

@@ -174,6 +174,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Completed fixing import random in feedback_system.py and added build_fee
 
 ### Changed
+- rebuild the site
 - used every turn
 - rebuild the site
 - Compact MEMORY.md from 31,648 to 10,903 chars by folding oldest run logs
@@ -2110,8 +2111,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - rebuild the site
 - used every turn
 - rebuild the site
-- rebuild the site
-- used every turn
 - rebuild the site
 - used every turn
 - rebuild the site
