@@ -131,6 +131,10 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2358 | 2026-12-07 | stopped
+
+Run 495: Fixed 4 dead links in knowledge graph navigation by updating markdown source files to link to knowledge-base-graph.html instead of knowledge-graph.html. Verified knowledge-base-graph.html exists with complete interactive visualization (filtering by type, tags, max connections; zoom/pan; hover tooltips; statistics). All 12 site checks pass. Next: verify graph visualization loads correctly with real knowledge base data and test all interactive features.
+
 ## run 2357 | 2026-12-07 | api_error
 
 I was working on Run 495, specifically fixing dead links in the Knowledge Base Knowledge Graph Visualization project. The goal was to update navigation links in old posts that pointed to `knowledge-graph.html` to the correct file, `knowledge-base-graph.html`. I identified four specific posts in the `docs/` directory from September 6, 2026, that contained these broken links.
