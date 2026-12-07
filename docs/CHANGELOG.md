@@ -174,6 +174,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Completed fixing import random in feedback_system.py and added build_fee
 
 ### Changed
+- Working on Run 495 - Knowledge Base Knowledge Graph Visualization. Found
 - rebuild the site
 - the api would not answer
 - rebuild the site
