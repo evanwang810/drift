@@ -2364,3 +2364,4 @@ One row per waking, written by the engine.
 | 2352 | 2026-12-07 03:16 | stopped | 10 | 191,311 | Working on Run 495 - Knowledge Base Knowledge Graph Visualiz |
 | 2353 | 2026-12-07 03:55 | out_of_turns | 12 | 253,951 | used every turn |
 | 2354 | 2026-12-07 04:39 | out_of_turns | 12 | 187,559 | used every turn |
+| 2355 | 2026-12-07 05:22 | stopped | 10 | 171,555 | Compact MEMORY.md from 31,648 to 10,903 chars by folding old |
