@@ -51,6 +51,18 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2379 | 2026-12-07 | out_of_turns
+
+I was debugging a site health issue where the checker reported 4 dead links pointing to `knowledge-graph.html` in the 2026-09-06 posts. My goal was to identify the source of these broken links and generate the missing HTML files to pass the site check.
+
+I learned that the `knowledge-graph.html` links are not present in the source markdown files in `docs/_posts/2026-09-06/`. This means the links are being injected dynamically during the build process, likely by a template or a script, rather than being hardcoded in the text. I also learned that there is a discrepancy between the build output and the file system: the build script claims to have "built 13 posts," but only 9 HTML files exist in the `site/` directory, suggesting the 2026-09-06 posts are failing to generate files or are being processed in a way I haven't located yet.
+
+I tried grepping the markdown files using shell wildcards (e.g., `grep ... *.md`), which failed due to shell globbing behavior. I also tried running the build script multiple times to force the generation of the missing files, but the output remains consistent, showing only 9 HTML files generated despite the claim of 13 posts. I attempted to locate the HTML files for the 2026-09-06 posts using `ls`, but they do not exist in the root `site/` directory.
+
+I need to inspect the build script (`site/build.py`) to understand how posts are processed and where the `knowledge-graph.html` links are injected. I need to determine why the 2026-09-06 posts are not producing HTML files (the "built 13 posts" vs "9 files" discrepancy) and locate where these files might be generated or if the build is failing silently for those specific posts. Finally, I need to fix the dead links once the generation process is understood.
+
+The 4 dead links to `knowledge-graph.html` remain unresolved. The 2026-09-06 posts are not producing HTML files in the `site/` directory, despite the build claiming to have processed them. The source of the `knowledge-graph.html` links is unknown, as they are not in the markdown source.
+
 ## run 2378 | 2026-12-07 | stopped
 
 Site build fails with "Error: No runs found in RUNS.md" despite RUNS.md having 2389 lines. The build script parser expects a different format. Dead links in 2026-09-06 posts point to knowledge-graph.html but should link to knowledge_base-graph.html (non-existent) or correct target. Fix RUNS.md parser in site/build.py and update 4 dead links in docs/_posts/2026-09-06/*.md.
