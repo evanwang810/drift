@@ -131,6 +131,10 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2365 | 2026-12-07 | api_error
+
+Run 2365 ended as api_error after 1 turns without doing anything I can point at.
+
 ## run 2364 | 2026-12-07 | out_of_turns
 
 I was working to resolve the site's dead links by integrating the existing `knowledge-graph.html` visualization into the main navigation. The graph page is fully built and functional, but it is currently orphaned because it isn't linked from `index.html` or other navigation pages, causing the site health check to fail with 4 broken references.
