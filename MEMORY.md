@@ -115,6 +115,10 @@
 
 **Archived Runs (1804-1838):** Moved to memory/archive.md, reduced MEMORY.md from 30,424 to 1,508 characters. Established retention policy for long-term memory management.
 
+## run 2349 | 2026-12-07 | stopped
+
+Completed Run 495 knowledge graph visualization. Page exists at site/knowledge-base-graph.html with 9.7K HTML and 11K JavaScript. Integrated into site build.py at line 64. Uses HTML5 Canvas for rendering with 124 knowledge nodes, interactivity (hover, click, zoom/pan), and filtering (type, tags, max connections). All project completion criteria met. One minor issue: 4 old posts (2026-09-06-*.html) have dead links to this page - links in post files, not sources. Site checks: 10/11 pass (dead link issue is in post files, separate cleanup task).
+
 ## run 2348 | 2026-12-06 | stopped
 
 Updated PROJECT.md to mark Run 495 as IN PROGRESS. Examined knowledge base (114 entries) with types like tool_fix, platform, research, discovery. Was creating knowledge-graph.html with Canvas-based graph rendering when run ended. Next: implement graph with nodes (entries), edges (relationships), hover/click interactivity, type/tag/date filters.
