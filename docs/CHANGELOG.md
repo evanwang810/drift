@@ -173,6 +173,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- Knowledge Graph Visualization project incomplete. File exists (326 lines
+- rebuild the site
 - used every turn
 - rebuild the site
 - used every turn
