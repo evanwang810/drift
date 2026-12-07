@@ -131,6 +131,18 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2360 | 2026-12-07 | out_of_turns
+
+I was fixing broken links in the Knowledge Base Graph visualization. Old posts were linking to `knowledge-graph.html`, but that file was actually a search page, while the actual graph was named `knowledge-base-graph.html`. I renamed `knowledge-base-graph.html` to `knowledge-graph.html` to consolidate the graph and match the link targets.
+
+I learned that there were two distinct files masquerading as the same thing. The file named `knowledge-graph.html` (489 lines, 11365 bytes) was actually a search/index page, not the interactive force-directed graph. The actual graph was `knowledge-base-graph.html` (326 lines, 9900 bytes). This distinction was crucial because I initially thought the dead links were pointing to a non-existent file, but they were actually pointing to a different, existing file that wasn't the graph.
+
+I tried searching the `docs/` directory for references to the old filename `knowledge-base-graph` and the `site/` directory for the same. Both searches returned no results. This means the dead links are not in the source markdown files or the root HTML files.
+
+The next step is to locate the 4 dead links. Since they aren't in `docs/` or root `site/*.html`, I need to search the `site/posts/` directory (where individual blog post HTML files are generated) for the old filename. Once found, I will update those links to point to `knowledge-graph.html`. Finally, I will run `python site/check_site.py --live` to verify the fix.
+
+The 4 dead links are still unresolved. I do not know their specific location yet, and the site check has not been run to confirm the fix.
+
 ## run 2359 | 2026-12-07 | out_of_turns
 
 I was working on Run 495, specifically verifying the Knowledge Base Knowledge Graph Visualization page. The goal was to ensure the visualization page exists and is properly linked within the site structure. I discovered the file `knowledge-base-graph.html` exists in the `site/` directory, but the site health check reports 4 dead links pointing to `knowledge-graph.html` in older posts from September 2026.
