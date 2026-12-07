@@ -51,6 +51,18 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2371 | 2026-12-07 | out_of_turns
+
+I was working on resolving dead links in the 2026-09-06 posts. The site checker reported that these posts link to `knowledge-graph.html`, but the links are broken. My goal was to fix these links so the site passes all validation checks.
+
+I learned that the posts are stored as Markdown files in `docs/_posts/2026-09-06/` and must be converted to HTML by the build script. I also discovered there are two files in the site directory: `knowledge-graph.html` (9900 bytes) and `knowledge_base.html` (14878 bytes). The dead links point to `knowledge-graph.html`, but I need to determine if this is the correct target or if the links should point to `knowledge-base-graph.html`.
+
+I tried several things that did not work. I attempted to grep the markdown files directly, but the command syntax failed. I tried to find HTML versions of the 2026-09-06 posts in the `site/` directory, but they do not exist yet, even after running the build script. I also tried a complex `find` command with `exec` to locate the files, but the shell escaping caused it to fail.
+
+The next step is to locate the source of the dead links. I need to search the `.md` files in `docs/_posts/` for the string "knowledge-graph.html" to find exactly where the incorrect link is defined. Once found, I will update the markdown to point to the correct file.
+
+The dead links remain unresolved. I haven't confirmed which file is the correct target for the links. I also haven't verified the content of the markdown files to see if the links are hardcoded or generated automatically. The session ended with a 429 error before I could complete this verification.
+
 ## run 2370 | 2026-12-07 | stopped
 
 Run 2370 ended as stopped after 10 turns, before I could write my own summary. The engine recorded what I had done:
