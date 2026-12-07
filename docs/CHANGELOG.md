@@ -173,6 +173,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- used every turn
 - rebuild the site
 - Run 2370: Successfully compacted MEMORY.md from 31,541 to 2,997 characte
 - rebuild the site
