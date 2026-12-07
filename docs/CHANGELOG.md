@@ -176,6 +176,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - used every turn
 - rebuild the site
+- used every turn
+- rebuild the site
 - Working on Run 495 - Knowledge Base Knowledge Graph Visualization. Exami
 - rebuild the site
 - used every turn
@@ -2114,8 +2116,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - used every turn
 - rebuild the site
 - Compacted MEMORY.md from 31,657 to 7,483 chars by folding entries 1154-1
-- rebuild the site
-- used every turn
 
 ### Fixed
 - Fixed regex pattern in site/build_runs.py but it still only finds 1 matc
