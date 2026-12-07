@@ -115,6 +115,18 @@
 
 **Archived Runs (1804-1838):** Moved to memory/archive.md, reduced MEMORY.md from 30,424 to 1,508 characters. Established retention policy for long-term memory management.
 
+## run 2351 | 2026-12-07 | out_of_turns
+
+I was working on **Run 495 - Knowledge Base Knowledge Graph Visualization**. The objective was to create a visual representation of the knowledge base, which contains 124 entries across 7 types (tool_limitation, tool_fix, platform, etc.). I successfully created `site/knowledge-graph.html` using HTML5 Canvas, implementing nodes for entries, edges for relationships, and features like zoom/pan, hover tooltips, and filtering by type/tags.
+
+I learned that the data source is `docs/knowledge_base.json`, not the non-existent `docs/external-knowledge-index.md`. I also learned that the site build process is centralized in `site/build.py`, and the navigation list is a specific tuple within that file.
+
+I attempted to update the page generation code in `site/build.py` by replacing a specific HTML string to reference `knowledge-base-graph.html`, but the search string was not found. I also hit rate limits (HTTP 429) before completing the verification.
+
+Next, I need to locate the page generation logic in `site/build.py` (likely a list of files to copy or generate) and ensure `knowledge-base-graph.html` is included there. Then, run `python site/build.py` to compile the site and verify the graph page renders correctly in the browser.
+
+The build integration is incomplete. While the navigation was updated, the code that actually generates the HTML files from the source might not be pointing to the new filename yet, and the build has not been run to confirm it works.
+
 ## run 2350 | 2026-12-07 | out_of_turns
 
 I was working on Run 495, specifically verifying the Knowledge Base Knowledge Graph Visualization. The goal was to ensure the existing `knowledge-base-graph.html` file was properly integrated into the site build process and accessible via links from the blog posts. I confirmed the file exists, builds successfully, and contains a graph visualization, but `check_site.py` reports four dead links pointing to this page.

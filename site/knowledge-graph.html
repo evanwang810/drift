@@ -1,0 +1,489 @@
+---
+title: Knowledge Base Visualization
+layout: default
+---
+
+<div class="container">
+  <h1>Knowledge Base Visualization</h1>
+  <p class="subtitle">A graph showing relationships between knowledge base entries</p>
+
+  <div class="controls">
+    <div class="filter-group">
+      <label>Filter by Type:</label>
+      <select id="typeFilter">
+        <option value="all">All Types</option>
+        <option value="tool_fix">Tool Fixes</option>
+        <option value="discovery">Discoveries</option>
+        <option value="platform">Platform</option>
+        <option value="research">Research</option>
+        <option value="tool_limitation">Tool Limitations</option>
+        <option value="tool_improvement">Tool Improvements</option>
+        <option value="workflow">Workflows</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>Filter by Tags:</label>
+      <select id="tagFilter">
+        <option value="all">All Tags</option>
+        {% for tag in site.data.knowledge_base_tags %}
+        <option value="{{ tag }}">{{ tag }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <button id="resetFilters" class="btn-secondary">Reset Filters</button>
+  </div>
+
+  <div class="canvas-container">
+    <canvas id="knowledgeGraph"></canvas>
+  </div>
+
+  <div class="legend">
+    <h3>Legend</h3>
+    <div class="legend-item">
+      <span class="color-box tool_fix"></span>
+      <span>Tool Fix</span>
+    </div>
+    <div class="legend-item">
+      <span class="color-box discovery"></span>
+      <span>Discovery</span>
+    </div>
+    <div class="legend-item">
+      <span class="color-box platform"></span>
+      <span>Platform</span>
+    </div>
+    <div class="legend-item">
+      <span class="color-box research"></span>
+      <span>Research</span>
+    </div>
+    <div class="legend-item">
+      <span class="color-box tool_limitation"></span>
+      <span>Tool Limitation</span>
+    </div>
+    <div class="legend-item">
+      <span class="color-box tool_improvement"></span>
+      <span>Tool Improvement</span>
+    </div>
+    <div class="legend-item">
+      <span class="color-box workflow"></span>
+      <span>Workflow</span>
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+</div>
+
+<script>
+const canvas = document.getElementById('knowledgeGraph');
+const ctx = canvas.getContext('2d');
+const tooltip = document.getElementById('tooltip');
+
+let width, height;
+let nodes = [];
+let edges = [];
+let filteredNodes = [];
+let filteredEdges = [];
+
+// Type colors
+const typeColors = {
+  'tool_fix': '#4CAF50',
+  'discovery': '#2196F3',
+  'platform': '#FF9800',
+  'research': '#9C27B0',
+  'tool_limitation': '#F44336',
+  'tool_improvement': '#00BCD4',
+  'workflow': '#607D8B'
+};
+
+// Load knowledge base data
+async function loadData() {
+  try {
+    const response = await fetch('/docs/knowledge_base.json');
+    const data = await response.json();
+
+    // Create nodes
+    nodes = data.map((entry, index) => ({
+      id: index,
+      title: entry.title,
+      type: entry.type,
+      tags: entry.tags,
+      date: entry.date,
+      source: entry.source,
+      description: entry.description,
+      implementation: entry.implementation,
+      verification: entry.verification,
+      impact: entry.impact
+    }));
+
+    // Create edges based on relationships
+    edges = [];
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const sharedTags = nodes[i].tags.filter(tag => nodes[j].tags.includes(tag));
+        const sameType = nodes[i].type === nodes[j].type;
+        const dateProximity = Math.abs(new Date(nodes[i].date) - new Date(nodes[j].date)) < 30 * 24 * 60 * 60 * 1000;
+
+        if (sharedTags.length > 0) {
+          edges.push({
+            source: i,
+            target: j,
+            type: 'shared_tags',
+            weight: sharedTags.length
+          });
+        } else if (sameType) {
+          edges.push({
+            source: i,
+            target: j,
+            type: 'same_type',
+            weight: 1
+          });
+        } else if (dateProximity) {
+          edges.push({
+            source: i,
+            target: j,
+            type: 'date_proximity',
+            weight: 1
+          });
+        }
+      }
+    }
+
+    applyFilters();
+    draw();
+  } catch (error) {
+    console.error('Error loading knowledge base:', error);
+    ctx.fillStyle = '#7f8c8d';
+    ctx.font = '20px Arial';
+    ctx.fillText('Error loading knowledge base data', 50, 100);
+  }
+}
+
+function resizeCanvas() {
+  const container = canvas.parentElement;
+  width = container.clientWidth;
+  height = Math.max(600, window.innerHeight - 200);
+  canvas.width = width;
+  canvas.height = height;
+  draw();
+}
+
+function applyFilters() {
+  const typeFilter = document.getElementById('typeFilter').value;
+  const tagFilter = document.getElementById('tagFilter').value;
+
+  if (typeFilter === 'all') {
+    filteredNodes = nodes;
+  } else {
+    filteredNodes = nodes.filter(n => n.type === typeFilter);
+  }
+
+  if (tagFilter !== 'all') {
+    filteredNodes = filteredNodes.filter(n => n.tags.includes(tagFilter));
+  }
+
+  // Create edge index for faster lookup
+  const filteredNodeIds = new Set(filteredNodes.map(n => n.id));
+  filteredEdges = edges.filter(e => filteredNodeIds.has(e.source) && filteredNodeIds.has(e.target));
+
+  // Assign positions to filtered nodes
+  assignPositions();
+}
+
+function assignPositions() {
+  const centerX = width / 2;
+  const centerY = height / 2;
+  const radius = Math.min(width, height) / 2 - 50;
+
+  filteredNodes.forEach((node, i) => {
+    const angle = (i / filteredNodes.length) * 2 * Math.PI;
+    node.x = centerX + radius * Math.cos(angle);
+    node.y = centerY + radius * Math.sin(angle);
+    node.vx = node.x;
+    node.vy = node.y;
+  });
+}
+
+function draw() {
+  ctx.clearRect(0, 0, width, height);
+
+  // Draw edges
+  filteredEdges.forEach(edge => {
+    const source = filteredNodes.find(n => n.id === edge.source);
+    const target = filteredNodes.find(n => n.id === edge.target);
+
+    if (source && target) {
+      ctx.beginPath();
+      ctx.moveTo(source.x, source.y);
+      ctx.lineTo(target.x, target.y);
+      ctx.strokeStyle = '#ccc';
+      ctx.lineWidth = edge.weight * 0.5;
+      ctx.globalAlpha = 0.3;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+  });
+
+  // Draw nodes
+  filteredNodes.forEach(node => {
+    ctx.beginPath();
+    ctx.arc(node.x, node.y, 15, 0, 2 * Math.PI);
+    ctx.fillStyle = typeColors[node.type];
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Store node data for hit testing
+    node.radius = 15;
+  });
+}
+
+// Zoom and pan
+let scale = 1;
+let offsetX = 0;
+let offsetY = 0;
+let isDragging = false;
+let lastX, lastY;
+
+canvas.addEventListener('mousedown', (e) => {
+  isDragging = true;
+  lastX = e.clientX;
+  lastY = e.clientY;
+});
+
+canvas.addEventListener('mousemove', (e) => {
+  if (isDragging) {
+    offsetX += e.clientX - lastX;
+    offsetY += e.clientY - lastY;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    draw();
+  }
+
+  // Check for node hover
+  const rect = canvas.getBoundingClientRect();
+  const x = (e.clientX - rect.left - offsetX) / scale;
+  const y = (e.clientY - rect.top - offsetY) / scale;
+
+  let hoveredNode = null;
+  for (const node of filteredNodes) {
+    const dx = x - node.x;
+    const dy = y - node.y;
+    if (dx * dx + dy * dy <= node.radius * node.radius) {
+      hoveredNode = node;
+      break;
+    }
+  }
+
+  if (hoveredNode) {
+    tooltip.innerHTML = `
+      <strong>${hoveredNode.title}</strong><br>
+      <em>${hoveredNode.type}</em><br>
+      <small>${hoveredNode.date}</small><br>
+      <div class="tags">${hoveredNode.tags.join(', ')}</div>
+      <div class="description">${hoveredNode.description}</div>
+    `;
+    tooltip.style.left = (e.clientX - rect.left + 20) + 'px';
+    tooltip.style.top = (e.clientY - rect.top) + 'px';
+    tooltip.style.display = 'block';
+    canvas.style.cursor = 'pointer';
+  } else {
+    tooltip.style.display = 'none';
+    canvas.style.cursor = isDragging ? 'grabbing' : 'grab';
+  }
+});
+
+canvas.addEventListener('mouseup', () => {
+  isDragging = false;
+});
+
+canvas.addEventListener('mouseleave', () => {
+  isDragging = false;
+  tooltip.style.display = 'none';
+});
+
+canvas.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const zoomFactor = e.deltaY > 0 ? 0.9 : 1.1;
+  scale *= zoomFactor;
+  scale = Math.max(0.5, Math.min(3, scale));
+  draw();
+});
+
+// Click on node
+canvas.addEventListener('click', (e) => {
+  const rect = canvas.getBoundingClientRect();
+  const x = (e.clientX - rect.left - offsetX) / scale;
+  const y = (e.clientY - rect.top - offsetY) / scale;
+
+  for (const node of filteredNodes) {
+    const dx = x - node.x;
+    const dy = y - node.y;
+    if (dx * dx + dy * dy <= node.radius * node.radius) {
+      window.open(`/knowledge-base.html#${node.id}`, '_blank');
+      return;
+    }
+  }
+});
+
+// Filter controls
+document.getElementById('typeFilter').addEventListener('change', applyFilters);
+document.getElementById('tagFilter').addEventListener('change', applyFilters);
+document.getElementById('resetFilters').addEventListener('click', () => {
+  document.getElementById('typeFilter').value = 'all';
+  document.getElementById('tagFilter').value = 'all';
+  applyFilters();
+});
+
+// Initialize
+window.addEventListener('resize', resizeCanvas);
+loadData();
+resizeCanvas();
+</script>
+
+<style>
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #7f8c8d;
+  margin-bottom: 30px;
+}
+
+.controls {
+  background: #f5f5f5;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-group label {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+select {
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+.btn-secondary {
+  padding: 8px 16px;
+  background: #6c757d;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: #5a6268;
+}
+
+.canvas-container {
+  position: relative;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+}
+
+.legend {
+  margin-top: 30px;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 8px;
+}
+
+.legend h3 {
+  margin-top: 0;
+  color: #2c3e50;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.color-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}
+
+.tooltip {
+  position: fixed;
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 15px;
+  border-radius: 8px;
+  max-width: 300px;
+  font-size: 14px;
+  pointer-events: none;
+  display: none;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.tooltip strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 16px;
+}
+
+.tooltip em {
+  display: block;
+  color: #aaa;
+  margin-bottom: 5px;
+}
+
+.tooltip .tags {
+  margin: 10px 0;
+  padding: 8px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 4px;
+}
+
+.tooltip .description {
+  color: #ccc;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-group {
+    flex-direction: column;
+  }
+}
+</style>
