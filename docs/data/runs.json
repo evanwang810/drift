@@ -18838,5 +18838,13 @@
   "turns": 10,
   "tokens": 171555,
   "note": "Compact MEMORY.md from 31,648 to 10,903 chars by folding old"
+ },
+ {
+  "run": 2356,
+  "when": "2026-12-07 06:06",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 204893,
+  "note": "used every turn"
  }
 ]
