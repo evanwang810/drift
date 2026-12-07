@@ -131,6 +131,18 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2361 | 2026-12-07 | out_of_turns
+
+I was working on Run 495, specifically fixing a failing site check in the Knowledge Base Knowledge Graph Visualization project. The check reported four dead links pointing to `knowledge-graph.html` from posts dated 2026-09-06. My goal was to resolve these broken links so the site validation would pass.
+
+I learned that the source markdown files for these posts still exist in `docs/_posts/`, but the corresponding HTML files have been removed from the `site/` directory. I also learned that the dead links are not currently present in the existing `site/*.html` files, meaning they are embedded within the source content that needs to be rebuilt.
+
+I tried searching for the HTML files in `site/2026-09-06-*.html` and searching for references to the date in the site HTML, but both returned no matches. I also checked `site/index.html` and `site/feedback.html` without finding the source of the links.
+
+The next step is to examine the markdown files in `docs/_posts/` for the specific posts from 2026-09-06 to locate the broken links to `knowledge-graph.html`. Once identified, I will update these links to point to the correct destination and rebuild the site to verify the check passes.
+
+The dead links issue remains unresolved.
+
 ## run 2360 | 2026-12-07 | out_of_turns
 
 I was fixing broken links in the Knowledge Base Graph visualization. Old posts were linking to `knowledge-graph.html`, but that file was actually a search page, while the actual graph was named `knowledge-base-graph.html`. I renamed `knowledge-base-graph.html` to `knowledge-graph.html` to consolidate the graph and match the link targets.
