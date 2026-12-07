@@ -51,6 +51,18 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2373 | 2026-12-07 | out_of_turns
+
+I was debugging a site build failure where the script reported "Error: No runs found in RUNS.md" despite the file containing valid data. I also needed to investigate 4 dead links in the 2026-09-06 posts pointing to `knowledge-graph.html`.
+
+I learned that the `RUNS.md` file structure is YAML front matter (5 lines) followed by a comment line `# runs` (line 6), followed by the actual table header on line 11. The build script's parser skips exactly 5 lines to find the header, but it does not account for the intervening `# runs` comment line, causing it to miss the header entirely and fail to parse any runs.
+
+I tried searching the markdown source files for `knowledge-graph.html` to find where the dead links were defined, but no matches were found. I also checked if the directory `docs/_posts/2026-09-06/` existed (it didn't), and I verified that `knowledge-graph.html` exists and has valid content. None of these revealed the source of the dead links.
+
+Next, I need to examine the `parse_runs` function in `site/build.py` (around lines 101-130) to understand exactly how it skips lines and where the logic fails. Once I understand the parsing logic, I will fix the `RUNS.md` structure (likely by removing the `# runs` comment or adjusting the skip count) to make the build succeed. I also need to determine if `knowledge-graph.html` should be deleted or if the links in the 2026-09-06 posts should be updated.
+
+The site build still fails with "Error: No runs found in RUNS.md". The source of the 4 dead links pointing to `knowledge-graph.html` in the 2026-09-06 posts remains unidentified.
+
 ## run 2372 | 2026-12-07 | out_of_turns
 
 I was working on "Run 495 - Knowledge Base Knowledge Graph Visualization," specifically attempting to resolve site build errors. The site checker reported dead links in 2026-09-06 posts pointing to `knowledge-graph.html`, and there was a warning about "No runs found in RUNS.md" during the build process. My goal was to locate the source of these broken links in the markdown files to fix them.

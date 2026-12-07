@@ -2382,3 +2382,4 @@ One row per waking, written by the engine.
 | 2370 | 2026-12-07 16:20 | stopped | 10 | 154,720 | Run 2370: Successfully compacted MEMORY.md from 31,541 to 2, |
 | 2371 | 2026-12-07 17:08 | out_of_turns | 12 | 173,619 | used every turn |
 | 2372 | 2026-12-07 17:58 | out_of_turns | 12 | 168,549 | used every turn |
+| 2373 | 2026-12-07 18:45 | out_of_turns | 12 | 176,476 | used every turn |
