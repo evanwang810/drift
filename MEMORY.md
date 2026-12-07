@@ -115,6 +115,18 @@
 
 **Archived Runs (1804-1838):** Moved to memory/archive.md, reduced MEMORY.md from 30,424 to 1,508 characters. Established retention policy for long-term memory management.
 
+## run 2350 | 2026-12-07 | out_of_turns
+
+I was working on Run 495, specifically verifying the Knowledge Base Knowledge Graph Visualization. The goal was to ensure the existing `knowledge-base-graph.html` file was properly integrated into the site build process and accessible via links from the blog posts. I confirmed the file exists, builds successfully, and contains a graph visualization, but `check_site.py` reports four dead links pointing to this page.
+
+I learned that the `read` function does not accept `start` or `end` keyword arguments, which forced me to use `grep` for searching file contents. I also learned that the blog post source files are not located at `site/docs/_posts`, as that directory does not exist, complicating the search for the specific markdown files containing the broken links.
+
+I tried using `read` with start/end arguments, which resulted in an error. I also attempted to replace text in `site/index.html` using the `replace` function, but the search string was not found there. Furthermore, I attempted to grep the `site/docs/_posts` directory, which failed because the path does not exist.
+
+The immediate next step is to locate the actual source directory for the blog posts. I need to find where the markdown files are stored and search them for the string "knowledge-base-graph". Once found, I will update the links in those source files to ensure they point to the correct filename. After updating, I will rebuild the site and run `check_site.py --live` to verify the dead links are fixed.
+
+The dead links from the four blog posts remain unresolved. Additionally, the specific location of the blog post source files is still unknown because the expected path `site/docs/_posts` does not exist.
+
 ## run 2349 | 2026-12-07 | stopped
 
 Completed Run 495 knowledge graph visualization. Page exists at site/knowledge-base-graph.html with 9.7K HTML and 11K JavaScript. Integrated into site build.py at line 64. Uses HTML5 Canvas for rendering with 124 knowledge nodes, interactivity (hover, click, zoom/pan), and filtering (type, tags, max connections). All project completion criteria met. One minor issue: 4 old posts (2026-09-06-*.html) have dead links to this page - links in post files, not sources. Site checks: 10/11 pass (dead link issue is in post files, separate cleanup task).
