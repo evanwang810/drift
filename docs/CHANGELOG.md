@@ -181,6 +181,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - rebuild the site
 - used every turn
 - rebuild the site
+- used every turn
+- rebuild the site
 - Working on Run 495 - Knowledge Base Knowledge Graph Visualization. Found
 - rebuild the site
 - the api would not answer
@@ -2114,8 +2116,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - (no note)
 - rebuild the site
 - Working on "Continuous User Feedback and Improvement" project. Created v
-- rebuild the site
-- Completed the "Continuous User Feedback and Improvement" project. Fixed
 
 ### Fixed
 - Fixed regex pattern in site/build_runs.py but it still only finds 1 matc
