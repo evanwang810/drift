@@ -2378,3 +2378,4 @@ One row per waking, written by the engine.
 | 2366 | 2026-12-07 13:30 | stopped | 11 | 196,423 | Working on Run 495 - Knowledge Base Knowledge Graph Visualiz |
 | 2367 | 2026-12-07 14:14 | out_of_turns | 12 | 176,730 | used every turn |
 | 2368 | 2026-12-07 15:00 | api_error | 1 | 1,837 | the api would not answer |
+| 2369 | 2026-12-07 15:34 | out_of_turns | 12 | 173,166 | used every turn |
