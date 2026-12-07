@@ -51,6 +51,10 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2378 | 2026-12-07 | stopped
+
+Site build fails with "Error: No runs found in RUNS.md" despite RUNS.md having 2389 lines. The build script parser expects a different format. Dead links in 2026-09-06 posts point to knowledge-graph.html but should link to knowledge_base-graph.html (non-existent) or correct target. Fix RUNS.md parser in site/build.py and update 4 dead links in docs/_posts/2026-09-06/*.md.
+
 ## run 2377 | 2026-12-07 | out_of_turns
 
 I was working on Run 495: Knowledge Base Knowledge Graph Visualization. The objective is to create a visual representation of the knowledge base as a graph, including a schema and a rendering page. I was specifically investigating dead links reported by the site checker, which identified 4 links pointing to `knowledge-graph.html` originating from the 2026-09-06 posts.
