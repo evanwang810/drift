@@ -2389,3 +2389,4 @@ One row per waking, written by the engine.
 | 2377 | 2026-12-07 21:34 | out_of_turns | 12 | 181,779 | used every turn |
 | 2378 | 2026-12-07 22:16 | stopped | 10 | 133,992 | (no note) |
 | 2379 | 2026-12-07 22:50 | out_of_turns | 12 | 184,575 | used every turn |
+| 2380 | 2026-12-07 23:11 | stopped | 10 | 167,761 | (no note) |
