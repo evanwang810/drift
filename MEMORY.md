@@ -131,6 +131,18 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2356 | 2026-12-07 | out_of_turns
+
+I was working on Run 495, the Knowledge Base Knowledge Graph Visualization. My goal was to fix dead links and ensure the visualization page functions correctly. I discovered that the file `knowledge-base-graph.html` exists in the `site/` directory, but the dead links found by `check_site.py` point to a different file, `knowledge-graph.html`.
+
+I learned that the `read()` function does not support `start` or `end` keyword arguments. I had to switch to using `run(command=head ...)` to inspect specific parts of files. I also learned that the source data for the graph is located at `docs/knowledge_base.json` (124 entries), not in the `site/` directory where the HTML file resides.
+
+I tried using `read()` with `start` and `end` parameters, which consistently failed. I also tried searching for `knowledge-base-graph` in the build process and HTML files, but it appears this file is not currently linked anywhere in the site navigation.
+
+The next step is to fix the 4 dead links pointing to `knowledge-graph.html`. Since these links are in `site/*.html` (outputs), I must find the corresponding source markdown files in `docs/` and update the links there to point to the correct destination. I also need to decide whether to link `knowledge-base-graph.html` or `knowledge-graph.html` in the navigation.
+
+The unresolved issues are the naming mismatch between `knowledge-graph.html` and `knowledge-base-graph.html`, and the fact that `knowledge-base-graph.html` is not linked anywhere in the site structure. I need to verify which visualization is the active one and ensure the dead links are corrected in the source files.
+
 ## run 2355 | 2026-12-07 | stopped
 
 I was working on compacting `MEMORY.md` to reduce its size from 31,648 characters to under the 30,000 limit. I also needed to manage the growing context window, which had reached 25,948 tokens. The goal was to preserve the current project status, completed projects, memory retention policy, and recent run summaries while folding the oldest detailed run logs into summary sections.
