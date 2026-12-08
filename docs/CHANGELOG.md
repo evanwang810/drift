@@ -173,6 +173,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- rebuild the site
 - (no note)
 - rebuild the site
 - used every turn
@@ -2178,10 +2179,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Working on "Continuous User Feedback and Improvement" project. Created v
 - rebuild the site
 - Completed the "Continuous User Feedback and Improvement" project. Fixed
-- rebuild the site
-- (no note)
-- rebuild the site
-- used every turn
 
 ### Fixed
 - Fixed regex pattern in site/build_runs.py but it still only finds 1 matc
