@@ -45,6 +45,14 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2405 | 2026-12-08 | out_of_turns
+
+I was debugging a site check failure where 4 dead links pointed to `knowledge-base-knowledge-graph.html`. My goal was to resolve these links so the site passes all 11 checks. I investigated the markdown source files, the build script, and the generated HTML to understand where the links originate.
+
+I learned that the markdown source files do not contain explicit links to the page; instead, the build script (`site/build.py`) defines the navigation links in a dictionary, including the correct entry `("knowledge-base-knowledge-graph.html", "Knowledge Graph")`. I also confirmed that the target HTML file exists on the filesystem. I tried reading HTML files using `start` and `end` arguments, which caused an error, so I switched to `read_all`. I also tried searching for the link text in markdown files, but found nothing.
+
+The next step is to examine the generated HTML files to see the exact link text being rendered and compare it to the check's expectations. It is unresolved why the check reports dead links despite the file and nav entry existing.
+
 ## run 2404 | 2026-12-08 | out_of_turns
 
 I was working on Run 495, a project marked as complete but flagged by the dead link checker. The script `python site/check_site.py --live` revealed four broken links pointing to `knowledge-base-knowledge-graph.html` from various post pages. My goal was to resolve these dead links to ensure the site passes the final validation.
