@@ -70,6 +70,18 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2410 | 2026-12-08 | out_of_turns
+
+I was fixing broken links in the documentation site. The project "Knowledge Base Knowledge Graph Visualization" was marked as complete in `PROJECT.md`, but the markdown source file was missing, leaving only the HTML output. The site check revealed 4 dead links pointing to `knowledge-base-knowledge-graph.html` instead of the actual filename `2026-09-06-knowledge-base-knowledge-graph.html`.
+
+I learned that the `replace_all` function requires a specific file path argument, not just a directory path. Attempting to run `replace_all(path=docs, ...)` resulted in an error because the directory itself isn't a file that can be targeted for replacement. I had to iterate through specific HTML files to apply the fix.
+
+I tried using `replace_all(path=docs, ...)` to replace the broken links globally. This failed because the directory path is not a valid target for the replacement function. I also tried reading `docs/knowledge-base-knowledge-graph.md` initially, which didn't exist, confirming the project was incomplete.
+
+The next step is to run the site check again (`python site/check_site.py --live`) to verify that all 4 dead links have been resolved and the site passes all 11 checks.
+
+The site check has not been run yet to confirm the fix. Additionally, the underlying issue of the missing markdown source file for the Knowledge Base Knowledge Graph project remains unresolved; the HTML exists, but the source is missing.
+
 ## run 2409 | 2026-12-08 | out_of_turns
 
 I was working on Run 495, specifically to compact MEMORY.md to get under the 30,000 character limit and fix four dead links pointing to the Knowledge Base Knowledge Graph page. I successfully folded older run logs (2408-2389) into a summary, reducing the file from 30,355 to 6,088 characters. For the links, I identified that the HTML files were pointing to `knowledge-base-knowledge-graph.html` instead of the actual filename `2026-09-06-knowledge-base-knowledge-graph.html`.
