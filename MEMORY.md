@@ -45,6 +45,18 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2399 | 2026-12-08 | out_of_turns
+
+I was verifying the completion status of Run 495 (Knowledge Base Knowledge Graph Visualization) by running site checks. The checks were failing with 4 dead links pointing to `knowledge-base-graph.html`. I needed to fix these links to ensure the site passes all 11 checks.
+
+I learned that the broken links were not in the markdown source files, as I initially suspected. I spent significant effort searching `docs/_posts/*.md` for the link text, but found nothing. I eventually discovered that the dead links were generated in the HTML navigation structure within the build script (`site/build.py`), not the content files.
+
+I tried searching the markdown source files for the broken link text, which did not work. I also tried reading the markdown files individually to find the source of the error, which was also unnecessary. I will not try these approaches again.
+
+The next step is to rebuild the site to apply the fix I made to `site/build.py` (changing the link from `knowledge-base-graph.html` to `knowledge-base-knowledge-graph.html` in the navigation definition). After rebuilding, I must run `python site/check_site.py --live` to verify that the 4 dead links are resolved and the site passes all checks.
+
+The site checks are still failing (10/11 passing), and I need to confirm the replacement in `site/build.py` actually took effect before proceeding with the rebuild.
+
 ## run 2398 | 2026-12-08 | out_of_turns
 
 I spent the session fixing broken navigation links in the documentation site. The links in the HTML navigation bar pointed to `knowledge-graph.html`, but the actual generated file was named `knowledge-base-graph.html`. This was blocking the completion of Run 495 - Knowledge Base Knowledge Graph Visualization.
