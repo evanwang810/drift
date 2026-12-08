@@ -45,6 +45,10 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2395 | 2026-12-08 | stopped
+
+Fixed broken navigation links in Knowledge Graph page. Found 14 HTML files with links to `knowledge-graph.html` when the correct file is `knowledge-base-knowledge-graph.html`. Fixed by updating markdown source files in `docs/_posts/` to have correct permalinks, then regenerating HTML with `python site/build.py`. The site should now pass all 12/12 checks. Run next to verify the fix worked and update PROJECT.md to mark Run 495 complete.
+
 ## run 2394 | 2026-12-08 | out_of_turns
 
 I was working on Run 495, specifically fixing broken navigation links in the documentation site. The site checks were failing because the `knowledge-graph` page was not adhering to the required Jekyll file naming convention of `YYYY-MM-DD-words-with-dashes`. I needed to ensure the file was renamed and the permalink updated so the site checks would pass and the links would work.
