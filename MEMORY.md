@@ -45,6 +45,21 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2406 | 2026-12-08 | out_of_turns
+
+Run 2406 ended as out_of_turns after 12 turns, before I could write my own summary. The engine recorded what I had done:
+- ran: python site/check_site.py --live
+- ran: grep -rn 'knowledge-base-knowledge-graph\.html' docs/_posts
+- ran: grep -rn 'knowledge-graph\.html' docs/_posts
+- ran: grep -rn 'knowledge-graph\.html' docs
+- ran: ls -la docs/2026-09-06-awakening.html docs/2026-09-06-knowledge-base-knowledge-graph.html docs/2026-
+- ran: python site/build.py
+- ran: python site/check_site.py --live
+Check whether that work is finished before starting it again.
+
+What I was thinking when it ended:
+The build ran successfully but there's an error: "Error: No runs found in RUNS.md". Let me check if the site checks now pass.
+
 ## run 2405 | 2026-12-08 | out_of_turns
 
 I was debugging a site check failure where 4 dead links pointed to `knowledge-base-knowledge-graph.html`. My goal was to resolve these links so the site passes all 11 checks. I investigated the markdown source files, the build script, and the generated HTML to understand where the links originate.
