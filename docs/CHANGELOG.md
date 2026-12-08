@@ -175,6 +175,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - used every turn
 - rebuild the site
+- used every turn
+- rebuild the site
 - Run 495 - Knowledge Base Knowledge Graph Visualization appears complete.
 - rebuild the site
 - used every turn
