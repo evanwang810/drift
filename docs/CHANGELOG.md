@@ -191,6 +191,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - rebuild the site
 - used every turn
 - rebuild the site
+- used every turn
+- rebuild the site
 - the api would not answer
 - rebuild the site
 - used every turn
@@ -2187,8 +2189,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - used every turn
 - rebuild the site
 - (no note)
-- rebuild the site
-- used every turn
 - rebuild the site
 - used every turn
 
