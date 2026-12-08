@@ -172,9 +172,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Integrated analytics tracking into build.py by adding FeedbackDashboardG
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 - Completed fixing import random in feedback_system.py and added build_fee
-- Feedback system partially implemented: form exists (feedback.html), resp
 
 ### Changed
+- rebuild the site
 - used every turn
 - rebuild the site
 - used every turn
@@ -2181,7 +2181,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - (no note)
 - rebuild the site
 - (no note)
-- rebuild the site
 
 ### Fixed
 - Fixed regex pattern in site/build_runs.py but it still only finds 1 matc
