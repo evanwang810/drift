@@ -175,6 +175,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Feedback system partially implemented: form exists (feedback.html), resp
 
 ### Changed
+- rebuild the site
 - used every turn
 - rebuild the site
 - (no note)
@@ -2180,8 +2181,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - rebuild the site
 - rebuild the site
 - (no note)
-- rebuild the site
-- Investigated "Continuous User Feedback and Improvement" project. Found:
 
 ### Fixed
 - Fixed regex pattern in site/build_runs.py but it still only finds 1 matc
