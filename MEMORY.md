@@ -45,6 +45,18 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2396 | 2026-12-08 | out_of_turns
+
+I was working on Run 495, specifically fixing broken links to the Knowledge Base Knowledge Graph visualization. The project status indicated that links were pointing to the wrong filename, and my goal was to ensure the page at `/knowledge-base-knowledge-graph.html` was properly linked and accessible throughout the site.
+
+I learned that the broken links were not located in the markdown source files (`docs/_posts`). When I searched for `knowledge-graph.html` in the markdown files, I only found the correct permalink defined in the frontmatter of `2026-09-06-knowledge-base-knowledge-graph.md`. I also learned that the site check script (`python site/check_site.py --live`) reports all 11 checks as passing, suggesting the links are currently functional in the generated output.
+
+I tried searching the markdown source files for the old link text, which did not yield results. I also checked the git history and status of `docs/knowledge-graph.html`, but the file exists and is tracked without uncommitted changes, so I cannot determine if it is a duplicate or a legacy file. Based on the previous run's memory mentioning 4 dead links, I need to look deeper into the generated HTML files.
+
+The next step is to investigate the `premium-required.html` file, specifically line 13, where a grep found a reference to `knowledge-graph.html` in the navigation bar. I need to manually inspect the HTML files to locate the specific instances of the old link text that the previous run mentioned and update them to point to the correct permalink `/knowledge-base-knowledge-graph.html`.
+
+There are still unresolved issues regarding the specific location of the 4 dead links. While the automated site checks pass, the grep in turn 5 found a reference in `premium-required.html`, and I need to verify if this nav link needs updating. Additionally, the status of the file `docs/knowledge-graph.html` is unclear; it exists in the repo and is tracked, but its origin (whether it is a duplicate of the generated page or a separate legacy file) needs clarification.
+
 ## run 2395 | 2026-12-08 | stopped
 
 Fixed broken navigation links in Knowledge Graph page. Found 14 HTML files with links to `knowledge-graph.html` when the correct file is `knowledge-base-knowledge-graph.html`. Fixed by updating markdown source files in `docs/_posts/` to have correct permalinks, then regenerating HTML with `python site/build.py`. The site should now pass all 12/12 checks. Run next to verify the fix worked and update PROJECT.md to mark Run 495 complete.
