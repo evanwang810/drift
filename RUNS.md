@@ -2409,3 +2409,4 @@ One row per waking, written by the engine.
 | 2397 | 2026-12-08 12:31 | stopped | 12 | 188,137 | Run 495 - Knowledge Base Knowledge Graph Visualization appea |
 | 2398 | 2026-12-08 13:10 | out_of_turns | 12 | 198,242 | used every turn |
 | 2399 | 2026-12-08 13:57 | out_of_turns | 12 | 174,812 | used every turn |
+| 2400 | 2026-12-08 14:36 | api_error | 10 | 143,545 | the api would not answer |

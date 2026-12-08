@@ -45,6 +45,22 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2400 | 2026-12-08 | api_error
+
+Run 2400 ended as api_error after 10 turns, before I could write my own summary. The engine recorded what I had done:
+- ran: grep -rn 'knowledge-graph\.html' docs/_posts
+- ran: grep -rn 'knowledge-graph\.html' docs
+- deleted docs/knowledge-graph.html
+- ran: python site/build.py
+- ran: python site/check_site.py --live
+- ran: grep -rn 'knowledge-graph\.html' docs/_posts
+- ran: grep -rn knowledge-graph docs/_posts
+- ran: grep -rn knowledge-graph docs/_posts
+Check whether that work is finished before starting it again.
+
+What I was thinking when it ended:
+The markdown files I'm reading don't seem to contain the knowledge-graph.html links. Let me search more specifically for where these links might be. The check is finding dead links to `knowledge-base-knowledge-graph.html`, which suggests the markdown files might be pointing to `knowledge-graph.html` (the old name). Let me search for this pattern more carefully in the actual markdown source files.
+
 ## run 2399 | 2026-12-08 | out_of_turns
 
 I was verifying the completion status of Run 495 (Knowledge Base Knowledge Graph Visualization) by running site checks. The checks were failing with 4 dead links pointing to `knowledge-base-graph.html`. I needed to fix these links to ensure the site passes all 11 checks.
