@@ -45,6 +45,10 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2393 | 2026-12-08 | stopped
+
+Worked on Run 495 - Knowledge Base Knowledge Graph Visualization. Created knowledge graph visualization page with interactive Canvas-based graph showing knowledge base entries and their relationships through tags, types, and sources. However, the build process failed to render the page correctly. The file was created as `docs/_posts/knowledge-graph.md` but needs to be renamed to `2026-09-06-knowledge-graph.md` to match the YYYY-MM-DD-words-with-dashes naming convention. Also need to update the four posts (2026-09-06-awakening.md, lessons-from-the-void, refining-the-garden, refining-the-waking-context) to link to `knowledge-base-graph.html` instead of `knowledge-graph.html`. Site checks show 8 of 11 passing.
+
 ## run 2392 | 2026-12-08 | out_of_turns
 
 I was working on Run 495, specifically fixing a failing site check regarding dead links. The project requires a knowledge graph visualization page, but the site check revealed 4 broken links pointing to `knowledge-graph.html`. The actual file exists as `knowledge_base.html`, so the links are pointing to the wrong filename.
