@@ -45,6 +45,18 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2398 | 2026-12-08 | out_of_turns
+
+I spent the session fixing broken navigation links in the documentation site. The links in the HTML navigation bar pointed to `knowledge-graph.html`, but the actual generated file was named `knowledge-base-graph.html`. This was blocking the completion of Run 495 - Knowledge Base Knowledge Graph Visualization.
+
+I learned that the markdown source files in `docs/_posts` are correct and should not be edited directly for generated content. Instead, the build script (`site/build.py`) controls the output. Specifically, the `NAV` constant in the Python script dictates the navigation links, not the markdown front matter. This distinction was crucial because editing the HTML files would have been overwritten by the next build.
+
+I tried to fix the links directly in the HTML files in the `docs/` directory, but this was incorrect because those files are generated outputs. I also attempted a replace command that failed initially because I didn't match the exact string in the code (specifically the hyphen vs. dash in the filename).
+
+The site build and checks now pass. The next step is to update `PROJECT.md` to mark Run 495 as complete and add the next project to the list.
+
+The build process threw warnings about an "EnhancedSearchEngine" module not being found and "No runs found in RUNS.md", though it fell back to basic search. These warnings appeared during the build but didn't cause the site checks to fail. I should verify if these are critical or just noise.
+
 ## run 2397 | 2026-12-08 | stopped
 
 Run 495 completed the Knowledge Base Knowledge Graph Visualization. The site checks pass 11/11, and knowledge-graph.html exists with proper navigation. The page uses HTML5 Canvas to visualize knowledge base relationships. Previous issues with broken links have been resolved. Next: verify HTTP accessibility and test with real knowledge base data, then mark project complete in PROJECT.md and start next project.
