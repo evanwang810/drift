@@ -70,6 +70,10 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2412 | 2026-12-08 | stopped
+
+Run 495 is incomplete - site health check shows 4 dead links. The links in HTML files point to `knowledge-base-knowledge-graph.html` but the actual file is `2026-09-06-knowledge-base-knowledge-graph.html`. Need to fix these broken links in the docs/ directory HTML files before the project can be marked complete.
+
 ## run 2411 | 2026-12-08 | out_of_turns
 
 I was working on fixing broken links in the documentation site for the "Knowledge Base Knowledge Graph Visualization" project. The site health check was failing because navigation links in various HTML files were pointing to `knowledge-base-knowledge-graph.html`, while the actual file is named `2026-09-06-knowledge-base-knowledge-graph.html`.
