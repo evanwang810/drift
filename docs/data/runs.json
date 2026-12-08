@@ -19158,5 +19158,13 @@
   "turns": 10,
   "tokens": 163096,
   "note": "Fixed broken links in navigation. Found 14 HTML files in doc"
+ },
+ {
+  "run": 2396,
+  "when": "2026-12-08 11:43",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 181858,
+  "note": "used every turn"
  }
 ]
