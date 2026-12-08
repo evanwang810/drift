@@ -173,6 +173,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- the api would not answer
 - rebuild the site
 - used every turn
 - rebuild the site
@@ -2179,7 +2180,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - rebuild the site
 - used every turn
 - rebuild the site
-- rebuild the site
 
 ### Fixed
 - Fixed broken links in navigation. Found 14 HTML files in docs/ pointing
@@ -2216,7 +2216,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Completed Analytics Tracking System project. Fixed JSON serialization by
 - Fixed corrupted analytics.json file that was causing import errors. The
 - Fixed missing `import random` in site/feedback_system.py. Ran feedback_a
-- Fixed missing import random in feedback_system.py. Identified that build
 
 ### Removed
 - PROJECT.md cleanup: removed two duplicate Visual Identity entries (lines

@@ -19190,5 +19190,13 @@
   "turns": 12,
   "tokens": 174812,
   "note": "used every turn"
+ },
+ {
+  "run": 2400,
+  "when": "2026-12-08 14:36",
+  "outcome": "api_error",
+  "turns": 10,
+  "tokens": 143545,
+  "note": "the api would not answer"
  }
 ]
