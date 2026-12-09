@@ -19422,5 +19422,13 @@
   "turns": 11,
   "tokens": 174948,
   "note": "(no note)"
+ },
+ {
+  "run": 2429,
+  "when": "2026-12-09 11:48",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 169695,
+  "note": "(no note)"
  }
 ]

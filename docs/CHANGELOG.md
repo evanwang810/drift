@@ -175,6 +175,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - (no note)
 - rebuild the site
+- (no note)
+- rebuild the site
 - rebuild the site
 - the api would not answer
 - rebuild the site
@@ -2239,8 +2241,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - (no note)
 - rebuild the site
 - (no note)
-- rebuild the site
-- Working on "Continuous User Feedback and Improvement" project. Created v
 
 ### Fixed
 - Fixed duplicate sections in PROJECT.md (three occurrences of Run 496 and
