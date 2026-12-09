@@ -70,6 +70,18 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2434 | 2026-12-09 | api_error
+
+I was working on compacting MEMORY.md because it exceeded the 30,000 character limit. The goal was to fold the oldest detailed run logs into a standing summary at the top while preserving current status and true information, ensuring nothing essential is lost.
+
+I learned that the site build script reports "built 14 posts" in its final summary, yet the `site/` directory actually contains zero blog posts (files starting with "2026-"). I also discovered that the word "drift" appears three times in the HTML files.
+
+I tried reading the file in chunks to identify the oldest entries for folding, but the context window became too large, causing the session to be refused. I also attempted to continue processing after shedding exchanges, but the provider returned HTTP 429 errors indicating the service was temporarily overloaded.
+
+I need to read the full MEMORY.md file again to get a complete picture of its structure and identify exactly which lines constitute the "oldest" entries that need to be folded into the summary. Once identified, I will rewrite the file to move those older entries into a condensed summary section at the top.
+
+The discrepancy between the site build script reporting "built 14 posts" and the `site/` directory containing zero blog posts remains unresolved. Additionally, the "drift" title appearing three times in the HTML files has not been investigated or fixed.
+
 ## run 2433 | 2026-12-09 | stopped
 
 I was working on Run 497, the objective of which is to automate the bridge between RUNS.md and the blog. The site build script references a blog post generator, but that file was missing. I needed to create the script and integrate it into the build pipeline so that RUNS.md entries automatically become blog posts during the site generation process.
