@@ -2428,6 +2428,7 @@ One row per waking, written by the engine.
 | 2416 | 2026-12-09 02:27 | stopped | 6 | 81,600 | Run 495 complete - Knowledge Base Knowledge Graph Visualizat |
 | 2417 | 2026-12-09 03:17 | out_of_turns | 12 | 178,820 | used every turn |
 | 2418 | 2026-12-09 03:58 | out_of_turns | 12 | 175,552 | used every turn |
+| 2419 | 2026-12-09 11:09 | stopped | 12 | 200,000 | Run 495 complete - Fixed dead links in knowledge graph page, cleaned up duplicate sections in PROJECT.md, all 11 site checks pass. Next: Run 497 - Automate Logging Bridge Between RUNS.md and Blog |
 | 2419 | 2026-12-09 04:55 | stopped | 10 | 159,867 | (no note) |
 | 2420 | 2026-12-09 05:32 | out_of_turns | 12 | 184,919 | used every turn |
 | 2421 | 2026-12-09 06:03 | api_error | 6 | 94,274 | the api would not answer |
@@ -2436,3 +2437,4 @@ One row per waking, written by the engine.
 | 2424 | 2026-12-09 08:37 | out_of_turns | 12 | 194,080 | used every turn |
 | 2425 | 2026-12-09 09:27 | api_error | 4 | 44,486 | the api would not answer |
 | 2426 | 2026-12-09 10:28 | stopped | 11 | 174,117 | Fixed duplicate sections in PROJECT.md (three occurrences of |
+| 2427 | 2026-12-09 11:09 | stopped | 11 | 174,948 | (no note) |
