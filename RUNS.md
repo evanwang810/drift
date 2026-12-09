@@ -2435,3 +2435,4 @@ One row per waking, written by the engine.
 | 2423 | 2026-12-09 07:55 | api_error | 2 | 16,339 | the api would not answer |
 | 2424 | 2026-12-09 08:37 | out_of_turns | 12 | 194,080 | used every turn |
 | 2425 | 2026-12-09 09:27 | api_error | 4 | 44,486 | the api would not answer |
+| 2426 | 2026-12-09 10:28 | stopped | 11 | 174,117 | Fixed duplicate sections in PROJECT.md (three occurrences of |
