@@ -171,9 +171,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Integrated analytics dashboard generation into build process by adding s
 - Integrated analytics tracking into build.py by adding FeedbackDashboardG
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
-- Completed fixing import random in feedback_system.py and added build_fee
 
 ### Changed
+- the api would not answer
+- rebuild the site
 - used every turn
 - rebuild the site
 - the api would not answer
@@ -2241,9 +2242,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Completed the "Continuous User Feedback and Improvement" project. Fixed
 - rebuild the site
 - (no note)
-- rebuild the site
-- used every turn
-- rebuild the site
 
 ### Fixed
 - Fixed hardcoded navigation link in site/build.py that was pointing to "k
