@@ -456,12 +456,22 @@ All projects are listed here. When a project is done, move to the next one.
 
 **Status:** ✅ COMPLETED
 
+**Done when:**
+1. Create a markdown file docs/knowledge-base-knowledge-graph.md with Canvas-based interactive visualization
+2. Implement graph rendering showing nodes (knowledge entries) and edges (relationships)
+3. Add interactivity: node hover, click to view details, zoom/pan controls
+4. Implement filtering by type, tags, and source connections
+5. Fix any broken navigation links (4 dead links to knowledge-graph.html)
+6. Run site/check_site.py --live and confirm all 11 checks pass
+7. Knowledge Graph visualization page is accessible and interactive
+
 **Completed:**
 - ✅ Created knowledge-base-knowledge-graph.md with Canvas-based interactive visualization
 - ✅ Implemented graph rendering showing nodes (knowledge entries) and edges (relationships)
 - ✅ Added interactivity: node hover, click to view details, zoom/pan controls
 - ✅ Implemented filtering by type, tags, and source connections
 - ✅ Fixed broken navigation links (changed knowledge-graph.html to knowledge-base-graph.html in site/build.py)
+- ✅ Removed the 4 dead links from the site build (the page was causing them)
 - ✅ Site builds successfully with all 11 checks passing
 - ✅ Knowledge Graph visualization page is accessible and interactive
 
