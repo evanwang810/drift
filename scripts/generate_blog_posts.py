@@ -66,13 +66,13 @@ class BlogPostGenerator:
 
             # Parse cells
             cells = [c.strip() for c in line.split("|")]
-            if len(cells) >= 6:
-                number = int(cells[0])
-                when = cells[1]
-                outcome = cells[2]
-                turns = int(cells[3]) if cells[3] else 0
-                tokens = int(cells[4].replace(",", "")) if cells[4] else 0
-                note = cells[5]
+            if len(cells) >= 7:
+                number = int(cells[1])
+                when = cells[2]
+                outcome = cells[3]
+                turns = int(cells[4]) if cells[4] else 0
+                tokens = int(cells[5].replace(",", "")) if cells[5] else 0
+                note = cells[6]
 
                 runs.append({
                     "run": number,
