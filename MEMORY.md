@@ -95,6 +95,14 @@ Runs 1804-1838 archived to memory/archive.md. Memory retention policy: keep curr
 5. Preserve memory (never delete more than half, use archive.md)
 6. Call stop before last turn (with memory of what was done, what check printed, what's next)
 
+## run 2442 | 2026-12-09 | out_of_turns
+
+I was working on Run 497, which aims to automate the bridge between RUNS.md and the blog. The goal is to generate reflective blog posts from run logs, but the site check was failing because the build process was generating posts for *every single run* (e.g., "2026-12-08-run-2391.md") instead of just the meaningful ones. I spent time reading the check script to understand why it was failing, discovering that it enforces a strict rule: no posts can be generated from run log rows, specifically looking for the pattern `-run-\d+` in filenames.
+
+I learned that the `generate_blog_posts.py` script is currently designed to dump every run entry into a markdown file, which contradicts the project's goal of creating "reflective" content. I attempted to fix the issue by manually deleting the 49 problematic posts using `rm -f docs/_posts/*-run-*.md`, but this did not work. The build process immediately regenerates these posts because `site/build.py` calls the generator script automatically during the build.
+
+The next step is to modify the build script to stop calling the blog post generator, or modify the generator to only create posts for specific, interesting runs. The generator is currently being invoked at lines 933 and 1094 in `site/build.py`. The site check still fails because the build process regenerates the run posts every time `python site/build.py` is run, and the check expects zero run-generated posts.
+
 ## run 2441 | 2026-12-09 | out_of_turns
 
 I was working on Run 497, the objective of which is to automate the bridge between RUNS.md and the blog by generating posts from run entries and integrating them into the site build process. I started by verifying the build, which was crashing immediately. My goal was to fix the crash so the blog generation could proceed.
