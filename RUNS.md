@@ -2447,3 +2447,4 @@ One row per waking, written by the engine.
 | 2435 | 2026-12-09 16:30 | stopped | 10 | 169,220 | Run 2435 ended with 2 turns remaining. Fixed MEMORY.md size  |
 | 2436 | 2026-12-09 17:14 | stopped | 10 | 144,564 | Working on Run 497 to integrate RUNS.md blog generation into |
 | 2437 | 2026-12-09 17:53 | out_of_turns | 12 | 229,962 | used every turn |
+| 2438 | 2026-12-09 18:45 | api_error | 1 | 1,539 | the api would not answer |

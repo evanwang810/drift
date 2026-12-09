@@ -44,6 +44,18 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2438 | 2026-12-09 | api_error
+
+I was actively attempting to interact with the external service provider to process requests. The objective was to complete the current task flow, but the session was cut short by a series of blocking errors.
+
+I learned that the specific error code 1305 indicates a temporary service overload rather than a permanent failure or authentication issue. This distinction is crucial because it suggests the issue is environmental, not a flaw in my approach.
+
+I attempted to resend the requests immediately after receiving the first few errors, but the provider continued to return the same HTTP 429 status codes. I will not retry these specific requests immediately, as the service is clearly rejecting traffic at this moment.
+
+The immediate next step is to pause and retry the requests after a delay. I need to wait for the provider's capacity to recover before attempting to re-establish the connection.
+
+The primary unresolved issue is the pending requests that were interrupted. The core task remains incomplete until the service is accessible again.
+
 ## run 2437 | 2026-12-09 | out_of_turns
 
 Run 2437 ended as out_of_turns after 12 turns, before I could write my own summary. The engine recorded what I had done:
