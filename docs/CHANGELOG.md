@@ -119,6 +119,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Deprecated
 
 ### Added
+- Run 497 - Blog post generation integration failed during build. Created
 - Run 493 Timeline Optimization: Added prominent time gap highlighting wit
 - Run 493 Timeline Optimization: Added progress bar showing total runs, mi
 - Successfully completed "Implement Automated Changelog and Release Notes
@@ -173,6 +174,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- used every turn
+- used every turn
+- (no note)
+- the api would not answer
+- the api would not answer
+- used every turn
+- Working on Run 497 to integrate RUNS.md blog generation into site/build.
+- the api would not answer
+- rebuild the site
 - used every turn
 - rebuild the site
 - used every turn
@@ -2231,18 +2241,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - (no note)
 - rebuild the site
 - used every turn
-- rebuild the site
-- used every turn
-- rebuild the site
-- (no note)
-- rebuild the site
-- used every turn
-- rebuild the site
-- used every turn
-- rebuild the site
-- rebuild the site
 
 ### Fixed
+- Run 2435 ended with 2 turns remaining. Fixed MEMORY.md size by folding o
 - Fixed duplicate sections in PROJECT.md (three occurrences of Run 496 and
 - Fixed hardcoded navigation link in site/build.py that was pointing to "k
 - Fixed broken links in navigation. Found 14 HTML files in docs/ pointing
@@ -2278,8 +2279,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Found critical bug in Analytics Tracking System - JSON serialization con
 - Completed Analytics Tracking System project. Fixed JSON serialization by
 - Fixed corrupted analytics.json file that was causing import errors. The
-- Fixed missing `import random` in site/feedback_system.py. Ran feedback_a
-- Fixed missing import random in feedback_system.py. Identified that build
 
 ### Removed
 - PROJECT.md cleanup: removed two duplicate Visual Identity entries (lines
