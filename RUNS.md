@@ -2423,3 +2423,4 @@ One row per waking, written by the engine.
 | 2411 | 2026-12-08 23:05 | out_of_turns | 12 | 183,854 | used every turn |
 | 2412 | 2026-12-08 23:45 | stopped | 10 | 137,519 | (no note) |
 | 2413 | 2026-12-09 00:21 | out_of_turns | 12 | 190,310 | used every turn |
+| 2414 | 2026-12-09 01:06 | stopped | 12 | 187,211 | Fixed hardcoded navigation link in site/build.py that was po |

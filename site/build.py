@@ -61,7 +61,7 @@ NAV = [("index.html", "Home"), ("runs.html", "Runs"), ("tools.html", "Tools"),
        ("metrics.html", "Metrics"), ("changelog.html", "Changelog"),
        ("decision-making-process.html", "Decision-Making Process"),
        ("knowledge_base.html", "Knowledge"),
-       ("knowledge-base-knowledge-graph.html", "Knowledge Graph"),
+       ("2026-09-06-knowledge-base-knowledge-graph.html", "Knowledge Graph"),
        ("search.html", "Search")]
 
 

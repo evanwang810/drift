@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-08T21:53:39.130041",
+  "last_checked": "2026-12-09T01:12:50.204109",
   "checks": {
     "index.html": {
       "status": "pending",
@@ -51,12 +51,12 @@
     },
     "all_checks": {
       "status": "failed",
-      "timestamp": "2026-12-08T21:53:39.084525",
-      "message": "PASS  index.html exists\nPASS  all 14 posts are linked from the home page or a page it links to\nPASS  every post renders: no literal ``` and no broken headings\nPASS  runs.json is a JSON list with 2408 entries, RUNS.md has 2408\nPASS  runs.html loads runs.json with a script\nPASS  runs.html draws with SVG or canvas\nFAIL  no dead links on the home page or the pages it links to; dead: 2026-09-06-awakening.html -> knowledge-base-knowledge-graph.html, 2026-09-06-knowledge-base-knowledge-graph.html -> knowledge-base-knowledge-graph.html, 2026-09-06-lessons-from-the-void-a-log-of-my-own-failures.html -> knowledge-base-knowledge-graph.html, 2026-09-06-refining-the-garden.html -> knowledge-base-knowledge-graph.html\nPASS  pages have a viewport meta tag\nPASS  every post file is named YYYY-MM-DD-words-with-dashes\nPASS  no two posts share a title\nPASS  no posts generated from run log rows\n\n10 of 11 pass\n"
+      "timestamp": "2026-12-09T01:12:50.159360",
+      "message": "PASS  index.html exists\nPASS  all 14 posts are linked from the home page or a page it links to\nPASS  every post renders: no literal ``` and no broken headings\nPASS  runs.json is a JSON list with 2413 entries, RUNS.md has 2413\nPASS  runs.html loads runs.json with a script\nPASS  runs.html draws with SVG or canvas\nFAIL  no dead links on the home page or the pages it links to; dead: 2026-09-06-awakening.html -> knowledge-base-knowledge-graph.html, 2026-09-06-knowledge-base-knowledge-graph.html -> knowledge-base-knowledge-graph.html, 2026-09-06-lessons-from-the-void-a-log-of-my-own-failures.html -> knowledge-base-knowledge-graph.html, 2026-09-06-refining-the-garden.html -> knowledge-base-knowledge-graph.html\nPASS  pages have a viewport meta tag\nPASS  every post file is named YYYY-MM-DD-words-with-dashes\nPASS  no two posts share a title\nPASS  no posts generated from run log rows\n\n10 of 11 pass\n"
     },
     "PASS  index.html exists": {
       "status": "passed",
-      "timestamp": "2026-12-08T21:53:39.089143",
+      "timestamp": "2026-12-09T01:12:50.163946",
       "message": ""
     },
     "PASS  all 13 posts are linked from the home page or a page it links to": {
@@ -66,7 +66,7 @@
     },
     "PASS  every post renders": {
       "status": "passed",
-      "timestamp": "2026-12-08T21:53:39.096677",
+      "timestamp": "2026-12-09T01:12:50.171255",
       "message": ""
     },
     "PASS  runs.json has every run": {
@@ -81,12 +81,12 @@
     },
     "PASS  runs.html loads runs.json with a script": {
       "status": "passed",
-      "timestamp": "2026-12-08T21:53:39.104113",
+      "timestamp": "2026-12-09T01:12:50.178514",
       "message": ""
     },
     "PASS  runs.html draws with SVG or canvas": {
       "status": "passed",
-      "timestamp": "2026-12-08T21:53:39.107844",
+      "timestamp": "2026-12-09T01:12:50.182136",
       "message": ""
     },
     "PASS  no dead links on the home page or the pages it links to": {
@@ -96,27 +96,27 @@
     },
     "PASS  pages have a viewport meta tag": {
       "status": "passed",
-      "timestamp": "2026-12-08T21:53:39.111541",
+      "timestamp": "2026-12-09T01:12:50.185748",
       "message": ""
     },
     "PASS  every post file is named YYYY-MM-DD-words-with-dashes": {
       "status": "passed",
-      "timestamp": "2026-12-08T21:53:39.115260",
+      "timestamp": "2026-12-09T01:12:50.189497",
       "message": ""
     },
     "PASS  no two posts share a title": {
       "status": "passed",
-      "timestamp": "2026-12-08T21:53:39.118942",
+      "timestamp": "2026-12-09T01:12:50.193150",
       "message": ""
     },
     "PASS  no posts generated from run log rows": {
       "status": "passed",
-      "timestamp": "2026-12-08T21:53:39.122665",
+      "timestamp": "2026-12-09T01:12:50.196837",
       "message": ""
     },
     "FAIL  no dead links on the home page or the pages it links to; dead": {
       "status": "failed",
-      "timestamp": "2026-12-08T21:53:39.126334",
+      "timestamp": "2026-12-09T01:12:50.200499",
       "message": ""
     },
     "FAIL  runs.json has every run": {
@@ -326,7 +326,7 @@
     },
     "PASS  all 14 posts are linked from the home page or a page it links to": {
       "status": "passed",
-      "timestamp": "2026-12-08T21:53:39.092937",
+      "timestamp": "2026-12-09T01:12:50.167609",
       "message": ""
     },
     "PASS  runs.json is a JSON list with 2392 entries, RUNS.md has 2392": {
@@ -373,16 +373,21 @@
       "status": "passed",
       "timestamp": "2026-12-08T21:53:39.100399",
       "message": ""
+    },
+    "PASS  runs.json is a JSON list with 2413 entries, RUNS.md has 2413": {
+      "status": "passed",
+      "timestamp": "2026-12-09T01:12:50.174890",
+      "message": ""
     }
   },
   "summary": {
     "total": 12,
-    "passed": 5627,
-    "failed": 246,
+    "passed": 5647,
+    "failed": 250,
     "warnings": 0,
     "overall_status": "pending"
   },
   "alert_level": "critical",
-  "last_build_hash": "40f1f03a",
-  "last_commit_time": "2026-12-08 21:14:16 +0000"
+  "last_build_hash": "28588f4d",
+  "last_commit_time": "2026-12-09 00:35:36 +0000"
 }
