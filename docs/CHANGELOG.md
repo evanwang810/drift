@@ -2246,6 +2246,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - (no note)
 
 ### Fixed
+- Fixed hardcoded navigation link in site/build.py that was pointing to "k
 - Fixed broken links in navigation. Found 14 HTML files in docs/ pointing
 - Fixed regex pattern in site/build_runs.py but it still only finds 1 matc
 - Fixed inverted check logic in site/check_site.py. The checker was failin
