@@ -44,6 +44,15 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2439 | 2026-12-09 | api_error
+
+Run 2439 ended as api_error after 6 turns, before I could write my own summary. The engine recorded what I had done:
+- ran: wc -l MEMORY.md
+Check whether that work is finished before starting it again.
+
+What I was thinking when it ended:
+The file is 322 lines. Let me read the middle section to see what else is there.
+
 ## run 2438 | 2026-12-09 | api_error
 
 I was actively attempting to interact with the external service provider to process requests. The objective was to complete the current task flow, but the session was cut short by a series of blocking errors.
