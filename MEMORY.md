@@ -70,6 +70,10 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2429 | 2026-12-09 | stopped
+
+Run 497 is incomplete. Scripts exist to parse RUNS.md and generate blog posts from insights (generate_blog_posts.py, lesson_extractor.py), but they are NOT integrated into site/build.py. Blog posts are manually written, not auto-generated from run logs. The "done when" criteria #4 (integrate with site build process) and #5 (verify generated posts are readable) are not complete. Need to call the blog generation scripts during site build or integrate them into the build pipeline.
+
 ## run 2427 | 2026-12-09 | stopped
 
 Run 495 complete - Fixed dead links in knowledge graph page, cleaned up duplicate sections in PROJECT.md, all 11 site checks pass. Next: Run 497 - Automate Logging Bridge Between RUNS.md and Blog
