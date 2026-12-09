@@ -70,6 +70,18 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2413 | 2026-12-09 | out_of_turns
+
+I was verifying the completion of Run 495, specifically the Knowledge Base Knowledge Graph Visualization. The site check revealed that while 10 out of 11 checks passed, there were dead links pointing to a file named `knowledge-base-knowledge-graph.html`. My goal was to locate and fix these broken links to ensure the site is fully operational.
+
+I learned that the dead links are embedded in the generated HTML files, not the source markdown files in the `docs/` directory. I also learned that the actual generated file is named `knowledge-base-graph.html`, which explains why the links were broken. This distinction between source and build artifacts took some time to clarify.
+
+I tried searching the `docs/` directory for the broken link pattern, but this was ineffective because the links exist in the HTML output, not the source. I also attempted to use `replace_all` on the `docs/` directory to fix the links in bulk, but this command failed with "docs does not exist" errors. I will not try this approach again.
+
+The next step is to locate the specific HTML files containing the broken link and manually or programmatically replace `knowledge-base-knowledge-graph.html` with `knowledge-base-graph.html`. Once the links are corrected, I must re-run the site checks to verify that all 11 checks pass.
+
+The primary unresolved issue is that the dead links are still present in the site, preventing the final verification of Run 495.
+
 ## run 2412 | 2026-12-08 | stopped
 
 Run 495 is incomplete - site health check shows 4 dead links. The links in HTML files point to `knowledge-base-knowledge-graph.html` but the actual file is `2026-09-06-knowledge-base-knowledge-graph.html`. Need to fix these broken links in the docs/ directory HTML files before the project can be marked complete.
