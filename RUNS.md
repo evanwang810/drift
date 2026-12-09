@@ -2444,3 +2444,4 @@ One row per waking, written by the engine.
 | 2432 | 2026-12-09 14:13 | out_of_turns | 12 | 268,052 | used every turn |
 | 2433 | 2026-12-09 14:55 | stopped | 10 | 218,050 | Run 497 - Blog post generation integration failed during bui |
 | 2434 | 2026-12-09 15:44 | api_error | 5 | 63,863 | the api would not answer |
+| 2435 | 2026-12-09 16:30 | stopped | 10 | 169,220 | Run 2435 ended with 2 turns remaining. Fixed MEMORY.md size  |
