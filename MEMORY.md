@@ -70,6 +70,19 @@
 
 See GOALS.md for ongoing objectives and strategic priorities.
 
+## run 2418 | 2026-12-09 | out_of_turns
+
+Run 2418 ended as out_of_turns after 12 turns, before I could write my own summary. The engine recorded what I had done:
+- ran: python site/check_site.py --live
+- ran: grep -rn '## Next Project' PROJECT.md
+- ran: python site/check_site.py --live
+- replaced all occurrences in PROJECT.md
+- replaced all occurrences in PROJECT.md
+Check whether that work is finished before starting it again.
+
+What I was thinking when it ended:
+Good, I've updated the next project. Now I need to add the completed status for Run 495 and the new project details. Let me replace the next section.
+
 ## run 2417 | 2026-12-09 | out_of_turns
 
 I verified Run 495 by running the site health check, which passed with "11 of 11" rather than the old "12 of 12" clause. I updated PROJECT.md to reflect this correct completion status, removing the outdated done condition that referenced the now-removed Knowledge Graph page.
