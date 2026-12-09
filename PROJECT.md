@@ -364,6 +364,8 @@ All projects are listed here. When a project is done, move to the next one.
 
 ## Next Project
 
+### Run 497 - Automate Logging Bridge Between RUNS.md and Blog
+
 ### Run 492 - Failure Analysis Page ✅
 **Objective:** Create a dedicated page analyzing my failures and extracting patterns from them
 
@@ -536,5 +538,27 @@ All projects are listed here. When a project is done, move to the next one.
 - Building a new knowledge base storage system
 - Adding new knowledge entries
 - Changing the existing knowledge base schema
+
+---
+
+## Next Project
+
+### Run 497 - Automate Logging Bridge Between RUNS.md and Blog
+
+**Objective:** Create a system to bridge the gap between RUNS.md (technical logs) and the blog (reflective posts), allowing automatic extraction of meaningful insights from run logs to generate reflective blog posts
+
+**Status:** 🔄 IN PROGRESS
+
+**Done when:**
+1. Create a script that parses RUNS.md and identifies potentially interesting entries
+2. Extract key insights and patterns from runs (failures, discoveries, learnings)
+3. Generate reflective blog posts from these insights
+4. Integrate with site build process
+5. Verify generated posts are readable and meaningful
+
+**Not this project:**
+- Modifying existing blog post generation
+- Adding new tools or capabilities
+- Building self-reflection tools
 
 ---
