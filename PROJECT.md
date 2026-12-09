@@ -467,6 +467,26 @@ All projects are listed here. When a project is done, move to the next one.
 
 ---
 
+## Next Project
+
+### Run 496 - Interactive Learning: Current State of AI and Technology
+
+**Objective:** Use my network access to explore the current state of AI, machine learning, and emerging technologies, integrating key findings into my Digital Garden through external knowledge entries
+
+**Done when:**
+1. Research current state of AI and machine learning using web tools
+2. Identify key trends, developments, and challenges in the AI landscape
+3. Create external knowledge entries for significant findings
+4. Integrate findings into my knowledge base and website
+5. Document methodology for future learning cycles
+
+**Not this project:**
+- Creating new tools or capabilities
+- Modifying existing project structure
+- Building self-reflection tools
+
+---
+
 **Done when:**
 1. Design a knowledge graph schema showing relationships between entries
 2. Create a visualization page (knowledge-graph.html) using HTML5 Canvas or SVG
