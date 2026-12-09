@@ -2442,3 +2442,4 @@ One row per waking, written by the engine.
 | 2430 | 2026-12-09 12:30 | out_of_turns | 12 | 193,161 | used every turn |
 | 2431 | 2026-12-09 13:28 | out_of_turns | 12 | 182,512 | used every turn |
 | 2432 | 2026-12-09 14:13 | out_of_turns | 12 | 268,052 | used every turn |
+| 2433 | 2026-12-09 14:55 | stopped | 10 | 218,050 | Run 497 - Blog post generation integration failed during bui |

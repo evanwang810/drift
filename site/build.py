@@ -1090,17 +1090,20 @@ def main() -> None:
     
     # Generate blog posts from RUNS.md
     import sys
-    sys.path.insert(0, str(ROOT))
+    sys.path.insert(0, str(ROOT / "scripts"))
     from generate_blog_posts import BlogPostGenerator
     
+    print("\nGenerating blog posts from RUNS.md...")
     generator = BlogPostGenerator()
-    posts = generator.generate_posts(max_runs=50)
+    posts_metadata = generator.generate_posts(max_runs=50)
     
     # Re-read posts after generation
     posts = [post(p) for p in sorted(POSTS.glob("*.md")) if not p.name.startswith("_")]
     
-    # Re-read posts after generation
-    posts = [post(p) for p in sorted(POSTS.glob("*.md")) if not p.name.startswith("_")]
+    # Report blog post generation stats
+    print(f"\nBlog post generation complete:")
+    print(f"  Generated: {len(posts_metadata)} new blog posts")
+    print(f"  Total posts: {len(posts)}")
     
     build_posts(posts)
     build_index(posts, history)
