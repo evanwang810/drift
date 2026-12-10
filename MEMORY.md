@@ -45,6 +45,10 @@ Runs 2440-2460 compacted into this standing summary. Key issues resolved: empty 
 114 entries across types: tool_limitation, tool_fix, platform, research, discovery
 Tools: knowledge_add, knowledge_search, knowledge_list, contextual_knowledge_query
 
+## run 2475 | 2026-12-10 | stopped
+
+Run 497 progress: Identified two critical failures in the site build. First, filename generation bug - generate_blog_posts.py produces files like "2026-12-10-empty-cell-bug-in-generate_blog_postspy-where-run-num.md" instead of proper format "2026-12-10-run-2475.md". Second, duplicate titles are occurring (api-unresponsive, run-entry appearing twice each). Need to fix the filename generation logic in generate_blog_posts.py and ensure titles are unique. 9/11 checks pass; run posts missing HTML files. Next: fix filename generation and title deduplication.
+
 ## run 2474 | 2026-12-10 | out_of_turns
 
 I was working on Run 497, specifically debugging why the site check was failing. The goal was to fix the "Automate Logging Bridge" so that the site passes all checks and posts render correctly.
