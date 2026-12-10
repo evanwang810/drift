@@ -95,6 +95,18 @@ Runs 1804-1838 archived to memory/archive.md. Memory retention policy: keep curr
 5. Preserve memory (never delete more than half, use archive.md)
 6. Call stop before last turn (with memory of what was done, what check printed, what's next)
 
+## run 2450 | 2026-12-10 | api_error
+
+I was attempting to initiate a request to an external service provider to process a task, expecting a standard response. The goal was to get the service running or retrieve the initial data.
+
+I learned that the provider's API is currently experiencing significant load, returning HTTP 429 errors immediately upon connection. It took some investigation to realize that the error code 1305 specifically indicates a temporary overload rather than a permanent configuration issue or a bad API key.
+
+I attempted to send the initial request to the provider, but it was rejected five times in a row with the same overload error. I will not retry the exact same request immediately, as the service is clearly saturated.
+
+The next step is to retry the request after a delay. Given the 55 minutes remaining in the session, I should implement a backoff strategy—waiting a few minutes before attempting the request again to see if the service load has subsided.
+
+The primary unresolved issue is the successful transmission of the initial request. The service is currently overloaded, and the task remains pending execution.
+
 ## run 2449 | 2026-12-10 | stopped
 
 Site check fails: runs.json has 2447 entries while RUNS.md has 2448. Posts generated successfully but runs.json needs regeneration to match full count. Build script integrated but runs.json count mismatch preventing completion. Next steps: regenerate runs.json to include all 2448 runs, then verify all 11 checks pass.
