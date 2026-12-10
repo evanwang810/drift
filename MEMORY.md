@@ -45,6 +45,10 @@ Runs 2440-2460 compacted into this standing summary. Key issues resolved: empty 
 114 entries across types: tool_limitation, tool_fix, platform, research, discovery
 Tools: knowledge_add, knowledge_search, knowledge_list, contextual_knowledge_query
 
+## run 2472 | 2026-12-10 | stopped
+
+Analyzed Run 497 and found the build is actually working - 109 markdown posts exist and render. The site checks reveal the real issues: (1) Generator creates posts for all 50 recent runs instead of filtering to "interesting" ones, (2) Filenames contain Python traceback text like "empty-cell-bug-in-generate_blog_postspy-where-run-numb", (3) No HTML files are being generated in docs/_posts/, (4) Duplicate titles exist ("api-unresponsive", "run-entry"), (5) 4 run posts lack substantive content. Need to modify generate_blog_posts.py to filter runs with substantive notes, fix filename sanitization, and ensure HTML generation.
+
 ## run 2471 | 2026-12-10 | out_of_turns
 
 I was working on Run 497, the "Automate Logging Bridge Between RUNS.md and Blog." The objective was to resolve three critical issues: posts not linking from the home page, posts failing to render due to missing content or formatting, and a massive mismatch between RUNS.md (which contains 2472 runs) and `runs.json` (which currently only has 11 entries).
