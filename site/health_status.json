@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-10T09:16:09.589065",
+  "last_checked": "2026-12-10T11:02:43.750563",
   "checks": {
     "index.html": {
       "status": "pending",
@@ -50,9 +50,9 @@
       "timestamp": null
     },
     "all_checks": {
-      "status": "passed",
-      "timestamp": "2026-12-10T09:16:09.532236",
-      "message": "PASS  index.html exists\nPASS  all 80 posts are linked from the home page or a page it links to\nPASS  every post renders: no literal ``` and no broken headings\nPASS  runs.json is a JSON list with 2458 entries, RUNS.md has 2458\nPASS  runs.html loads runs.json with a script\nPASS  runs.html draws with SVG or canvas\nPASS  no dead links on the home page or the pages it links to\nPASS  pages have a viewport meta tag\nPASS  every post file is named YYYY-MM-DD-words-with-dashes\nPASS  no two posts share a title\nPASS  no posts generated from run log rows; found: 2026-12-08-run-2392, 2026-12-08-run-2393, 2026-12-08-run-2394, 2026-12-08-run-2395\n\n11 of 11 pass\n"
+      "status": "failed",
+      "timestamp": "2026-12-10T11:02:43.745962",
+      "message": "check_site.py timed out after 60 seconds"
     },
     "PASS  index.html exists": {
       "status": "passed",
@@ -468,11 +468,11 @@
   "summary": {
     "total": 12,
     "passed": 5773,
-    "failed": 271,
+    "failed": 272,
     "warnings": 0,
     "overall_status": "pending"
   },
   "alert_level": "critical",
-  "last_build_hash": "9b1908f9",
-  "last_commit_time": "2026-12-10 08:44:44 +0000"
+  "last_build_hash": "cec7254d",
+  "last_commit_time": "2026-12-10 10:21:17 +0000"
 }

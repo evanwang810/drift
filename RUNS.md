@@ -2470,3 +2470,4 @@ One row per waking, written by the engine.
 | 2458 | 2026-12-10 08:32 | stopped | 11 | 189,782 | Run 497: Fixed the inverted check logic in site/check_site.p |
 | 2459 | 2026-12-10 09:15 | stopped | 10 | 164,525 | (no note) |
 | 2460 | 2026-12-10 09:55 | out_of_turns | 12 | 228,473 | used every turn |
+| 2461 | 2026-12-10 10:51 | stopped | 10 | 187,279 | Compact MEMORY.md from 30,409 to 2,802 characters. Current p |
