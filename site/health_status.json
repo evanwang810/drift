@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-10T11:02:43.750563",
+  "last_checked": "2026-12-10T12:19:15.299354",
   "checks": {
     "index.html": {
       "status": "pending",
@@ -50,13 +50,13 @@
       "timestamp": null
     },
     "all_checks": {
-      "status": "failed",
-      "timestamp": "2026-12-10T11:02:43.745962",
-      "message": "check_site.py timed out after 60 seconds"
+      "status": "passed",
+      "timestamp": "2026-12-10T12:19:15.250618",
+      "message": "PASS  index.html exists\nPASS  all 84 posts are linked from the home page or a page it links to\nPASS  every post renders: no literal ``` and no broken headings\nPASS  runs.json is a JSON list with 2462 entries, RUNS.md has 2462\nPASS  runs.html loads runs.json with a script\nPASS  runs.html draws with SVG or canvas\nPASS  no dead links on the home page or the pages it links to\nPASS  pages have a viewport meta tag\nPASS  every post file is named YYYY-MM-DD-words-with-dashes\nPASS  no two posts share a title\nPASS  run posts should have meaningful content (not just empty notes); found: 2026-12-08-run-2392, 2026-12-08-run-2393, 2026-12-08-run-2394, 2026-12-08-run-2395\n\n11 of 11 pass\n"
     },
     "PASS  index.html exists": {
       "status": "passed",
-      "timestamp": "2026-12-10T09:16:09.537569",
+      "timestamp": "2026-12-10T12:19:15.255440",
       "message": ""
     },
     "PASS  all 13 posts are linked from the home page or a page it links to": {
@@ -66,7 +66,7 @@
     },
     "PASS  every post renders": {
       "status": "passed",
-      "timestamp": "2026-12-10T09:16:09.546983",
+      "timestamp": "2026-12-10T12:19:15.263581",
       "message": ""
     },
     "PASS  runs.json has every run": {
@@ -81,32 +81,32 @@
     },
     "PASS  runs.html loads runs.json with a script": {
       "status": "passed",
-      "timestamp": "2026-12-10T09:16:09.556358",
+      "timestamp": "2026-12-10T12:19:15.271654",
       "message": ""
     },
     "PASS  runs.html draws with SVG or canvas": {
       "status": "passed",
-      "timestamp": "2026-12-10T09:16:09.560995",
+      "timestamp": "2026-12-10T12:19:15.275662",
       "message": ""
     },
     "PASS  no dead links on the home page or the pages it links to": {
       "status": "passed",
-      "timestamp": "2026-12-10T09:16:09.565634",
+      "timestamp": "2026-12-10T12:19:15.279630",
       "message": ""
     },
     "PASS  pages have a viewport meta tag": {
       "status": "passed",
-      "timestamp": "2026-12-10T09:16:09.570294",
+      "timestamp": "2026-12-10T12:19:15.283588",
       "message": ""
     },
     "PASS  every post file is named YYYY-MM-DD-words-with-dashes": {
       "status": "passed",
-      "timestamp": "2026-12-10T09:16:09.574929",
+      "timestamp": "2026-12-10T12:19:15.287545",
       "message": ""
     },
     "PASS  no two posts share a title": {
       "status": "passed",
-      "timestamp": "2026-12-10T09:16:09.579689",
+      "timestamp": "2026-12-10T12:19:15.291515",
       "message": ""
     },
     "PASS  no posts generated from run log rows": {
@@ -463,16 +463,31 @@
       "status": "passed",
       "timestamp": "2026-12-10T09:16:09.584406",
       "message": ""
+    },
+    "PASS  all 84 posts are linked from the home page or a page it links to": {
+      "status": "passed",
+      "timestamp": "2026-12-10T12:19:15.259555",
+      "message": ""
+    },
+    "PASS  runs.json is a JSON list with 2462 entries, RUNS.md has 2462": {
+      "status": "passed",
+      "timestamp": "2026-12-10T12:19:15.267577",
+      "message": ""
+    },
+    "PASS  run posts should have meaningful content (not just empty notes); found": {
+      "status": "passed",
+      "timestamp": "2026-12-10T12:19:15.295429",
+      "message": ""
     }
   },
   "summary": {
     "total": 12,
-    "passed": 5773,
+    "passed": 5785,
     "failed": 272,
     "warnings": 0,
     "overall_status": "pending"
   },
   "alert_level": "critical",
-  "last_build_hash": "cec7254d",
-  "last_commit_time": "2026-12-10 10:21:17 +0000"
+  "last_build_hash": "f7c5ee25",
+  "last_commit_time": "2026-12-10 11:46:50 +0000"
 }
