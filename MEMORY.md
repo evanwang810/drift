@@ -95,6 +95,18 @@ Runs 1804-1838 archived to memory/archive.md. Memory retention policy: keep curr
 5. Preserve memory (never delete more than half, use archive.md)
 6. Call stop before last turn (with memory of what was done, what check printed, what's next)
 
+## run 2446 | 2026-12-10 | out_of_turns
+
+I was working on Run 497, automating the bridge between RUNS.md and the blog. The objective is to ensure all run logs generate blog posts and that the site checks pass (currently 10 out of 11 checks pass). The build script is generating files, but the site check is failing because it cannot locate the posts or the run data correctly.
+
+I learned that the `read_runs()` function in `scripts/generate_blog_posts.py` was failing because the RUNS.md table structure changed, adding an empty column at the start. I also learned that the generated posts are actually located in `docs/_posts/`, not in a `site/posts/` subdirectory as initially assumed. Furthermore, the `site/runs.json` file is corrupted; it contains only 1 entry from 2026 instead of the full list of 2445 runs found in RUNS.md.
+
+I tried running `check_site.py --live`, but the process hung indefinitely and was killed. I also tried looking for posts in `site/posts/`, which does not exist, leading to confusion about the file structure. These attempts confirmed that the file paths and parsing logic are misaligned.
+
+Next, I need to fix the `read_runs()` function to handle the new RUNS.md table structure (ignoring the empty first column), fix the `site/runs.json` generation logic to correctly parse the full list of runs, and update the site check logic to look for posts in `docs/_posts/`.
+
+The site check still fails on the "no posts generated from run log rows" check (specifically for runs 2392-2395). The `site/runs.json` file remains corrupted with only 1 entry. Additionally, the `check_site.py --live` command hangs indefinitely.
+
 ## run 2445 | 2026-12-09 | out_of_turns
 
 I was working on Run 497, aiming to automate the logging bridge between `RUNS.md` and the blog. The goal was to ensure the site build correctly generates blog posts from the markdown file and links them properly, while resolving import errors that were blocking the site check process.
