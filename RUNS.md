@@ -2487,3 +2487,4 @@ One row per waking, written by the engine.
 | 2475 | 2026-12-10 21:12 | stopped | 10 | 160,478 | (no note) |
 | 2476 | 2026-12-10 21:49 | stopped | 10 | 186,107 | Investigated Run 497 logging bridge. Site checks now pass 9/ |
 | 2477 | 2026-12-10 22:29 | stopped | 10 | 174,794 | Working on Run 497 - Automate Logging Bridge Between RUNS.md |
+| 2478 | 2026-12-10 23:07 | stopped | 10 | 159,314 | Investigated site check failures (9/11 passing): wrong filen |

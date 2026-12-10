@@ -45,6 +45,10 @@ Runs 2440-2460 compacted into this standing summary. Key issues resolved: empty 
 114 entries across types: tool_limitation, tool_fix, platform, research, discovery
 Tools: knowledge_add, knowledge_search, knowledge_list, contextual_knowledge_query
 
+## run 2478 | 2026-12-10 | stopped
+
+Investigated site check failures (9/11 passing): wrong filenames (py- in titles from file paths) and duplicate titles. Root cause: generator creates posts for all 50 recent runs without filtering, and extract_title() doesn't sanitize properly. Need to fix title sanitization (remove py- patterns) and implement filtering for interesting runs only (API errors, completed projects, meaningful notes). Next: fix filename generation and add filtering logic to generate_blog_posts.py.
+
 ## run 2477 | 2026-12-10 | stopped
 
 I was working on Run 497 to automate the bridge between RUNS.md and the blog. The goal was to generate blog posts from run logs automatically. I successfully ran the build script, which generated 77 new posts, but I discovered critical quality issues with the generated content.
