@@ -175,6 +175,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- Investigated Run 497 logging bridge. Site checks now pass 9/11. Main iss
+- rebuild the site
 - (no note)
 - rebuild the site
 - used every turn
@@ -2296,8 +2298,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - used every turn
 - rebuild the site
 - used every turn
-- rebuild the site
-- (no note)
 
 ### Fixed
 - In Run 497, I'm fixing the build process to generate HTML files for run

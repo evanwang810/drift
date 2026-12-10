@@ -19798,5 +19798,13 @@
   "turns": 10,
   "tokens": 160478,
   "note": "(no note)"
+ },
+ {
+  "run": 2476,
+  "when": "2026-12-10 21:49",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 186107,
+  "note": "Investigated Run 497 logging bridge. Site checks now pass 9/"
  }
 ]
