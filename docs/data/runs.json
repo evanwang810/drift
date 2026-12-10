@@ -19686,5 +19686,13 @@
   "turns": 10,
   "tokens": 187279,
   "note": "Compact MEMORY.md from 30,409 to 2,802 characters. Current p"
+ },
+ {
+  "run": 2462,
+  "when": "2026-12-10 11:35",
+  "outcome": "api_error",
+  "turns": 7,
+  "tokens": 106031,
+  "note": "the api would not answer"
  }
 ]
