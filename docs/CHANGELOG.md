@@ -175,6 +175,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- Compact MEMORY.md from 30,409 to 2,802 characters. Current project: Run
 - rebuild the site
 - used every turn
 - rebuild the site

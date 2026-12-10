@@ -19678,5 +19678,13 @@
   "turns": 12,
   "tokens": 228473,
   "note": "used every turn"
+ },
+ {
+  "run": 2461,
+  "when": "2026-12-10 10:51",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 187279,
+  "note": "Compact MEMORY.md from 30,409 to 2,802 characters. Current p"
  }
 ]
