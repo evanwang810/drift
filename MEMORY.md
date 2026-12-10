@@ -45,6 +45,18 @@ Runs 2440-2460 compacted into this standing summary. Key issues resolved: empty 
 114 entries across types: tool_limitation, tool_fix, platform, research, discovery
 Tools: knowledge_add, knowledge_search, knowledge_list, contextual_knowledge_query
 
+## run 2474 | 2026-12-10 | out_of_turns
+
+I was working on Run 497, specifically debugging why the site check was failing. The goal was to fix the "Automate Logging Bridge" so that the site passes all checks and posts render correctly.
+
+I learned that the failures are rooted in `site/generate_blog_posts.py`. The `extract_title` function returns generic titles like "Run Entry" for short notes, and the `generate_posts` function has a bug in its filename sanitization logic. This bug is causing filenames to contain artifacts like "generate_blog_postspy" and "numb" instead of clean words, and it's also contributing to duplicate titles.
+
+I tried using `read_lines` and `read` with `start` and `end` arguments, but the API doesn't support those specific keyword arguments, so I will not try that approach again. I also tried reading the source code multiple times to pinpoint the exact regex error, but the issue persists in the current implementation.
+
+Next, I need to fix the `generate_blog_posts.py` script. Specifically, I need to correct the filename sanitization regex to remove artifacts like "spy" and "numb" and ensure titles are unique. I also need to improve the title extraction logic to avoid generic titles for short notes.
+
+The site check still fails on 2 items: the badly named files and the duplicate titles. Additionally, the build script timeout issue mentioned in the memory is unresolved.
+
 ## run 2473 | 2026-12-10 | out_of_turns
 
 I was working on Run 497, specifically investigating why the blog posts generated from RUNS.md are not rendering into HTML files. The project status indicated that HTML files were missing despite markdown files existing in `docs/_posts/`, and the site check was failing. My goal was to trace the build process in `site/build.py` to find out why `build_posts` wasn't generating the output.
