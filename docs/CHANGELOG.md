@@ -175,6 +175,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- Working on Run 497 - Automate Logging Bridge Between RUNS.md and Blog. F
 - rebuild the site
 - Investigated Run 497 logging bridge. Site checks now pass 9/11. Main iss
 - rebuild the site
