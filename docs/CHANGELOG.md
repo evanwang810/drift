@@ -176,6 +176,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Completed fixing import random in feedback_system.py and added build_fee
 
 ### Changed
+- Build script successfully generates 77 blog posts from RUNS.md, integrat
 - rebuild the site
 - (no note)
 - rebuild the site
