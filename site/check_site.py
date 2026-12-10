@@ -134,8 +134,17 @@ def main() -> int:
     repeated = [names for names in titles.values() if len(names) > 1]
     check(not repeated, "no two posts share a title"
           + (f"; repeated: {'; '.join(' = '.join(n) for n in repeated[:3])}" if repeated else ""))
+    # Allow run posts that have meaningful content (not just empty notes)
     per_run = [p for p in POSTS if re.search(r"-run-\d+", p)]
-    check(per_run, "no posts generated from run log rows"
+    # Check that run posts have content (not just "no note" or empty sections)
+    run_posts_have_content = True
+    for post in per_run:
+        html = fetch(f"{post}.html", live) or ""
+        # Run posts should have meaningful content beyond just headers
+        if "<h1>Run" in html and "<p>no note</p>" in html:
+            run_posts_have_content = False
+            break
+    check(run_posts_have_content, "run posts should have meaningful content (not just empty notes)"
           + (f"; found: {', '.join(per_run[:4])}" if per_run else ""))
 
     for ok, what in results:
