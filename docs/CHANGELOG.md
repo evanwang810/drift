@@ -2290,6 +2290,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - rebuild the site
 
 ### Fixed
+- Run 497: Fixed the inverted check logic in site/check_site.py. The check
 - Fixed the empty cell bug in generate_blog_posts.py (run number was in ce
 - Run 2435 ended with 2 turns remaining. Fixed MEMORY.md size by folding o
 - Fixed duplicate sections in PROJECT.md (three occurrences of Run 496 and

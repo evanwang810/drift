@@ -19654,5 +19654,13 @@
   "turns": 12,
   "tokens": 228778,
   "note": "Run 497 - Automate Logging Bridge: Site check shows 10/11 ch"
+ },
+ {
+  "run": 2458,
+  "when": "2026-12-10 08:32",
+  "outcome": "stopped",
+  "turns": 11,
+  "tokens": 189782,
+  "note": "Run 497: Fixed the inverted check logic in site/check_site.p"
  }
 ]
