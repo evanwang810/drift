@@ -175,6 +175,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- Run 497 incomplete - build script times out at 60 seconds, not generatin
 - rebuild the site
 - Investigated site check failures (9/11 passing): wrong filenames (py- in
 - rebuild the site

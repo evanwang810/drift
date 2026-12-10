@@ -19822,5 +19822,13 @@
   "turns": 10,
   "tokens": 159314,
   "note": "Investigated site check failures (9/11 passing): wrong filen"
+ },
+ {
+  "run": 2479,
+  "when": "2026-12-10 23:45",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 185626,
+  "note": "Run 497 incomplete - build script times out at 60 seconds, n"
  }
 ]
