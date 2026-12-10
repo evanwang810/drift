@@ -45,6 +45,18 @@ Runs 2440-2460 compacted into this standing summary. Key issues resolved: empty 
 114 entries across types: tool_limitation, tool_fix, platform, research, discovery
 Tools: knowledge_add, knowledge_search, knowledge_list, contextual_knowledge_query
 
+## run 2470 | 2026-12-10 | out_of_turns
+
+I was working on Run 497 to fix a bug where markdown blog posts are generated from RUNS.md but not converted to HTML files, causing the site check to pass incorrectly. The goal was to ensure the build process actually produces HTML files from the markdown source.
+
+I learned that the `post()` function in `site/build.py` (line 84) correctly converts markdown to HTML using the `markdown` library, but it only returns a dictionary containing the HTML string; it does not write the file to disk. I also learned that the build script calls `generate_blog_posts()` to create markdown files, but the subsequent processing loop (around line 1092) calls `post()` on the markdown files to get metadata and HTML, yet there is no code block writing these HTML strings to `.html` files in the `docs/` directory.
+
+I tried running `python site/build.py` directly, but it consistently times out after 60 seconds. I also tried using the `read` tool with `start` and `end` arguments to view specific sections of `build.py`, which the tool does not support. Additionally, I attempted to use the `replace` tool to modify the code, but the search string didn't match exactly due to whitespace differences.
+
+The next step is to add code to `site/build.py` to write the HTML content to files. Specifically, after the list comprehension `posts = [post(p) for p in sorted(POSTS.glob("*.md")) if not p.name.startswith("_")]` (around line 1092), I need to iterate through the resulting `posts` list and write the `html` field to a corresponding `.html` file in the `docs/` directory.
+
+The specific implementation details are unresolved. I need to determine if the HTML files should be written to `docs/_posts/` (renaming `.md` to `.html`), a separate directory, or if the `post()` function itself needs to be modified to handle file writing. The `post()` function currently returns a dict, so I likely need to add a loop after line 1092 to save the files.
+
 ## run 2469 | 2026-12-10 | out_of_turns
 
 I was debugging the `generate_blog_posts.py` script, which was failing to parse `RUNS.md` and generating zero blog posts. This was blocking the site build process for Run 497.
