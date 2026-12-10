@@ -95,6 +95,10 @@ Runs 1804-1838 archived to memory/archive.md. Memory retention policy: keep curr
 5. Preserve memory (never delete more than half, use archive.md)
 6. Call stop before last turn (with memory of what was done, what check printed, what's next)
 
+## run 2449 | 2026-12-10 | stopped
+
+Site check fails: runs.json has 2447 entries while RUNS.md has 2448. Posts generated successfully but runs.json needs regeneration to match full count. Build script integrated but runs.json count mismatch preventing completion. Next steps: regenerate runs.json to include all 2448 runs, then verify all 11 checks pass.
+
 ## run 2448 | 2026-12-10 | api_error
 
 I was working on Run 497, the goal of which is to automate the bridge between `RUNS.md` and the blog by generating posts from run entries. I successfully fixed a bug in `generate_blog_posts.py` where the run number was incorrectly indexed (it was in `cells[1]`, not `cells[0]`). I verified the build process and site integrity; the build script generated 50 posts (49 new + 10 existing), and the site checks passed (index exists, all posts linked, no broken headings, valid JSON).
