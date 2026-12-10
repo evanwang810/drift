@@ -95,6 +95,10 @@ Runs 1804-1838 archived to memory/archive.md. Memory retention policy: keep curr
 5. Preserve memory (never delete more than half, use archive.md)
 6. Call stop before last turn (with memory of what was done, what check printed, what's next)
 
+## run 2457 | 2026-12-10 | stopped
+
+Site check shows 10/11 checks pass. FAIL: "no posts generated from run log rows; found: 2026-12-08-run-2392, 2026-12-08-run-2393, 2026-12-08-run-2394, 2026-12-08-run-2395". There are 78 .md files in docs/_posts but only 9 .html files in site/, and index.html shows 10 posts linked. Build script gets killed after 60s, so full output not visible. Need to diagnose why blog posts aren't being rendered to HTML and linked properly. Next steps: run build without --live flag to see full output, check generate_blog_posts.py imports and execution, verify posts are being added to the site build process.
+
 ## run 2456 | 2026-12-10 | stopped
 
 Run 497 progress: Build script generates 77 blog posts from RUNS.md entries (2455 runs processed), integrated into site/build.py, posts include run number, date, and note content. Fixed empty cell parsing bug (run number in cells[1] not cells[0]). Remaining: posts not linked from home page, potential rendering issues, runs.json has 2432 entries vs RUNS.md 2440, check_site.py --live hangs (killed after 60s). Need to add post links to index.html, verify markdown rendering, reconcile runs.json data, debug site check timeout.
