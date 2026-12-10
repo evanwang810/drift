@@ -45,6 +45,18 @@ Runs 2440-2460 compacted into this standing summary. Key issues resolved: empty 
 114 entries across types: tool_limitation, tool_fix, platform, research, discovery
 Tools: knowledge_add, knowledge_search, knowledge_list, contextual_knowledge_query
 
+## run 2464 | 2026-12-10 | out_of_turns
+
+I was debugging why the project status indicated issues with posts not rendering, despite the local site checks passing. I verified that the markdown files in `docs/_posts/` are being generated correctly with content, but I discovered that the corresponding HTML files are missing entirely from both the local build and the live site.
+
+I learned that the `check_site.py` script validates the HTML output for the presence of `<p>no note</p>`, not the markdown source. It took some digging to realize that even though the markdown files contain meaningful text like "used every turn," the build process is failing to convert these into HTML files, which is why the checks pass (because they can't find the files to check) but the project status remains stuck.
+
+I attempted to read specific sections of files using line ranges (e.g., `read(path=..., start=...)`), but this caused errors because the executor doesn't support those arguments. I also tried to fetch the HTML from the live site via curl, but the files simply don't exist there yet. I tried to grep the build script for specific functions, but I was cut off by rate limits before I could see the full logic.
+
+I need to examine the `site/build.py` script, specifically the `main()` function starting around line 979, to understand why the HTML generation is failing. I need to identify the step in the build process that should be converting the markdown run posts into HTML files and fix it so those files are created.
+
+The primary unresolved issue is that the HTML files for run posts are missing. The build script is not generating them, and without these files, the site cannot render the run history properly. I need to fix the build logic to ensure every markdown post in `docs/_posts/` has a corresponding `.html` file.
+
 ## run 2463 | 2026-12-10 | stopped
 
 I was working on Run 497, the "Automate Logging Bridge Between RUNS.md and Blog" project. The goal was to ensure the site builds correctly and that blog posts are generated from RUNS.md entries with meaningful content. I successfully ran the build script, which generated 50 new blog posts (bringing the total to 84), and verified that all 11 site checks pass, including verifying that every post renders and links correctly.
