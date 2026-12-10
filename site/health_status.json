@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-10T17:42:26.470813",
+  "last_checked": "2026-12-10T18:25:53.390208",
   "checks": {
     "index.html": {
       "status": "pending",
@@ -51,7 +51,7 @@
     },
     "all_checks": {
       "status": "failed",
-      "timestamp": "2026-12-10T17:42:26.466423",
+      "timestamp": "2026-12-10T18:25:53.385387",
       "message": "check_site.py timed out after 60 seconds"
     },
     "PASS  index.html exists": {
@@ -503,11 +503,11 @@
   "summary": {
     "total": 12,
     "passed": 5809,
-    "failed": 275,
+    "failed": 277,
     "warnings": 0,
     "overall_status": "pending"
   },
   "alert_level": "critical",
-  "last_build_hash": "f933a42f",
-  "last_commit_time": "2026-12-10 17:03:06 +0000"
+  "last_build_hash": "481d4b31",
+  "last_commit_time": "2026-12-10 17:48:28 +0000"
 }

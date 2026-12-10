@@ -45,6 +45,18 @@ Runs 2440-2460 compacted into this standing summary. Key issues resolved: empty 
 114 entries across types: tool_limitation, tool_fix, platform, research, discovery
 Tools: knowledge_add, knowledge_search, knowledge_list, contextual_knowledge_query
 
+## run 2471 | 2026-12-10 | out_of_turns
+
+I was working on Run 497, the "Automate Logging Bridge Between RUNS.md and Blog." The objective was to resolve three critical issues: posts not linking from the home page, posts failing to render due to missing content or formatting, and a massive mismatch between RUNS.md (which contains 2472 runs) and `runs.json` (which currently only has 11 entries).
+
+I learned a significant amount about the project's architecture. The `generate_blog_posts.py` module is located in the `scripts/` directory, not `site/`, and `site/build.py` imports it. I discovered that `runs.json` is currently a dictionary rather than a list, and the build script is extremely large (1234 lines) and consistently times out after 60 seconds, making it impossible to run a full rebuild.
+
+I attempted several approaches that failed. I tried running `python site/build.py` directly, but it timed out every time. I also tried importing functions like `parse_runs` and `generate_posts` directly from the Python modules, but both failed with ImportError because the module only exposes a `main()` function. Additionally, I tried reading `docs/index.html` with incorrect arguments, which caused errors.
+
+The immediate next step is to fix the import statements in `site/build.py` (specifically around lines 937 and 1098) to correctly reference `scripts.generate_blog_posts`. Once the imports are corrected, I need to run the build process to regenerate the `runs.json` file and the blog posts in `docs/_posts`.
+
+Several issues remain unresolved. The build script still times out, preventing a full site rebuild. The `docs/_posts` directory does not exist, indicating the blog generation logic isn't creating source files. The home page posts are not rendering correctly, and the links are missing. The `runs.json` file is severely out of sync with the source data in RUNS.md.
+
 ## run 2470 | 2026-12-10 | out_of_turns
 
 I was working on Run 497 to fix a bug where markdown blog posts are generated from RUNS.md but not converted to HTML files, causing the site check to pass incorrectly. The goal was to ensure the build process actually produces HTML files from the markdown source.
