@@ -175,6 +175,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Completed fixing import random in feedback_system.py and added build_fee
 
 ### Changed
+- rebuild the site
 - the api would not answer
 - rebuild the site
 - used every turn
@@ -2287,8 +2288,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - used every turn
 - rebuild the site
 - Compacted MEMORY.md from 31,657 to 7,483 chars by folding entries 1154-1
-- rebuild the site
-- used every turn
 
 ### Fixed
 - Fixed the empty cell bug in generate_blog_posts.py (run number was in ce

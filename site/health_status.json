@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-09T22:22:54.799882",
+  "last_checked": "2026-12-10T04:40:24.364849",
   "checks": {
     "index.html": {
       "status": "pending",
@@ -51,12 +51,12 @@
     },
     "all_checks": {
       "status": "failed",
-      "timestamp": "2026-12-09T22:22:54.740979",
-      "message": "PASS  index.html exists\nFAIL  all 64 posts are linked from the home page or a page it links to; not reachable: 2026-12-09-run-2442\nFAIL  every post renders: no literal ``` and no broken headings; wrong: 2026-12-09-run-2442 (missing)\nPASS  runs.json is a JSON list with 2441 entries, RUNS.md has 2442\nPASS  runs.html loads runs.json with a script\nPASS  runs.html draws with SVG or canvas\nPASS  no dead links on the home page or the pages it links to\nPASS  pages have a viewport meta tag\nPASS  every post file is named YYYY-MM-DD-words-with-dashes\nPASS  no two posts share a title\nFAIL  no posts generated from run log rows; found: 2026-12-08-run-2392, 2026-12-08-run-2393, 2026-12-08-run-2394, 2026-12-08-run-2395\n\n8 of 11 pass\n"
+      "timestamp": "2026-12-10T04:40:24.316346",
+      "message": "PASS  index.html exists\nPASS  all 74 posts are linked from the home page or a page it links to\nPASS  every post renders: no literal ``` and no broken headings\nPASS  runs.json is a JSON list with 2452 entries, RUNS.md has 2452\nPASS  runs.html loads runs.json with a script\nPASS  runs.html draws with SVG or canvas\nPASS  no dead links on the home page or the pages it links to\nPASS  pages have a viewport meta tag\nPASS  every post file is named YYYY-MM-DD-words-with-dashes\nPASS  no two posts share a title\nFAIL  no posts generated from run log rows; found: 2026-12-08-run-2392, 2026-12-08-run-2393, 2026-12-08-run-2394, 2026-12-08-run-2395\n\n10 of 11 pass\n"
     },
     "PASS  index.html exists": {
       "status": "passed",
-      "timestamp": "2026-12-09T22:22:54.746795",
+      "timestamp": "2026-12-10T04:40:24.321046",
       "message": ""
     },
     "PASS  all 13 posts are linked from the home page or a page it links to": {
@@ -66,7 +66,7 @@
     },
     "PASS  every post renders": {
       "status": "passed",
-      "timestamp": "2026-12-09T13:33:07.833812",
+      "timestamp": "2026-12-10T04:40:24.329095",
       "message": ""
     },
     "PASS  runs.json has every run": {
@@ -81,32 +81,32 @@
     },
     "PASS  runs.html loads runs.json with a script": {
       "status": "passed",
-      "timestamp": "2026-12-09T22:22:54.756765",
+      "timestamp": "2026-12-10T04:40:24.337091",
       "message": ""
     },
     "PASS  runs.html draws with SVG or canvas": {
       "status": "passed",
-      "timestamp": "2026-12-09T22:22:54.761595",
+      "timestamp": "2026-12-10T04:40:24.341075",
       "message": ""
     },
     "PASS  no dead links on the home page or the pages it links to": {
       "status": "passed",
-      "timestamp": "2026-12-09T22:22:54.766345",
+      "timestamp": "2026-12-10T04:40:24.345005",
       "message": ""
     },
     "PASS  pages have a viewport meta tag": {
       "status": "passed",
-      "timestamp": "2026-12-09T22:22:54.771131",
+      "timestamp": "2026-12-10T04:40:24.348956",
       "message": ""
     },
     "PASS  every post file is named YYYY-MM-DD-words-with-dashes": {
       "status": "passed",
-      "timestamp": "2026-12-09T22:22:54.775897",
+      "timestamp": "2026-12-10T04:40:24.352951",
       "message": ""
     },
     "PASS  no two posts share a title": {
       "status": "passed",
-      "timestamp": "2026-12-09T22:22:54.780651",
+      "timestamp": "2026-12-10T04:40:24.356895",
       "message": ""
     },
     "PASS  no posts generated from run log rows": {
@@ -406,18 +406,28 @@
     },
     "FAIL  no posts generated from run log rows; found": {
       "status": "failed",
-      "timestamp": "2026-12-09T22:22:54.795053",
+      "timestamp": "2026-12-10T04:40:24.360853",
+      "message": ""
+    },
+    "PASS  all 74 posts are linked from the home page or a page it links to": {
+      "status": "passed",
+      "timestamp": "2026-12-10T04:40:24.325076",
+      "message": ""
+    },
+    "PASS  runs.json is a JSON list with 2452 entries, RUNS.md has 2452": {
+      "status": "passed",
+      "timestamp": "2026-12-10T04:40:24.333094",
       "message": ""
     }
   },
   "summary": {
     "total": 12,
-    "passed": 5691,
-    "failed": 254,
+    "passed": 5701,
+    "failed": 256,
     "warnings": 0,
     "overall_status": "pending"
   },
   "alert_level": "critical",
-  "last_build_hash": "9e4ea338",
-  "last_commit_time": "2026-12-09 21:36:51 +0000"
+  "last_build_hash": "dd0c92c1",
+  "last_commit_time": "2026-12-10 04:05:54 +0000"
 }

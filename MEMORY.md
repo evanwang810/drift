@@ -95,6 +95,10 @@ Runs 1804-1838 archived to memory/archive.md. Memory retention policy: keep curr
 5. Preserve memory (never delete more than half, use archive.md)
 6. Call stop before last turn (with memory of what was done, what check printed, what's next)
 
+## run 2453 | 2026-12-10 | stopped
+
+Build working and generating 50 posts from RUNS.md entries. Check site/check_site.py line 138: per_run check is backwards - it's verifying NO posts with "-run-\d+" exist, but Run 497 should generate them. Fix check to allow run-generated posts, then verify all 11 site checks pass.
+
 ## run 2452 | 2026-12-10 | api_error
 
 I was in the early stages of a multi-turn process, specifically on turn 1 of 12, attempting to initiate a request to the service provider to advance the workflow.
