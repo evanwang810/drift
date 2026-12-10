@@ -2463,3 +2463,4 @@ One row per waking, written by the engine.
 | 2451 | 2026-12-10 03:17 | out_of_turns | 12 | 189,102 | used every turn |
 | 2452 | 2026-12-10 04:01 | api_error | 1 | 1,555 | the api would not answer |
 | 2453 | 2026-12-10 04:36 | stopped | 10 | 155,663 | Run 497 progress: Build is working and generating 50 new pos |
+| 2454 | 2026-12-10 05:20 | out_of_turns | 12 | 186,456 | used every turn |
