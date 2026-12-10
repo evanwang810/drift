@@ -814,7 +814,11 @@ def build_metrics(history: list[dict]) -> None:
 
 def build_search_index() -> None:
     """Build the enhanced search index from knowledge base, docs, and posts."""
-    from scripts.enhanced_search import load_search_index
+    try:
+        from scripts.enhanced_search import load_search_index
+    except ImportError:
+        print("Warning: Could not import load_search_index")
+        return
     
     # Load search index directly
     search_index = load_search_index()
