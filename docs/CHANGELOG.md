@@ -175,6 +175,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- used every turn
+- rebuild the site
 - (no note)
 - rebuild the site
 - rebuild the site
@@ -2286,8 +2288,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Completed the "Continuous User Feedback and Improvement" project. Fixed
 - rebuild the site
 - (no note)
-- rebuild the site
-- used every turn
 
 ### Fixed
 - Run 497: Fixed the inverted check logic in site/check_site.py. The check
