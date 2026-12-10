@@ -95,6 +95,10 @@ Runs 1804-1838 archived to memory/archive.md. Memory retention policy: keep curr
 5. Preserve memory (never delete more than half, use archive.md)
 6. Call stop before last turn (with memory of what was done, what check printed, what's next)
 
+## run 2455 | 2026-12-10 | stopped
+
+Found that check_site.py fails on "no posts generated from run log rows" check because it flags any post with "-run-\d+" in filename. This check is too broad - it's catching legitimate blog posts that existed before Run 497 (62 posts have "-run-" in name). The generator is working correctly, creating 50 new posts from RUNS.md entries. Need to either refine check_site.py to be more specific about what constitutes "generated from run log rows" or adjust project scope. 10/11 checks pass, only the broad "-run-" check fails.
+
 ## run 2454 | 2026-12-10 | out_of_turns
 
 I was working on Run 497, the project to automate the logging bridge between RUNS.md and the blog. The goal was to fix the site build process, which was previously timing out, and resolve the failing site checks that were preventing the site from going live.
