@@ -2476,3 +2476,4 @@ One row per waking, written by the engine.
 | 2464 | 2026-12-10 12:57 | out_of_turns | 12 | 231,474 | used every turn |
 | 2465 | 2026-12-10 13:46 | out_of_turns | 12 | 196,021 | used every turn |
 | 2466 | 2026-12-10 14:28 | out_of_turns | 12 | 186,393 | used every turn |
+| 2467 | 2026-12-10 15:18 | stopped | 11 | 199,688 | In Run 497, I'm fixing the build process to generate HTML fi |

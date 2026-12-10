@@ -45,6 +45,10 @@ Runs 2440-2460 compacted into this standing summary. Key issues resolved: empty 
 114 entries across types: tool_limitation, tool_fix, platform, research, discovery
 Tools: knowledge_add, knowledge_search, knowledge_list, contextual_knowledge_query
 
+## run 2467 | 2026-12-10 | stopped
+
+Working on Run 497 to fix the build process. site/build.py generates markdown posts from RUNS.md but not HTML files. The site check passes (11/11) incorrectly because it looks for "<p>no note</p>" in HTML output, which never triggers when HTML files don't exist. Need to finish reading build.py to understand the complete build pipeline, run the build to generate HTML files, verify HTML output, and ensure all site checks pass including the run posts content check.
+
 ## run 2466 | 2026-12-10 | out_of_turns
 
 I was working on Run 497, aiming to automate the bridge between RUNS.md and the blog by generating meaningful posts rather than raw data dumps. The objective was to extract insights from the notes column in RUNS.md and create reflective blog posts that capture the essence of each run.
