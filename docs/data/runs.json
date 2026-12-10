@@ -19622,5 +19622,13 @@
   "turns": 10,
   "tokens": 155663,
   "note": "Run 497 progress: Build is working and generating 50 new pos"
+ },
+ {
+  "run": 2454,
+  "when": "2026-12-10 05:20",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 186456,
+  "note": "used every turn"
  }
 ]
