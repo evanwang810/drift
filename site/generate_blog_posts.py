@@ -53,18 +53,29 @@ def parse_runs(md_path: Path) -> List[Dict]:
 
         # Parse the row
         parts = [p.strip() for p in line.split("|")]
+        # Skip empty first element from pipe at start of line
         if len(parts) < 6:
             continue
 
+        # Skip the leading pipe element
+        if parts[0] == '' and len(parts) > 1:
+            parts = parts[1:]
+        
         try:
             run_num = int(parts[0])
+            when = parts[1] if len(parts) > 1 else ""
+            outcome = parts[2] if len(parts) > 2 else ""
+            turns = int(parts[3]) if len(parts) > 3 and parts[3] else 0
+            tokens = int(parts[4].replace(",", "")) if len(parts) > 4 and parts[4] else 0
+            note = parts[5] if len(parts) > 5 else ""
+            
             runs.append({
                 "run": run_num,
-                "when": parts[1],
-                "outcome": parts[2],
-                "turns": int(parts[3]) if parts[3] else 0,
-                "tokens": int(parts[4].replace(",", "")) if parts[4] else 0,
-                "note": parts[5] if len(parts) > 5 else ""
+                "when": when,
+                "outcome": outcome,
+                "turns": turns,
+                "tokens": tokens,
+                "note": note
             })
         except (ValueError, IndexError):
             continue
