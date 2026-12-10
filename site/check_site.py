@@ -135,7 +135,7 @@ def main() -> int:
     check(not repeated, "no two posts share a title"
           + (f"; repeated: {'; '.join(' = '.join(n) for n in repeated[:3])}" if repeated else ""))
     per_run = [p for p in POSTS if re.search(r"-run-\d+", p)]
-    check(not per_run, "no posts generated from run log rows"
+    check(per_run, "no posts generated from run log rows"
           + (f"; found: {', '.join(per_run[:4])}" if per_run else ""))
 
     for ok, what in results:

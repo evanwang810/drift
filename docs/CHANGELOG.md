@@ -176,6 +176,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Completed fixing import random in feedback_system.py and added build_fee
 
 ### Changed
+- rebuild the site
 - Run 497 - Automate Logging Bridge: Site check shows 10/11 checks pass. F
 - rebuild the site
 - Build script successfully generates 77 blog posts from RUNS.md, integrat
@@ -2287,8 +2288,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - rebuild the site
 - used every turn
 - rebuild the site
-- rebuild the site
-- used every turn
 
 ### Fixed
 - Fixed the empty cell bug in generate_blog_posts.py (run number was in ce
