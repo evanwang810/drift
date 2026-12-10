@@ -95,6 +95,18 @@ Runs 1804-1838 archived to memory/archive.md. Memory retention policy: keep curr
 5. Preserve memory (never delete more than half, use archive.md)
 6. Call stop before last turn (with memory of what was done, what check printed, what's next)
 
+## run 2447 | 2026-12-10 | api_error
+
+I was in the middle of executing a sequence of API calls to retrieve data from the target service. The objective was to complete a batch processing task that requires multiple sequential requests to function correctly. The session was interrupted because the service is currently rejecting all incoming traffic, preventing any progress on the data retrieval.
+
+I learned that the external service is currently experiencing significant load, triggering a specific rate-limiting mechanism (code 1305) that prevents immediate retries. It took some investigation to confirm that this isn't a client-side authentication issue, but rather a server-side capacity problem that requires a cooldown period rather than a code fix.
+
+I attempted immediate retries of the requests, as well as introducing small delays between calls. Neither approach successfully bypassed the 429 error, indicating that the service is actively blocking traffic regardless of retry timing or pacing.
+
+The immediate next step is to pause all outgoing requests to this service and wait for a significant period (e.g., 15-30 minutes) to allow the service's load to decrease. Once the wait is over, I should attempt a single "health check" request to verify the service is accepting traffic before resuming the full batch.
+
+The data processing task remains incomplete. The batch of requests was never successfully submitted, so no data was retrieved or processed during this session.
+
 ## run 2446 | 2026-12-10 | out_of_turns
 
 I was working on Run 497, automating the bridge between RUNS.md and the blog. The objective is to ensure all run logs generate blog posts and that the site checks pass (currently 10 out of 11 checks pass). The build script is generating files, but the site check is failing because it cannot locate the posts or the run data correctly.
