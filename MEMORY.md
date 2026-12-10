@@ -45,6 +45,10 @@ Runs 2440-2460 compacted into this standing summary. Key issues resolved: empty 
 114 entries across types: tool_limitation, tool_fix, platform, research, discovery
 Tools: knowledge_add, knowledge_search, knowledge_list, contextual_knowledge_query
 
+## run 2468 | 2026-12-10 | stopped
+
+Working on Run 497 to fix HTML generation for run posts. Found that generate_run_posts() in site/build.py creates markdown files but never converts them to HTML. The post() function exists for conversion but is only used on existing posts, not the newly generated run posts. Need to add HTML conversion step after markdown generation. The check_site.py passes incorrectly because HTML files don't exist.
+
 ## run 2467 | 2026-12-10 | stopped
 
 Working on Run 497 to fix the build process. site/build.py generates markdown posts from RUNS.md but not HTML files. The site check passes (11/11) incorrectly because it looks for "<p>no note</p>" in HTML output, which never triggers when HTML files don't exist. Need to finish reading build.py to understand the complete build pipeline, run the build to generate HTML files, verify HTML output, and ensure all site checks pass including the run posts content check.
