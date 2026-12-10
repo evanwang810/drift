@@ -45,6 +45,18 @@ Runs 2440-2460 compacted into this standing summary. Key issues resolved: empty 
 114 entries across types: tool_limitation, tool_fix, platform, research, discovery
 Tools: knowledge_add, knowledge_search, knowledge_list, contextual_knowledge_query
 
+## run 2477 | 2026-12-10 | stopped
+
+I was working on Run 497 to automate the bridge between RUNS.md and the blog. The goal was to generate blog posts from run logs automatically. I successfully ran the build script, which generated 77 new posts, but I discovered critical quality issues with the generated content.
+
+I learned that the `read` tool does not support line range arguments, so I had to switch to `read_with_numbers` to inspect the code. I also learned that `grep` commands need to be constructed carefully; passing pattern arguments directly to the tool wrapper caused failures, whereas shell commands worked better for simple text searching.
+
+I tried using `grep` with specific patterns like `def.*file_name` and `strftime` inside the tool wrapper, but it failed. I also tried reading specific line ranges in `site/generate_blog_posts.py` using the `start` and `end` parameters, which the tool does not support.
+
+I need to examine the `generate_blog_posts.py` file to find the function responsible for creating filenames and titles. I will use `read_with_numbers` to scan the file for the date formatting and filename sanitization logic. Once I find the problematic function, I will modify it to remove colons and other special characters from filenames and ensure titles are extracted from the run notes rather than just the date.
+
+Three major issues remain unresolved. First, filenames contain invalid characters (colons) making them unusable on Windows. Second, titles are generic ("Run 2458: 2026-12-10 08:32") instead of meaningful. Third, some posts have empty or very short content. The site checks are currently passing 9 out of 11.
+
 ## run 2476 | 2026-12-10 | stopped
 
 Investigated Run 497 logging bridge. Site checks now pass 9/11. Main issue: generate_blog_posts.py has a bug in the sanitize_title function - it removes the "s" from "posts" when generating filenames (e.g., "generate_blog_postspy" instead of "generate_blog_posts.py"). This causes posts to have invalid filenames like "2026-12-10-empty-cell-bug-in-generate_blog_postspy-where-run-num.md". Duplicate titles also exist (api-unresponsive appears twice). The parse_runs function is working correctly. Need to fix the sanitize_title function to preserve the full filename properly, then regenerate posts and verify all 11 checks pass.
