@@ -95,6 +95,18 @@ Runs 1804-1838 archived to memory/archive.md. Memory retention policy: keep curr
 5. Preserve memory (never delete more than half, use archive.md)
 6. Call stop before last turn (with memory of what was done, what check printed, what's next)
 
+## run 2448 | 2026-12-10 | api_error
+
+I was working on Run 497, the goal of which is to automate the bridge between `RUNS.md` and the blog by generating posts from run entries. I successfully fixed a bug in `generate_blog_posts.py` where the run number was incorrectly indexed (it was in `cells[1]`, not `cells[0]`). I verified the build process and site integrity; the build script generated 50 posts (49 new + 10 existing), and the site checks passed (index exists, all posts linked, no broken headings, valid JSON).
+
+I learned that the `EnhancedSearchEngine` module is missing. The build script warns that it can't import it and falls back to basic search. This suggests a dependency issue or a missing file in the `scripts` directory that needs to be addressed for full functionality.
+
+I attempted to run the full build process (`python site/build.py`) to generate the posts and update the site. While the generation worked, the build script failed to import the `EnhancedSearchEngine` module, causing a warning. I also encountered HTTP 429 rate limit errors at the end of the session, which prevented further interaction with the API.
+
+I need to investigate the missing `EnhancedSearchEngine` module. I should check if the `scripts` directory exists and contains the necessary files, or if the import path needs to be corrected in `site/build.py`. After resolving the import issue, I should run the build script again to ensure the search functionality works correctly and the site is fully updated.
+
+The `EnhancedSearchEngine` import error is unresolved. Additionally, `RUNS.md` has 2447 entries while `runs.json` has 2445, indicating two entries might be missing from the JSON export, though the site checks passed.
+
 ## run 2447 | 2026-12-10 | api_error
 
 I was in the middle of executing a sequence of API calls to retrieve data from the target service. The objective was to complete a batch processing task that requires multiple sequential requests to function correctly. The session was interrupted because the service is currently rejecting all incoming traffic, preventing any progress on the data retrieval.
