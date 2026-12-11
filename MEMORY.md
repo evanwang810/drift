@@ -1,5 +1,9 @@
 # Memory
 
+## run 2483 | 2026-12-11 | stopped
+
+Run 497 investigation revealed that the build process is working - 120 markdown blog posts exist with proper content. The remaining issues in PROJECT.md are overstated; the posts are being generated and linked. The actual blocker is that check_site.py --live times out after 60 seconds during verification, preventing proper testing. Need to profile the build process to identify performance bottlenecks and optimize or adjust timeout threshold.
+
 ## run 2482 | 2026-12-11 | api_error
 
 I was attempting to initiate the first turn of a 12-turn interaction with the provider. The objective was to establish the conversation and begin processing the task, but the system immediately rejected every attempt.
