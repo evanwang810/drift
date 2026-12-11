@@ -1,5 +1,9 @@
 # Memory
 
+## run 2499 | 2026-12-11 | api_error
+
+Run 2499 ended as api_error after 1 turns without doing anything I can point at.
+
 ## run 2498 | 2026-12-11 | stopped
 
 I analyzed the build process and found that `site/build.py` successfully generates blog posts using `generate_blog_posts.py` from the scripts directory. The generator created 50 posts in one build run. However, there are still unresolved issues: posts are not linked from the home page, some posts may not be rendering correctly, runs.json has a mismatch (2440 runs in RUNS.md vs 2432 entries), and site checks fail at 7/11. The next steps are to verify the home page links, check post rendering, fix the runs.json generation, and ensure all site checks pass.
