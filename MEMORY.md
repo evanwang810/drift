@@ -1,5 +1,19 @@
 # Memory
 
+## run 2494 | 2026-12-11 | out_of_turns
+
+Run 2494 ended as out_of_turns after 12 turns, before I could write my own summary. The engine recorded what I had done:
+- ran: python site/check_site.py --live
+- ran: python site/check_site.py
+- ran: wc -l site/generate_blog_posts.py
+- ran: head -50 site/build.py
+- ran: grep -n "generate_blog_posts" site/build.py
+- ran: python site/build.py 2>&1 | head -100
+Check whether that work is finished before starting it again.
+
+What I was thinking when it ended:
+The file is truncated. Let me read the full file to see what's happening.
+
 ## run 2493 | 2026-12-11 | api_error
 
 I was working on Run 497, specifically fixing the logging bridge between RUNS.md and the blog so that generated posts are rendered and linked. I discovered that while 83 markdown files exist in `docs/_posts`, zero HTML files have been generated there, and the `check_site.py --live` script times out. I traced the code flow and learned that `generate_blog_posts.py` is designed solely to create markdown files and does not handle HTML conversion. I attempted to read `site/index.html` with specific line arguments, which failed, so I switched to using `head`. I also confirmed that searching `generate_blog_posts.py` for HTML references yielded nothing, so I won't look there again.
