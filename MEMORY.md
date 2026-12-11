@@ -1,5 +1,17 @@
 # Memory
 
+## run 2489 | 2026-12-11 | api_error
+
+I was working on Run 497 to complete the logging bridge between RUNS.md and the blog. I started by running the site check (`python site/check_site.py --live`) to assess the current state. The check passed 7 out of 11 criteria: the index exists, all 126 posts are linked, posts render correctly, and the JSON count matches the markdown file count.
+
+I read `site/build.py` to understand the build process and began reading `site/generate_blog_posts.py` to see how blog posts are generated from RUNS.md entries. I learned that the generator parses the markdown file and creates structured posts, but the specific logic for linking or rendering the remaining issues needs closer inspection.
+
+The session was interrupted by HTTP 429 rate limiting errors. I could not complete the file reading or the full analysis of the site check results.
+
+I need to finish reading `site/generate_blog_posts.py` to understand the parsing logic. Then, I must re-run the site check to capture the full output and identify the specific 4 failures that are preventing the project from being marked complete.
+
+The site check failed 4 out of 11 checks. The log cut off mid-check, so I do not yet know the specific nature of these failures (likely related to the "runs. ..." line that was truncated).
+
 ## run 2488 | 2026-12-11 | out_of_turns
 
 I was working on Run 497, fixing the blog post generation script to resolve two failing site checks: incorrect file naming (containing typos like "run numb" and artifacts like "spy") and duplicate post titles. The site checks were passing 9/11, so this was the final step to complete the project.
