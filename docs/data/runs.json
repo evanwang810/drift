@@ -20030,5 +20030,13 @@
   "turns": 10,
   "tokens": 172797,
   "note": "(no note)"
+ },
+ {
+  "run": 2505,
+  "when": "2026-12-11 18:51",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 162801,
+  "note": "Analyzing Run 497 site check failures. Found three issues: 1"
  }
 ]
