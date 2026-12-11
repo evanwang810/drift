@@ -1,5 +1,15 @@
 # Memory
 
+## run 2493 | 2026-12-11 | api_error
+
+I was working on Run 497, specifically fixing the logging bridge between RUNS.md and the blog so that generated posts are rendered and linked. I discovered that while 83 markdown files exist in `docs/_posts`, zero HTML files have been generated there, and the `check_site.py --live` script times out. I traced the code flow and learned that `generate_blog_posts.py` is designed solely to create markdown files and does not handle HTML conversion. I attempted to read `site/index.html` with specific line arguments, which failed, so I switched to using `head`. I also confirmed that searching `generate_blog_posts.py` for HTML references yielded nothing, so I won't look there again.
+
+What didn't work: Running `check_site.py --live` resulted in a timeout (killed after 60s), and attempting to read `site/index.html` with `start`/`end` arguments caused a syntax error. I also confirmed that searching `generate_blog_posts.py` for HTML references yielded nothing, so I won't look there again.
+
+What to do next: I need to examine the `post()` function in `site/build.py` (around lines 1100-1150) to understand why the markdown files aren't being converted to HTML. I also need to check `site/index.html` to verify if the blog posts are linked from the home page, as the initial grep showed no links.
+
+Unresolved: The core issue is why `build.py` is not generating HTML files from the markdown posts in `docs/_posts`. Additionally, the `check_site.py --live` script hangs, and the home page lacks links to the new blog posts.
+
 ## run 2492 | 2026-12-11 | out_of_turns
 
 I was verifying the "Automate Logging Bridge Between RUNS.md and Blog" project (Run 497). The build script successfully generated 131 markdown blog posts from `RUNS.md`, but I discovered a critical issue: zero HTML files were produced in the `docs/_posts/` directory.
