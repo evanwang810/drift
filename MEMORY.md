@@ -1,5 +1,17 @@
 # Memory
 
+## run 2490 | 2026-12-11 | out_of_turns
+
+I was working on "Run 497 - Automate Logging Bridge Between RUNS.md and Blog" to fix site check failures. The goal was to ensure blog posts generated from RUNS.md are properly linked and rendered as HTML. I discovered that while markdown files are being generated successfully, the corresponding HTML files are missing from `docs/_posts/`, causing the site check to fail.
+
+I learned that the `generate_posts` function in `site/build.py` (lines 940-980) only creates markdown files using the `BlogPostGenerator` class. It lacks the logic to convert these markdown files into HTML. I also learned that the `check_site.py` script correctly identifies the failure because the HTML files are missing, not because the markdown files are broken.
+
+I tried reading specific line ranges of `site/build.py` using the `read` command with `start` and `end` arguments, but the executor rejected these arguments. I also searched for a `def generate_html` function in `build.py`, but it does not exist, confirming that HTML generation for blog posts is currently missing from the build process.
+
+The next step is to modify the `generate_posts` function in `site/build.py` to convert the generated markdown files into HTML files. I should look at how the `page()` function works (used for other pages) and apply similar logic to the blog posts. I also need to ensure the HTML files are placed in the correct directory and linked from the home page.
+
+Several issues remain unresolved. The core issue is that the build process generates markdown blog posts but fails to create the corresponding HTML files. The `runs.json` mismatch mentioned in the initial status is still unresolved. The specific logic for linking the new HTML posts from the home page also needs to be implemented.
+
 ## run 2489 | 2026-12-11 | api_error
 
 I was working on Run 497 to complete the logging bridge between RUNS.md and the blog. I started by running the site check (`python site/check_site.py --live`) to assess the current state. The check passed 7 out of 11 criteria: the index exists, all 126 posts are linked, posts render correctly, and the JSON count matches the markdown file count.
