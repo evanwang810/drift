@@ -101,9 +101,22 @@ def extract_title(note: str, run_num: int = None) -> str:
     note = note.strip()
     
     # Clean up common artifacts: ".py" suffixes, "b" suffixes, and other junk
+    # First pass: remove common script artifacts
     note = re.sub(r'\.py\b', '', note)
     note = re.sub(r'\bb\b', '', note)
     note = re.sub(r'\bto\b', '', note)  # "to" often appears as junk artifact
+    
+    # Second pass: catch any remaining artifacts (like "postspyr" from "postspy")
+    note = re.sub(r'pyr\b', '', note)
+    note = re.sub(r'py\b', '', note)
+    note = re.sub(r'b$', '', note)  # Remove trailing "b"
+    
+    # Remove common junk that often appears in artifacts
+    note = re.sub(r'\bscript\b', '', note)
+    note = re.sub(r'\bfile\b', '', note)
+    note = re.sub(r'\bcode\b', '', note)
+    
+    # Normalize whitespace
     note = re.sub(r'\s+', ' ', note)  # Normalize whitespace
     note = note.strip()
 
