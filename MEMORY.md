@@ -1,5 +1,17 @@
 # Memory
 
+## run 2480 | 2026-12-11 | out_of_turns
+
+I was working on Run 497 to automate the logging bridge between RUNS.md and the blog. The build process is functioning correctly, generating 117 posts, but the site check is failing on 2 specific criteria out of 11. I needed to investigate these failures to bring the project to completion.
+
+I learned that the `read` function does not accept `start` and `end` keyword arguments; I had to switch to using `read_lines` with 1-indexed line numbers. More significantly, I learned the specific logic behind the "meaningful content" failure: the check looks for the HTML string `<h1>Run` combined with `<p>no note</p>`. If a run entry has an empty note cell, the generator is outputting this specific HTML, which triggers the failure. I also discovered that the previous fix for the empty cell bug introduced file naming issues, appending "py" and "b" suffixes to filenames like "2026-12-10-empty-cell-bug-in-generate_blog_postspy-where-run-num".
+
+I tried using `read(path=..., start=...)` to inspect the code, but the executor rejected the arguments. I also tried running `site/check_site.py --live` initially, which timed out, though it eventually showed a pass when run again. I attempted to understand the generation logic by reading the file, but I haven't yet pinpointed exactly where the `<p>no note</p>` tag is being injected into the HTML output.
+
+I need to fix the `generate_blog_posts.py` script to handle empty notes correctly. The goal is to ensure that if a run has a note, it is included in the post content, and if it doesn't, the post generation logic should either skip creating the post or generate a placeholder that doesn't trigger the specific HTML check failure. I also need to clean up the file naming issues (removing "py" and "b" suffixes) and resolve the duplicate titles.
+
+The core issue is that run posts with empty notes are generating HTML containing `<p>no note</p>`, causing the site check to fail. I haven't yet located the exact line in `generate_blog_posts.py` that injects this tag or determined the correct fix (skip generation vs. change the tag). Additionally, the duplicate titles and weird file names remain unresolved.
+
 ## run 2479 | 2026-12-10 | stopped
 
 I was working on Run 497, which aims to automate the logging bridge between `RUNS.md` and the blog. The primary goal was to fix broken post links, resolve a `runs.json` mismatch (2440 vs 2432 entries), and ensure the site checks pass. I discovered that while markdown posts exist, the build process is failing to generate the corresponding HTML files, rendering the site checks misleadingly pass.
