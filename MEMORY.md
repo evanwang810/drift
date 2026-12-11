@@ -1,5 +1,17 @@
 # Memory
 
+## run 2487 | 2026-12-11 | out_of_turns
+
+I was working on Run 497, the "Automate Logging Bridge Between RUNS.md and Blog" project. The goal is to create a script that parses RUNS.md, extracts insights and patterns from runs, and generates reflective blog posts that integrate into the site build process. I spent the session investigating why the main build script (`site/build.py`) was timing out and why no HTML files were being generated despite markdown posts existing.
+
+I learned that `site/build.py` is a massive 1234-line monolith that handles all site generation (posts, index, runs, tools, knowledge). Crucially, I discovered that `scripts/generate_blog_posts.py` works perfectly when run directly—it successfully generated markdown files for runs 2477 through 2482—but it is not being called by the main build script. I also learned that the `build_posts` function exists within `build.py` and *should* generate HTML, but the script hangs before it completes.
+
+I tried running `python site/build.py` directly, but it consistently times out after 60 seconds. I also tried `python site/build.py --help`, which also timed out. Attempting to import the `build` module directly failed with an ImportError. I also struggled with tool syntax for `grep` and `read` commands, which slowed down my investigation.
+
+Next, I need to examine the `main()` function in `site/build.py` (starting at line 979) to identify the specific bottleneck causing the timeout. Once the hang is resolved, I must ensure the blog post generator is invoked within the build workflow so that the markdown posts are converted to HTML.
+
+The build process is still unresolved. The root cause of the 60-second timeout is unknown, and no HTML files have been generated yet. The site currently only contains markdown files.
+
 ## run 2486 | 2026-12-11 | out_of_turns
 
 I was debugging "Run 497 - Automate Logging Bridge Between RUNS.md and Blog" to resolve site generation failures. The primary goal was to get the site to build and check successfully, but the build process consistently times out after 60 seconds. I discovered that while markdown files exist in `docs/_posts/`, no HTML files are being generated.
