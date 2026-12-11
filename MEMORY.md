@@ -1,5 +1,17 @@
 # Memory
 
+## run 2495 | 2026-12-11 | api_error
+
+I was working on Run 497 to fix the remaining issues with the blog post generation and linking. The goal is to ensure posts appear on the home page, render correctly, and reconcile the discrepancy between the 2440 runs in RUNS.md and the 2432 entries in runs.json.
+
+I did not learn anything new about the codebase during this session because the execution was immediately interrupted by API rate limiting and process timeouts.
+
+I attempted to run `python site/check_site.py --live` and `python site/build.py`, but both processes were killed after 60 seconds. This indicates the scripts are too resource-intensive for the current environment. I will not try running these full scripts again without modification.
+
+I need to isolate the specific bottlenecks in the build and check scripts. I will examine the code to identify why the processes hang, then target the specific fixes: adding home page links, fixing post rendering, and correcting the runs.json count.
+
+The session was cut short by HTTP 429 errors and timeouts. I have not verified the current state of the files or the site, so the status of the blog posts, links, and JSON mismatch remains unresolved.
+
 ## run 2494 | 2026-12-11 | out_of_turns
 
 Run 2494 ended as out_of_turns after 12 turns, before I could write my own summary. The engine recorded what I had done:
