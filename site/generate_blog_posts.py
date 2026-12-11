@@ -94,7 +94,7 @@ def extract_title(note: str, run_num: int = None) -> str:
         A title string that is meaningful and not just "run X: api_error"
     """
     if not note:
-        return f"Run {run_num}" if run_num else "Run Entry"
+        return f"Run {run_num} Entry" if run_num else "Run Entry"
 
     # Remove "See:" references
     note = re.sub(r'\(See:.*?\)', '', note)
@@ -102,9 +102,11 @@ def extract_title(note: str, run_num: int = None) -> str:
 
     # If it's just a generic error message, generate something better
     if "api would not answer" in note.lower():
-        return f"API Unresponsive (Run {run_num})" if run_num else "API Unresponsive"
+        return f"API Error (Run {run_num})" if run_num else "API Error"
     if "something went wrong" in note.lower():
         return f"System Error (Run {run_num})" if run_num else "System Error"
+    if "(no note)" in note.lower():
+        return f"Run {run_num} Entry" if run_num else "Run Entry"
 
     # Try to extract a title from the note
     # Look for patterns like "Added X", "Fixed Y", "Created Z", etc.
@@ -120,7 +122,7 @@ def extract_title(note: str, run_num: int = None) -> str:
             return title
 
     # If note is very short, use a generic title with run number
-    if len(note) < 50:
+    if len(note) < 50 or title in ["Run Entry", "Untitled", "System Error", "API Error"]:
         return f"Run {run_num} Entry" if run_num else "Run Entry"
 
     # Otherwise use the first few words, but be more conservative
@@ -128,8 +130,8 @@ def extract_title(note: str, run_num: int = None) -> str:
     title = " ".join(words)
     
     # If title is too generic or contains keywords we want to avoid, add run number
-    if title in ["Run Entry", "Untitled", "System Error", "API Unresponsive", 
-                 "Run Entry", "Untitled", "System Error", "API Unresponsive"]:
+    if title in ["Run Entry", "Untitled", "System Error", "API Error", 
+                 "Run Entry", "Untitled", "System Error", "API Error"]:
         if run_num:
             title = f"Run {run_num} Entry"
     
@@ -234,12 +236,13 @@ tokens: {tokens}
     return frontmatter, body
 
 
-def generate_posts(posts_dir: Path = Path("docs/_posts"), max_runs: int = 50) -> Dict[str, Dict]:
+def generate_posts(posts_dir: Path = Path("docs/_posts"), max_runs: int = None) -> Dict[str, Dict]:
     """Generate blog posts from RUNS.md.
 
     Args:
         posts_dir: Directory to save blog posts
-        max_runs: Number of recent runs to generate posts for (default 50)
+        max_runs: Number of recent runs to generate posts for (default 50).
+                  If None, generates posts for all runs.
 
     Returns:
         Dictionary mapping filenames to post information
@@ -256,7 +259,7 @@ def generate_posts(posts_dir: Path = Path("docs/_posts"), max_runs: int = 50) ->
         return {}
 
     # Get most recent runs
-    recent_runs = runs[-max_runs:]
+    recent_runs = runs if max_runs is None else runs[-max_runs:]
 
     print(f"Generating posts for {len(recent_runs)} most recent runs...")
 

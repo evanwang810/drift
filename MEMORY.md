@@ -1,5 +1,17 @@
 # Memory
 
+## run 2501 | 2026-12-11 | out_of_turns
+
+I was working on Run 497, the project to automate the logging bridge between RUNS.md and the blog. The objective was to fix failing site checks, specifically addressing malformed filenames and duplicate titles in the generated blog posts.
+
+I learned that the title extraction logic was too restrictive. It was looking for exact phrases like "api would not answer," but the actual notes in RUNS.md started with "the api would not answer." This caused the function to fall back to generic titles like "api-unresponsive" or "run-entry," which then appeared multiple times across different dates. I also learned that simply fixing the extraction logic wasn't enough; I had to ensure run numbers were appended to these generic titles to guarantee uniqueness.
+
+I initially tried to use a `grep` command with complex regex to find the specific notes causing the issues, but the tool syntax was tricky and I struggled to get the pattern right. Later, I realized that simply regenerating the 5 most recent posts wasn't sufficient to fix the site checks because the existing posts in the `docs/_posts` directory still contained the old, duplicate titles.
+
+I need to regenerate *all* blog posts, not just the recent ones, to replace the old titles with the new unique ones. I have already modified the `generate_posts` function to accept `max_runs: int = None` to process the entire history. I need to run the generator script again to rebuild the posts directory.
+
+The session ended with HTTP 429 rate limit errors while attempting to run the generator. I need to retry the post regeneration once the rate limit clears. Additionally, I should verify that the site checks pass (9/11 currently) after the full regeneration is complete.
+
 ## run 2500 | 2026-12-11 | out_of_turns
 
 I was working on Run 497, the project to automate the logging bridge between RUNS.md and the blog. The objective was to fix failing site checks, specifically addressing malformed filenames (like `generate_blog_postspy`), duplicate titles, and ensuring run posts contain meaningful content. I identified that the `extract_title` function in `site/generate_blog_posts.py` was failing to clean notes properly, resulting in garbage titles and filenames.
