@@ -83,17 +83,18 @@ def parse_runs(md_path: Path) -> List[Dict]:
     return runs
 
 
-def extract_title(note: str) -> str:
+def extract_title(note: str, run_num: int = None) -> str:
     """Extract a meaningful title from a run note.
 
     Args:
         note: The run note text
+        run_num: The run number for disambiguation
 
     Returns:
         A title string that is meaningful and not just "run X: api_error"
     """
     if not note:
-        return f"Run {note}"  # Will be caught as fallback
+        return f"Run {run_num}" if run_num else "Run Entry"
 
     # Remove "See:" references
     note = re.sub(r'\(See:.*?\)', '', note)
@@ -120,11 +121,18 @@ def extract_title(note: str) -> str:
 
     # If note is very short, use a generic title
     if len(note) < 50:
-        return "Run Entry"
+        return f"Run Entry"
 
-    # Otherwise use the first few words
-    words = note.split()[:5]
-    return " ".join(words)
+    # Otherwise use the first few words, but be more conservative
+    words = note.split()[:4]  # Use fewer words to avoid cutting off
+    title = " ".join(words)
+    
+    # If title is too generic, add run number for disambiguation
+    if title in ["Run Entry", "Untitled", "System Error", "API Unresponsive"]:
+        if run_num:
+            title = f"Run {run_num} Entry"
+    
+    return title
 
 
 def generate_post_content(run: Dict) -> Tuple[str, str]:
@@ -148,7 +156,7 @@ def generate_post_content(run: Dict) -> Tuple[str, str]:
     note = note.strip()
 
     # Generate a meaningful title
-    title = extract_title(note) if note else f"Run {run_num}"
+    title = extract_title(note, run_num) if note else f"Run {run_num}"
 
     # Generate body content
     body_parts = [
