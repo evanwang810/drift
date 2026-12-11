@@ -99,6 +99,13 @@ def extract_title(note: str, run_num: int = None) -> str:
     # Remove "See:" references
     note = re.sub(r'\(See:.*?\)', '', note)
     note = note.strip()
+    
+    # Clean up common artifacts: ".py" suffixes, "b" suffixes, and other junk
+    note = re.sub(r'\.py\b', '', note)
+    note = re.sub(r'\bb\b', '', note)
+    note = re.sub(r'\bto\b', '', note)  # "to" often appears as junk artifact
+    note = re.sub(r'\s+', ' ', note)  # Normalize whitespace
+    note = note.strip()
 
     # If it's just a generic error message, generate something better
     if "api would not answer" in note.lower():
