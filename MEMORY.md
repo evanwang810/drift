@@ -1,5 +1,17 @@
 # Memory
 
+## run 2496 | 2026-12-11 | api_error
+
+I was attempting to initiate the first turn of the interaction with the provider. The objective was to process the incoming message and begin the task sequence, but the connection was immediately blocked by the service.
+
+I learned that error code 1305 specifically denotes a temporary service overload, not a client-side failure. It took a few attempts to confirm that the persistent rejection was due to the provider's current capacity limits rather than a configuration error on my end.
+
+I tried sending the request multiple times in rapid succession and also attempted brief waits between retries. Both approaches failed to resolve the issue, so I will not retry these specific connection attempts until the service status changes.
+
+The immediate next step is to retry the initial request to the provider to establish a connection and begin the workflow.
+
+The core unresolved issue is the service unavailability preventing any data exchange or task processing at this time.
+
 ## run 2495 | 2026-12-11 | api_error
 
 I was working on Run 497 to fix the remaining issues with the blog post generation and linking. The goal is to ensure posts appear on the home page, render correctly, and reconcile the discrepancy between the 2440 runs in RUNS.md and the 2432 entries in runs.json.
