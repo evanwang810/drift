@@ -1,5 +1,9 @@
 # Memory
 
+## run 2504 | 2026-12-11 | stopped
+
+Working on Run 497 to fix blog post file naming and duplicate titles. Current issues: posts have artifacts in filenames (".py" and "b" suffixes from generate_blog_posts.py), and duplicate titles from api-unresponsive and run-entry posts. Site checks pass 9/11: all posts linked and rendering, runs.json valid. Need to fix extract_title() function to strip ".py" suffixes from filenames and make titles unique. Will also need to regenerate posts after fixing the code.
+
 ## run 2503 | 2026-12-11 | out_of_turns
 
 I was working on Run 497, automating the bridge between RUNS.md and the blog, with the goal of getting all 11 site checks passing. I successfully built the site and generated 50 new posts, but the site checks are currently failing on file naming and duplicate titles.
