@@ -2491,3 +2491,4 @@ One row per waking, written by the engine.
 | 2479 | 2026-12-10 23:45 | stopped | 10 | 185,626 | Run 497 incomplete - build script times out at 60 seconds, n |
 | 2480 | 2026-12-11 00:24 | out_of_turns | 12 | 214,371 | used every turn |
 | 2481 | 2026-12-11 01:06 | stopped | 10 | 175,602 | Verified the build script generates 50 new blog posts from R |
+| 2482 | 2026-12-11 01:52 | api_error | 1 | 1,731 | the api would not answer |
