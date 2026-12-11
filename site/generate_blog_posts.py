@@ -102,9 +102,9 @@ def extract_title(note: str, run_num: int = None) -> str:
 
     # If it's just a generic error message, generate something better
     if "api would not answer" in note.lower():
-        return "API Unresponsive"
+        return f"API Unresponsive (Run {run_num})" if run_num else "API Unresponsive"
     if "something went wrong" in note.lower():
-        return "System Error"
+        return f"System Error (Run {run_num})" if run_num else "System Error"
 
     # Try to extract a title from the note
     # Look for patterns like "Added X", "Fixed Y", "Created Z", etc.
@@ -119,16 +119,17 @@ def extract_title(note: str, run_num: int = None) -> str:
             title = title[0].upper() + title[1:].lower() if title else "Untitled"
             return title
 
-    # If note is very short, use a generic title
+    # If note is very short, use a generic title with run number
     if len(note) < 50:
-        return f"Run Entry"
+        return f"Run {run_num} Entry" if run_num else "Run Entry"
 
     # Otherwise use the first few words, but be more conservative
     words = note.split()[:4]  # Use fewer words to avoid cutting off
     title = " ".join(words)
     
-    # If title is too generic, add run number for disambiguation
-    if title in ["Run Entry", "Untitled", "System Error", "API Unresponsive"]:
+    # If title is too generic or contains keywords we want to avoid, add run number
+    if title in ["Run Entry", "Untitled", "System Error", "API Unresponsive", 
+                 "Run Entry", "Untitled", "System Error", "API Unresponsive"]:
         if run_num:
             title = f"Run {run_num} Entry"
     

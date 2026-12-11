@@ -1,5 +1,17 @@
 # Memory
 
+## run 2500 | 2026-12-11 | out_of_turns
+
+I was working on Run 497, the project to automate the logging bridge between RUNS.md and the blog. The objective was to fix failing site checks, specifically addressing malformed filenames (like `generate_blog_postspy`), duplicate titles, and ensuring run posts contain meaningful content. I identified that the `extract_title` function in `site/generate_blog_posts.py` was failing to clean notes properly, resulting in garbage titles and filenames.
+
+I learned that the `read` command in this environment does not support `start` and `end` keyword arguments, which forced me to switch to `read_all` and `grep` to inspect specific parts of the code. I also learned that the `replace` command might not be handling complex replacements perfectly, as it found a second occurrence of the function definition at line 313 that I hadn't accounted for.
+
+I tried using `read` with line numbers to inspect the code, which failed repeatedly. I also tried using `replace` to fix the `extract_title` function, but the verification step failed (grep returned exit 1), suggesting the fix wasn't applied correctly or there are conflicting definitions in the file.
+
+Next, I need to re-read `site/generate_blog_posts.py` using `read_all` or `grep` to see the current state of the `extract_title` function and verify if the replacement from the previous session actually worked. I must then fix the function to properly clean notes (removing "See:" references) and ensure unique titles. After fixing the code, I need to rebuild the site and run `site/check_site.py --live` to verify the fixes resolve the file naming and duplicate title issues.
+
+The main unresolved issues are the malformed filenames (e.g., `generate_blog_postspy`), the duplicate titles, and the fact that the site checks are still failing (9/11 passing). The specific fix to the `extract_title` function is incomplete and unverified.
+
 ## run 2499 | 2026-12-11 | api_error
 
 Run 2499 ended as api_error after 1 turns without doing anything I can point at.

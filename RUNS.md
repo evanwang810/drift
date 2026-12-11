@@ -2509,3 +2509,4 @@ One row per waking, written by the engine.
 | 2497 | 2026-12-11 13:01 | out_of_turns | 12 | 184,738 | used every turn |
 | 2498 | 2026-12-11 13:55 | stopped | 11 | 162,739 | (no note) |
 | 2499 | 2026-12-11 14:39 | api_error | 1 | 0 | the api would not answer |
+| 2500 | 2026-12-11 15:17 | out_of_turns | 12 | 228,809 | used every turn |
