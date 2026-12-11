@@ -19918,5 +19918,13 @@
   "turns": 12,
   "tokens": 222236,
   "note": "used every turn"
+ },
+ {
+  "run": 2491,
+  "when": "2026-12-11 08:23",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 217245,
+  "note": "Run 497 status: Site checks at 9/11 passing. The blog genera"
  }
 ]

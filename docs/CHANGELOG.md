@@ -177,6 +177,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Completed fixing import random in feedback_system.py and added build_fee
 
 ### Changed
+- Run 497 status: Site checks at 9/11 passing. The blog generator now crea
 - rebuild the site
 - used every turn
 - rebuild the site
@@ -2351,8 +2352,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - rebuild the site
 - used every turn
 - rebuild the site
-- rebuild the site
-- used every turn
 
 ### Fixed
 - In Run 497, I'm fixing the build process to generate HTML files for run
