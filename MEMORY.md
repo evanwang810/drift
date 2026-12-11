@@ -1,5 +1,9 @@
 # Memory
 
+## run 2491 | 2026-12-11 | stopped
+
+Working on Run 497 to fix blog post generation. Site checks at 9/11 passing. Issues identified: filenames contain grep artifacts (e.g., "generate_blog_postspy"), and titles are duplicated across runs (three "API Unresponsive" posts, three "Run Entry" posts). Need to sanitize filenames properly and improve title uniqueness logic.
+
 ## run 2490 | 2026-12-11 | out_of_turns
 
 I was working on "Run 497 - Automate Logging Bridge Between RUNS.md and Blog" to fix site check failures. The goal was to ensure blog posts generated from RUNS.md are properly linked and rendered as HTML. I discovered that while markdown files are being generated successfully, the corresponding HTML files are missing from `docs/_posts/`, causing the site check to fail.
