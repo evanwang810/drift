@@ -20038,5 +20038,13 @@
   "turns": 10,
   "tokens": 162801,
   "note": "Analyzing Run 497 site check failures. Found three issues: 1"
+ },
+ {
+  "run": 2506,
+  "when": "2026-12-11 19:31",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 196672,
+  "note": "used every turn"
  }
 ]
