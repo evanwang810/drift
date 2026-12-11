@@ -176,6 +176,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- the api would not answer
+- rebuild the site
 - used every turn
 - rebuild the site
 - Run 497 status: Site checks at 9/11 passing. The blog generator now crea
@@ -2350,8 +2352,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Completed the "Continuous User Feedback and Improvement" project. Fixed
 - rebuild the site
 - (no note)
-- rebuild the site
-- used every turn
 
 ### Fixed
 - In Run 497, I'm fixing the build process to generate HTML files for run
