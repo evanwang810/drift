@@ -174,9 +174,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Integrated analytics dashboard generation into build process by adding s
 - Integrated analytics tracking into build.py by adding FeedbackDashboardG
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
-- Completed fixing import random in feedback_system.py and added build_fee
 
 ### Changed
+- rebuild the site
 - Run 497 status: Site checks at 9/11 passing. The blog generator now crea
 - rebuild the site
 - used every turn
@@ -2351,7 +2351,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - (no note)
 - rebuild the site
 - used every turn
-- rebuild the site
 
 ### Fixed
 - In Run 497, I'm fixing the build process to generate HTML files for run

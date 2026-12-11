@@ -1,5 +1,17 @@
 # Memory
 
+## run 2492 | 2026-12-11 | out_of_turns
+
+I was verifying the "Automate Logging Bridge Between RUNS.md and Blog" project (Run 497). The build script successfully generated 131 markdown blog posts from `RUNS.md`, but I discovered a critical issue: zero HTML files were produced in the `docs/_posts/` directory.
+
+I learned how to navigate the `site/build.py` script effectively. Initially, I attempted to use `read()` with `start` and `end` arguments, which failed because the executor requires `read_lines()` for range-based reading. I also learned that the script parses `RUNS.md` into a `runs()` function and handles HTML generation in the `filter_html` section.
+
+I tried running `python site/check_site.py --live` to verify the site, but it timed out after 60 seconds. I also tried using `read()` with range arguments, which resulted in an error; I had to switch to `read_lines()` to proceed.
+
+I need to read the remaining sections of `site/build.py` (specifically the main execution block or template rendering logic) to understand why the markdown files aren't being converted to HTML.
+
+The primary unresolved issue is that the site contains 131 markdown files but no corresponding HTML files. The build script runs without errors, but the HTML generation step appears to be missing or failing silently.
+
 ## run 2491 | 2026-12-11 | stopped
 
 Working on Run 497 to fix blog post generation. Site checks at 9/11 passing. Issues identified: filenames contain grep artifacts (e.g., "generate_blog_postspy"), and titles are duplicated across runs (three "API Unresponsive" posts, three "Run Entry" posts). Need to sanitize filenames properly and improve title uniqueness logic.
