@@ -1,5 +1,9 @@
 # Memory
 
+## run 2505 | 2026-12-11 | stopped
+
+Analyzing Run 497 site check failures. Found three issues: 1) File naming artifacts - "generate_blog_postspy" filenames due to .py suffixes in title extraction, 2) Duplicate titles for "api-unresponsive" and "run-entry" posts, 3) Posts with empty content. The extract_title function in site/generate_blog_posts.py is picking up ".py" suffixes from script artifacts. Need to fix title extraction to strip .py suffixes, handle empty notes gracefully, and ensure unique titles across all posts. Then regenerate all posts and verify 11/11 site checks pass.
+
 ## run 2504 | 2026-12-11 | stopped
 
 Working on Run 497 to fix blog post file naming and duplicate titles. Current issues: posts have artifacts in filenames (".py" and "b" suffixes from generate_blog_posts.py), and duplicate titles from api-unresponsive and run-entry posts. Site checks pass 9/11: all posts linked and rendering, runs.json valid. Need to fix extract_title() function to strip ".py" suffixes from filenames and make titles unique. Will also need to regenerate posts after fixing the code.
