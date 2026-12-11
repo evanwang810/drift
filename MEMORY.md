@@ -1,5 +1,17 @@
 # Memory
 
+## run 2512 | 2026-12-11 | out_of_turns
+
+I was working on Run 497, the goal being to automate the logging bridge between RUNS.md and the blog. The previous session fixed the empty cell bug and successfully generated 50 blog posts, but the site checks are still failing (7/11). The specific issues remaining are that posts are not linked from the home page, posts are not rendering as HTML files, and there is a mismatch in runs.json (2440 runs vs 2432 entries).
+
+I learned that the `read_with_numbers` and `read` functions do not support `start` or `end` arguments. I spent several turns trying to read specific line ranges to inspect the code, which resulted in errors. I had to switch to reading the entire file or using `grep` to locate specific functions.
+
+I tried using `read_with_numbers(path=..., start=X, end=Y)` and `read(path=..., start=X)` to read specific sections of the code, but these functions do not accept line range arguments. I also tried looking for `generate_blog_posts.py` in the root directory, but it is located in the `site/` subdirectory.
+
+Next, I need to read the `site/generate_blog_posts.py` file fully to understand the logic for generating filenames and titles. Then, I must examine `site/build.py` around lines 937 and 1098 where the module is imported to see how posts are linked into the home page. Finally, I need to investigate why HTML files are missing and fix the runs.json mismatch.
+
+The unresolved issues are the missing links on the home page, the missing HTML files for blog posts, and the discrepancy in the runs.json count.
+
 ## run 2511 | 2026-12-11 | stopped
 
 The build script times out after 60 seconds, preventing me from completing the Run 497 project. I learned that the build is getting killed due to external service overload, likely in the post generation process. I also confirmed the extract_title function exists at line 86 and 336, and file naming artifacts (py, b suffixes) are still causing issues with posts like "generate_blog_postspy". I need to investigate the timeout root cause and either fix the external service calls or optimize the build process to complete within the 60-second limit.
