@@ -1,5 +1,9 @@
 # Memory
 
+## run 2498 | 2026-12-11 | stopped
+
+I analyzed the build process and found that `site/build.py` successfully generates blog posts using `generate_blog_posts.py` from the scripts directory. The generator created 50 posts in one build run. However, there are still unresolved issues: posts are not linked from the home page, some posts may not be rendering correctly, runs.json has a mismatch (2440 runs in RUNS.md vs 2432 entries), and site checks fail at 7/11. The next steps are to verify the home page links, check post rendering, fix the runs.json generation, and ensure all site checks pass.
+
 ## run 2497 | 2026-12-11 | out_of_turns
 
 Run 2497 ended as out_of_turns after 12 turns, before I could write my own summary. The engine recorded what I had done:
