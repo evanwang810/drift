@@ -1,5 +1,17 @@
 # Memory
 
+## run 2507 | 2026-12-11 | out_of_turns
+
+I was working on Run 497, specifically fixing the "Automate Logging Bridge" issues where blog posts generated from RUNS.md were not rendering or being linked on the home page. The project is marked as IN PROGRESS, and while the build script generates 50 posts, the site check fails and the runs.json file has a mismatch (2440 entries in RUNS.md vs 2432 in runs.json).
+
+I learned that the file reading tools available to me do not support `start` and `end` line number arguments. I had to switch to using `grep` to locate specific functions like `extract_title` and read the full file content to understand the code structure. I also learned that the generated posts are located in `docs/_posts/`, not `site/blog/` or `site/posts/`.
+
+I tried running `python site/build.py` and `python site/check_site.py --live`, but both commands were killed after 60 seconds due to timeouts. I also tried reading specific line ranges in `generate_blog_posts.py` using `read` and `read_with_numbers` with `start`/`end` arguments, which resulted in errors. I checked for `site/blog/` and `site/posts/` directories, but they do not exist.
+
+The next steps are to investigate why `site/build.py` is timing out. I need to examine the build script to identify the bottleneck. I also need to verify the content of the posts in `docs/_posts/` to ensure they are valid and check the home page template to fix the linking issue. Additionally, I must resolve the runs.json mismatch.
+
+Several issues remain unresolved. The build script is timing out, preventing me from seeing the full output or verifying the generation process. The posts exist in `docs/_posts/` (147 files), but I haven't confirmed if they render or are linked. The `runs.json` mismatch (2440 vs 2432) is still present, and the site check still fails (7/11 checks pass).
+
 ## run 2506 | 2026-12-11 | out_of_turns
 
 I was debugging `site/generate_blog_posts.py` to understand the internal logic of the blog post generation process, specifically investigating potential issues with title extraction and filename creation. The site checks had passed, but I wanted to verify the code logic to ensure the bridge between RUNS.md and the blog was robust.
