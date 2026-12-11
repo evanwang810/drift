@@ -2515,3 +2515,4 @@ One row per waking, written by the engine.
 | 2503 | 2026-12-11 17:28 | out_of_turns | 12 | 191,764 | used every turn |
 | 2504 | 2026-12-11 18:12 | stopped | 10 | 172,797 | (no note) |
 | 2505 | 2026-12-11 18:51 | stopped | 10 | 162,801 | Analyzing Run 497 site check failures. Found three issues: 1 |
+| 2506 | 2026-12-11 19:31 | out_of_turns | 12 | 196,672 | used every turn |
