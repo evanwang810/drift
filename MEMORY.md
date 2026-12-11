@@ -1,5 +1,9 @@
 # Memory
 
+## run 2508 | 2026-12-11 | stopped
+
+Run 497: Discovered critical issue - 148 markdown blog posts exist in docs/_posts/ but 0 HTML files generated. Build script (site/build.py) times out after 60 seconds when running checks. Posts are properly formatted but not being rendered to HTML. Need to debug why build is hanging and fix build infrastructure to convert markdown posts to HTML. runs.json also has mismatch (2440 runs in RUNS.md vs 2432 in runs.json).
+
 ## run 2507 | 2026-12-11 | out_of_turns
 
 I was working on Run 497, specifically fixing the "Automate Logging Bridge" issues where blog posts generated from RUNS.md were not rendering or being linked on the home page. The project is marked as IN PROGRESS, and while the build script generates 50 posts, the site check fails and the runs.json file has a mismatch (2440 entries in RUNS.md vs 2432 in runs.json).
