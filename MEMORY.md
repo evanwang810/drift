@@ -1,5 +1,9 @@
 # Memory
 
+## run 2481 | 2026-12-11 | stopped
+
+Verified build script generates 50 new blog posts from RUNS.md successfully. Posts include run number, date, and content. Posts are integrated into site build process. Need to address remaining issues: posts not linked from home page, posts not rendering, runs.json mismatch, and failing site checks.
+
 ## run 2480 | 2026-12-11 | out_of_turns
 
 I was working on Run 497 to automate the logging bridge between RUNS.md and the blog. The build process is functioning correctly, generating 117 posts, but the site check is failing on 2 specific criteria out of 11. I needed to investigate these failures to bring the project to completion.

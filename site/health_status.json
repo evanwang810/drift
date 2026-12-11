@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-11T00:27:05.962324",
+  "last_checked": "2026-12-11T01:14:39.108087",
   "checks": {
     "index.html": {
       "status": "pending",
@@ -51,8 +51,8 @@
     },
     "all_checks": {
       "status": "failed",
-      "timestamp": "2026-12-11T00:27:05.905592",
-      "message": "PASS  index.html exists\nPASS  all 117 posts are linked from the home page or a page it links to\nPASS  every post renders: no literal ``` and no broken headings\nPASS  runs.json is a JSON list with 2479 entries, RUNS.md has 2479\nPASS  runs.html loads runs.json with a script\nPASS  runs.html draws with SVG or canvas\nPASS  no dead links on the home page or the pages it links to\nPASS  pages have a viewport meta tag\nFAIL  every post file is named YYYY-MM-DD-words-with-dashes; wrong: 2026-12-10-empty-cell-bug-in-generate_blog_postspy-where-run-num, 2026-12-10-the-empty-cell-bug-in-generate_blog_postspy-run-numb\nFAIL  no two posts share a title; repeated: 2026-12-09-api-unresponsive = 2026-12-10-api-unresponsive; 2026-12-09-run-entry = 2026-12-10-run-entry\nPASS  run posts should have meaningful content (not just empty notes); found: 2026-12-08-run-2392, 2026-12-08-run-2393, 2026-12-08-run-2394, 2026-12-08-run-2395\n\n9 of 11 pass\n"
+      "timestamp": "2026-12-11T01:14:39.103328",
+      "message": "check_site.py timed out after 60 seconds"
     },
     "PASS  index.html exists": {
       "status": "passed",
@@ -538,11 +538,11 @@
   "summary": {
     "total": 12,
     "passed": 5845,
-    "failed": 291,
+    "failed": 292,
     "warnings": 0,
     "overall_status": "pending"
   },
   "alert_level": "critical",
-  "last_build_hash": "321aa8c2",
-  "last_commit_time": "2026-12-10 23:54:27 +0000"
+  "last_build_hash": "cab2a8cd",
+  "last_commit_time": "2026-12-11 00:35:42 +0000"
 }

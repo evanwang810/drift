@@ -177,6 +177,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Feedback system partially implemented: form exists (feedback.html), resp
 
 ### Changed
+- rebuild the site
 - used every turn
 - rebuild the site
 - Run 497 incomplete - build script times out at 60 seconds, not generatin
@@ -2350,8 +2351,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - rebuild the site
 - rebuild the site
 - (no note)
-- rebuild the site
-- Investigated "Continuous User Feedback and Improvement" project. Found:
 
 ### Fixed
 - In Run 497, I'm fixing the build process to generate HTML files for run
