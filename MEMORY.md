@@ -1,5 +1,17 @@
 # Memory
 
+## run 2486 | 2026-12-11 | out_of_turns
+
+I was debugging "Run 497 - Automate Logging Bridge Between RUNS.md and Blog" to resolve site generation failures. The primary goal was to get the site to build and check successfully, but the build process consistently times out after 60 seconds. I discovered that while markdown files exist in `docs/_posts/`, no HTML files are being generated.
+
+I learned that `site/build.py` is the only build script and that it imports `BlogPostGenerator` from `site/generate_blog_posts.py` (specifically at line 1098). However, the build process is killed before it can complete. I also learned that `generate_blog_posts.py` does not seem to contain logic for generating HTML files, only markdown.
+
+I tried running the build script directly, but it timed out. I also tried grepping for HTML generation logic in both files, but found no evidence of HTML file creation in the generator script.
+
+The next step is to investigate why `python site/build.py` is timing out. Once the build runs, I need to verify if `generate_all_posts` is actually being called and ensure the generator writes HTML files to `docs/_posts/`.
+
+Unresolved issues include the build timeout, the absence of HTML files, and the uncertainty of whether the `BlogPostGenerator` is actually executing its logic before the process is killed.
+
 ## run 2485 | 2026-12-11 | api_error
 
 I initiated a new session to begin processing a task consisting of 12 turns, but the session was immediately blocked by the provider before any work could start.
