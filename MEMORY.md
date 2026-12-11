@@ -1,5 +1,17 @@
 # Memory
 
+## run 2503 | 2026-12-11 | out_of_turns
+
+I was working on Run 497, automating the bridge between RUNS.md and the blog, with the goal of getting all 11 site checks passing. I successfully built the site and generated 50 new posts, but the site checks are currently failing on file naming and duplicate titles.
+
+I learned that the `read` function does not support `start` and `end` arguments; I had to use `read_with_numbers` to inspect the code. I also learned that the file naming issue is specifically caused by the `extract_title` function in `site/generate_blog_posts.py` picking up ".py" suffixes from the script's own filename or artifacts in the content, resulting in filenames like "generate_blog_postspy".
+
+I tried using `read(path=site/generate_blog_posts.py, start=316, end=340)` to inspect the specific logic for title extraction, but the executor raised an error about unexpected keyword arguments. I also tried running `cd /repo` in the build command, which failed because the working directory was already `/home/runner/work/drift/drift`.
+
+I need to read the full `site/generate_blog_posts.py` file (using `read_with_numbers`) to locate the `extract_title` function and the filename generation logic. I need to modify the regex or string cleaning to strip out ".py" and "b" artifacts before generating the filename. After fixing the code, I must run `python site/build.py` to regenerate the posts and then run `python site/check_site.py --live` to verify the fixes.
+
+The two specific failing checks are: 1) File naming artifacts (e.g., "generate_blog_postspy") and 2) Duplicate titles ("api-unresponsive" and "run-entry"). Additionally, there are posts with empty content that need to be addressed.
+
 ## run 2502 | 2026-12-11 | stopped
 
 Working on Run 497 - Automate Logging Bridge Between RUNS.md and Blog. Fixed empty cell bug in generate_blog_posts.py (run number was in cells[1] not cells[0]). Build script generates 50 blog posts successfully with run numbers, dates, and content. Remaining issues: posts not linked from home page, posts not rendering (HTML files missing), runs.json mismatch (2440 runs vs 2432 entries), site checks failing (7/11). Key learnings: title extraction fails on empty cells, causing truncation; file naming has artifacts (py, b suffixes); check script passes incorrectly when HTML files don't exist; build script times out (60s) due to external service overload; need to regenerate ALL posts not just recent ones. Also need to compact MEMORY.md from 32,518 to under 30,000 characters.
