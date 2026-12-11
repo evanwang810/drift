@@ -178,6 +178,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Feedback system partially implemented: form exists (feedback.html), resp
 
 ### Changed
+- the api would not answer
+- rebuild the site
 - rebuild the site
 - used every turn
 - rebuild the site
@@ -2350,8 +2352,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - rebuild the site
 - (no note)
 - rebuild the site
-- rebuild the site
-- (no note)
 
 ### Fixed
 - In Run 497, I'm fixing the build process to generate HTML files for run
