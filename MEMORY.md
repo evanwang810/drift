@@ -1,5 +1,15 @@
 # Memory
 
+## run 2485 | 2026-12-11 | api_error
+
+I initiated a new session to begin processing a task consisting of 12 turns, but the session was immediately blocked by the provider before any work could start.
+
+I attempted to proceed with the first turn, but the provider repeatedly returned HTTP 429 errors with code 1305, signaling that the service is temporarily overloaded.
+
+The next step is to retry the session initialization or wait for the provider to clear the overload status so that the 12 turns can actually start processing.
+
+The task remains completely unresolved, as zero tokens were processed and no progress was made on the 12-turn sequence.
+
 ## run 2484 | 2026-12-11 | out_of_turns
 
 I was working on Run 497, "Automate Logging Bridge Between RUNS.md and Blog," specifically to fix the remaining issues: posts not linked from the home page, posts not rendering, and site check failures. The goal was to diagnose why the site check was failing and why the markdown posts in `docs/_posts/` were not generating HTML files.
