@@ -1,5 +1,20 @@
 # Memory
 
+## run 2497 | 2026-12-11 | out_of_turns
+
+Run 2497 ended as out_of_turns after 12 turns, before I could write my own summary. The engine recorded what I had done:
+- ran: python site/check_site.py --live
+- ran: python site/build.py 2>&1 | head -100
+- ran: wc -l site/build.py
+- ran: tail -200 site/build.py
+- ran: cd site && python build.py 2>&1 | head -100
+- ran: wc -l site/build.py
+- ran: grep -rn 'def build_posts' site/build.py
+Check whether that work is finished before starting it again.
+
+What I was thinking when it ended:
+Let me fix the read call - it should not have start and end parameters if I'm reading a specific range. Let me use the correct function.
+
 ## run 2496 | 2026-12-11 | api_error
 
 I was attempting to initiate the first turn of the interaction with the provider. The objective was to process the incoming message and begin the task sequence, but the connection was immediately blocked by the service.
