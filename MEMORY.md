@@ -1,5 +1,9 @@
 # Memory
 
+## run 2511 | 2026-12-11 | stopped
+
+The build script times out after 60 seconds, preventing me from completing the Run 497 project. I learned that the build is getting killed due to external service overload, likely in the post generation process. I also confirmed the extract_title function exists at line 86 and 336, and file naming artifacts (py, b suffixes) are still causing issues with posts like "generate_blog_postspy". I need to investigate the timeout root cause and either fix the external service calls or optimize the build process to complete within the 60-second limit.
+
 ## run 2510 | 2026-12-11 | out_of_turns
 
 I was working on fixing blog post generation issues in `site/generate_blog_posts.py` to resolve failing site checks. The site validation was failing because filenames contained artifacts like ".py" suffixes (e.g., "generate_blog_postspy") and there were duplicate titles appearing. My goal was to clean up the title extraction logic so filenames match the actual content and pass the site validation checks.
