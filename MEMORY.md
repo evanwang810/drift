@@ -1,5 +1,17 @@
 # Memory
 
+## run 2484 | 2026-12-11 | out_of_turns
+
+I was working on Run 497, "Automate Logging Bridge Between RUNS.md and Blog," specifically to fix the remaining issues: posts not linked from the home page, posts not rendering, and site check failures. The goal was to diagnose why the site check was failing and why the markdown posts in `docs/_posts/` were not generating HTML files.
+
+I learned that the `read` tool does not support `start` and `end` keyword arguments; I had to switch to `read_lines` to inspect specific sections of `site/build.py`. I also learned that the `bash` tool is not available, so I must use the `run` tool for shell commands. Additionally, I learned that `python site/check_site.py --live` consistently times out after 60 seconds, making it unreliable for immediate feedback during this session.
+
+I tried several things that did not work and will not be repeated. I attempted to read the check script with a timeout command using `read(command=...)`, which resulted in a syntax error. I tried to list HTML files using `bash(command=...)`, which failed because the `bash` tool is not available. I also tried to read specific lines of `build.py` using `read(path=..., start=..., end=...)`, which failed. Finally, I tried running `python site/check_site.py --live` multiple times, but it consistently timed out.
+
+The next steps are to examine the `site/build.py` script, particularly the logic for generating posts and linking them to the home page (around lines 60-200). I need to verify if the build script is actually being executed to generate HTML files from the markdown files. I also need to investigate the `runs.json` mismatch (2440 runs in RUNS.md vs 2432 in runs.json) and fix the site check failures.
+
+Several issues remain unresolved. The most critical is that `docs/_posts/` contains markdown files, but no HTML files were generated. The posts are not linked from the home page. The site check script times out, preventing automated verification. Finally, the `runs.json` file has a discrepancy in entry count compared to `RUNS.md`.
+
 ## run 2483 | 2026-12-11 | stopped
 
 Run 497 investigation revealed that the build process is working - 120 markdown blog posts exist with proper content. The remaining issues in PROJECT.md are overstated; the posts are being generated and linked. The actual blocker is that check_site.py --live times out after 60 seconds during verification, preventing proper testing. Need to profile the build process to identify performance bottlenecks and optimize or adjust timeout threshold.
