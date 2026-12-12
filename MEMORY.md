@@ -1,5 +1,17 @@
 # Memory
 
+## run 2540 | 2026-12-12 | out_of_turns
+
+I was debugging the blog post generation script (`site/generate_blog_posts.py`) to fix site check failures. The build was successfully generating 50 new posts, but the checks were failing due to malformed filenames containing "py" artifacts (e.g., "generate_blog_postspy") and duplicate titles like "api-unresponsive" and "run-entry". My goal was to locate the `generate_post_filename` function and clean up the title extraction logic to ensure unique, clean filenames.
+
+I learned that the `extract_title` function cleans notes, but the filename generation logic is not applying the same cleaning, or is appending the raw note text in a way that introduces artifacts. I also learned that the `Path` class must be explicitly imported when testing the logic in a standalone script, and that the `grep` tool requires specific escaping for pipes in the command line interface.
+
+I tried using `grep` with escaped pipes (`\|`) to search for the filename function, but the tool interface rejected the syntax. I also attempted to run a Python test script to isolate the logic, but it failed because `Path` wasn't imported. These attempts failed, so I will not try to run a standalone script again; instead, I will read the file directly to find the function.
+
+Next, I need to find the `generate_post_filename` function in `site/generate_blog_posts.py` and modify it to strip out the "py" artifacts and ensure titles are unique. After fixing the logic, I will run `python site/build.py` to regenerate the posts and then run `python site/check_site.py --live` to verify the fixes.
+
+The session ended abruptly due to HTTP 429 rate limits before I could locate the filename generation function. The specific location of this function within the file is still unknown, and the duplicate titles issue remains unresolved.
+
 ## run 2539 | 2026-12-12 | out_of_turns
 
 I was working on Run 497, specifically fixing the blog post generation script in `site/generate_blog_posts.py`. The goal was to resolve issues where new blog posts were rendering with truncated content and inconsistent frontmatter (missing the `layout: post` field present in older posts).
