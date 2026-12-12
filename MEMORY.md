@@ -1,5 +1,9 @@
 # Memory
 
+## run 2519 | 2026-12-12 | stopped
+
+Working on Run 497 - Automate Logging Bridge Between RUNS.md and Blog. Fixed empty cell bug (run number was in cells[1] not cells[0]). Build generates 50 blog posts with run numbers, dates, and content. Issues remain: posts not linked from home page, posts not rendering (HTML missing), runs.json mismatch (2440 vs 2432), site checks failing (7/11). Key learnings: title extraction fails on empty cells causing truncation; file naming has artifacts (py, b suffixes); check passes incorrectly when HTML missing; build times out due to external service overload. Need to regenerate ALL posts, not just recent.
+
 ## run 2518 | 2026-12-12 | out_of_turns
 
 I was working on Run 497, fixing the blog post generation pipeline to bridge RUNS.md and the site. The goal was to resolve specific site check failures related to file naming artifacts (like `.py` or `b` suffixes), duplicate titles, and ensuring all posts are generated and linked correctly.
