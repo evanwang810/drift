@@ -1,5 +1,9 @@
 # Memory
 
+## run 2514 | 2026-12-12 | stopped
+
+Investigated Run 497 and found the root cause of file naming artifacts and duplicate titles. The `extract_title` function in `site/generate_blog_posts.py` is too aggressive in cleaning text - it removes "b" suffixes and cuts notes off at 4 words, creating filenames like "empty-cell-bug-in-generate_blog_postspy-where-run-numb.md". Also found duplicate titles "api-unresponsive.md" and "run-entry.md" from the same issue. Need to: 1) Fix extract_title to be less aggressive, 2) Regenerate all posts, 3) Link posts from home page, 4) Fix empty content posts.
+
 ## run 2513 | 2026-12-12 | out_of_turns
 
 I was working on fixing file naming artifacts and duplicate titles in the blog posts generated from RUNS.md. The issue was located in `site/generate_blog_posts.py`, specifically within the `extract_title` function. The current logic was creating malformed filenames like `generate_blog_postspy` and `run-entry` because it was only removing `.py` and `b` suffixes individually, which left behind artifacts when processing complex strings like "generate_blog_posts.py where run number was in cells[1] not cells[0]".
