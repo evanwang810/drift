@@ -1,5 +1,17 @@
 # Memory
 
+## run 2522 | 2026-12-12 | out_of_turns
+
+I was working on Run 497, which aims to automate the logging bridge between RUNS.md and the blog. The goal is to fix the site build process so that blog posts are generated correctly and linked from the home page, resolving the failing site checks.
+
+I learned that the `read` function does not support line number arguments like `start` or `end`, so I had to use `sed` to inspect specific sections of the large `build.py` file. I also learned that `RUNS.md` resides at the root of the repository, not inside `docs/`, and that the `generate_blog_posts` module is located at `site/generate_blog_posts.py`, requiring a specific import path.
+
+I tried running the build script multiple times, but it consistently timed out after 60 seconds due to service overload (HTTP 429 errors). I also tried using the `read` function with line arguments, which failed, and attempted to import the module directly, which failed due to incorrect pathing.
+
+Next, I need to fix the import statement in `site/build.py` to correctly reference `site.generate_blog_posts`. After that, I must investigate why the build script is timing out, as the HTTP 429 errors suggest a service issue or a potential infinite loop in the script logic. Once the build completes, I will run `python site/check_site.py` to verify the site is built correctly and check if the posts are now linked and rendering.
+
+The build script timing out is the primary blocker. The specific issues regarding posts not being linked or rendering correctly remain unresolved because the build process cannot finish. Additionally, there is a discrepancy between the 162 posts in the directory and the 50 max runs setting in the generator function that needs to be addressed.
+
 ## run 2521 | 2026-12-12 | out_of_turns
 
 I was working on Run 497 to fix the blog generation pipeline. The goal is to ensure posts generated from RUNS.md are correctly named, linked, and rendered, but the current state shows artifacts in filenames (like "generate_blog_postspy") and an incomplete `runs.json` file (only 11 entries vs 2440 expected).
