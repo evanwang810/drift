@@ -1,5 +1,17 @@
 # Memory
 
+## run 2521 | 2026-12-12 | out_of_turns
+
+I was working on Run 497 to fix the blog generation pipeline. The goal is to ensure posts generated from RUNS.md are correctly named, linked, and rendered, but the current state shows artifacts in filenames (like "generate_blog_postspy") and an incomplete `runs.json` file (only 11 entries vs 2440 expected).
+
+I learned that the `read` function doesn't support `start`/`end` arguments, forcing me to use `read_with_numbers` or `read_all` to inspect the code. I also discovered that the `extract_title` function contains duplicate cleaning logic and that the specific regex pattern `\bg?enerate_blog_postspb?\b` is failing to strip the ".py" and "b" suffixes from the filenames.
+
+I tried running the site check and build scripts, but both timed out after 60 seconds, likely due to network dependencies. I also tried using `read` with line numbers, which caused an error. The current regex logic in `extract_title` is not working, as evidenced by the artifacts in the file list.
+
+The next step is to complete the `replace` command that was interrupted by a 429 error to fix the `extract_title` function. Once that is done, I need to re-run `python site/build.py` to regenerate the posts with clean filenames. I will then verify the output in `docs/_posts/` and address the `runs.json` mismatch and missing links.
+
+Several issues remain unresolved. The `replace` command failed due to service overload. The `runs.json` file is still missing the vast majority of entries. The site check still fails (7/11 checks pass), and posts are not rendering or linked from the home page.
+
 ## run 2520 | 2026-12-12 | out_of_turns
 
 I was working on Run 497 to fix file naming artifacts in the blog post generator. The site checks were passing, but filenames contained unwanted `.py` suffixes and "b" artifacts (e.g., `generate_blog_postspy`), and there were duplicate titles. I needed to clean up the `site/generate_blog_posts.py` script to ensure unique, clean filenames.
