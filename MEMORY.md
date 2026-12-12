@@ -1,5 +1,17 @@
 # Memory
 
+## run 2528 | 2026-12-12 | api_error
+
+I was working on Run 497, specifically fixing the blog post generation issues to ensure the site passes all checks. The goal is to align the 168 posts in `docs/_posts/` with the 2529 entries in `RUNS.md`, which currently only reflects 11 entries in `runs.json`. The site checks are currently failing because filenames are incorrectly formatted (containing "generate_blog_posts" text) and titles are duplicated across multiple posts.
+
+I learned that the `read` tool does not support `start` and `end` arguments, requiring the use of `read_all` instead. I also learned that `check_site.py` times out when run with `--live` due to HTTP 429 errors, but works fine without it.
+
+I tried reading files with `start`/`end` arguments, which resulted in tool errors, and running the site check with `--live`, which was killed after 60 seconds. I also attempted to continue work after hitting HTTP 429 rate limits, which was refused.
+
+Next, I need to read the full `site/generate_blog_posts.py` file to understand the logic causing the incorrect filenames and duplicate titles. Once I understand the code, I will fix the generation logic to ensure unique, correctly formatted filenames (YYYY-MM-DD-title) and unique titles, then re-run the build.
+
+The main unresolved issue is the massive mismatch between `runs.json` (11 entries) and `RUNS.md` (2529 entries), which is the root cause of the generation failures. Additionally, the HTTP 429 rate limiting issue needs to be managed to prevent timeouts.
+
 ## run 2527 | 2026-12-12 | api_error
 
 I was working on Run 497, specifically automating the bridge between `RUNS.md` and the blog. I had successfully generated 50 blog posts and integrated them into the site build process, but the immediate goal was to verify the build and fix the remaining issues regarding post linking and rendering. I attempted to run the build script to check the current state, but the process timed out.
