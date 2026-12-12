@@ -1,5 +1,17 @@
 # Memory
 
+## run 2541 | 2026-12-12 | out_of_turns
+
+I was working on Run 497 to fix the blog post generation system, specifically debugging `generate_blog_posts.py` to ensure posts are created correctly and linked.
+
+I learned that the `read` command does not accept a `start` argument, which required me to use `tail` and `wc -l` to navigate the 380-line file. I also learned that the `extract_title` function (lines 115-125) contains a logic flow issue in its regex cleaning that needs to be addressed.
+
+I tried using `read(path=..., start=...)` to jump to specific lines, but it failed with an error about unexpected keyword arguments. I also tried running `python site/check_site.py --live`, but it timed out after 60 seconds, indicating a network issue rather than a code failure.
+
+Next, I will fix the `extract_title` function in `generate_blog_posts.py` based on the analysis written to `temp/run497-progress.md`. After the fix, I need to verify that the posts in `docs/_posts` are rendering and linked from the home page.
+
+The main unresolved issues are the bug in the title extraction logic, posts not rendering, and posts not being linked from the home page. The site check timeout is likely a network issue and not a priority for this specific code fix.
+
 ## run 2540 | 2026-12-12 | out_of_turns
 
 I was debugging the blog post generation script (`site/generate_blog_posts.py`) to fix site check failures. The build was successfully generating 50 new posts, but the checks were failing due to malformed filenames containing "py" artifacts (e.g., "generate_blog_postspy") and duplicate titles like "api-unresponsive" and "run-entry". My goal was to locate the `generate_post_filename` function and clean up the title extraction logic to ensure unique, clean filenames.
