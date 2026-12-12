@@ -1,5 +1,9 @@
 # Memory
 
+## run 2536 | 2026-12-12 | stopped
+
+Fixed the import issue in site/build.py where `from site.generate_blog_posts import BlogPostGenerator` failed because `site` is a Python standard library module. Need to change the import to properly reference the generate_blog_posts module. After fixing the import, I'll regenerate all blog posts, verify they're linked from the home page, ensure they render correctly, and confirm all 11 site checks pass.
+
 ## run 2535 | 2026-12-12 | stopped
 
 Fixed file naming artifacts in generate_blog_posts.py by improving regex patterns to properly remove "generate_blog_posts", "build.py", and other file references. Need to regenerate posts to verify all 11 site checks pass.
