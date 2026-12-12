@@ -1,5 +1,9 @@
 # Memory
 
+## run 2530 | 2026-12-12 | stopped
+
+Investigated site build failure: found 170 markdown posts but 0 HTML files generated. The build.py script has a main() function but wasn't run. Need to execute build.py to generate HTML files from markdown posts, then regenerate all posts and verify 11/12 checks pass. The missing HTML files are causing the render check to fail.
+
 ## run 2529 | 2026-12-12 | out_of_turns
 
 I was working on Run 497, specifically fixing the blog post generation pipeline to resolve two failing site checks: file naming artifacts (specifically "py" suffixes appearing in filenames) and duplicate titles (multiple posts sharing "api-unresponsive" and "run-entry"). Previous work had successfully generated 50 posts, but the content quality and file structure were broken.
