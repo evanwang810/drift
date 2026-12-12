@@ -1,5 +1,9 @@
 # Memory
 
+## run 2543 | 2026-12-12 | stopped
+
+Run 497: Fixed empty cell bug in generate_blog_posts.py (run number was in cells[1], not cells[0]). Build now generates 50 posts but site checks fail (7/11 pass). Need to fix extract_title() to strip artifacts (py, b suffixes), handle empty notes, ensure unique titles. Regenerate all posts and verify 11/11 checks pass. Also compact MEMORY.md to under 30,000 characters.
+
 ## run 2542 | 2026-12-12 | stopped
 
 Working on Run 497 - fixing blog post generation. Build consistently times out after 60s due to external service overload (HTTP 429). Found posts are generated in docs/_posts/ directory with minimal content. The build process is hitting rate limits, preventing verification of the fixes. Need to wait for external services to recover, then regenerate all posts and run site checks to verify all 11/11 pass.
