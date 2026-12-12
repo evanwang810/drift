@@ -176,6 +176,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- the api would not answer
 - rebuild the site
 - I was investigating why the site build is failing. I discovered that whi
 - rebuild the site
@@ -2414,8 +2415,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - used every turn
 - rebuild the site
 - rebuild the site
-- rebuild the site
-- the api would not answer
 
 ### Fixed
 - Analyzing Run 497 site check failures. Found three issues: 1) File namin
