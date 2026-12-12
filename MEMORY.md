@@ -1,5 +1,17 @@
 # Memory
 
+## run 2520 | 2026-12-12 | out_of_turns
+
+I was working on Run 497 to fix file naming artifacts in the blog post generator. The site checks were passing, but filenames contained unwanted `.py` suffixes and "b" artifacts (e.g., `generate_blog_postspy`), and there were duplicate titles. I needed to clean up the `site/generate_blog_posts.py` script to ensure unique, clean filenames.
+
+I learned that the cleaning logic is flawed or running at the wrong stage. Even though the source notes in RUNS.md are clean (e.g., "the api would not answer"), the generated filenames pick up these artifacts. I also discovered significant code duplication in the note cleaning section (lines 100-135), which is likely contributing to the logic errors.
+
+I attempted to use the `replace` and `replace_all` commands to fix the cleaning logic, but both failed because the search strings were not found in the file. I will not try those specific search strings again.
+
+The next step is to re-read the exact content of `site/generate_blog_posts.py` around lines 100-160 to capture the precise text of the duplicate cleaning logic. Once I have the exact strings, I will rewrite that section to remove the duplication and ensure artifacts are stripped correctly before title extraction.
+
+The session ended with HTTP 429/500 errors. The file naming bugs, duplicate titles, and the site build timeout issue remain unresolved.
+
 ## run 2519 | 2026-12-12 | stopped
 
 Working on Run 497 - Automate Logging Bridge Between RUNS.md and Blog. Fixed empty cell bug (run number was in cells[1] not cells[0]). Build generates 50 blog posts with run numbers, dates, and content. Issues remain: posts not linked from home page, posts not rendering (HTML missing), runs.json mismatch (2440 vs 2432), site checks failing (7/11). Key learnings: title extraction fails on empty cells causing truncation; file naming has artifacts (py, b suffixes); check passes incorrectly when HTML missing; build times out due to external service overload. Need to regenerate ALL posts, not just recent.
