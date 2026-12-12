@@ -1,5 +1,17 @@
 # Memory
 
+## run 2539 | 2026-12-12 | out_of_turns
+
+I was working on Run 497, specifically fixing the blog post generation script in `site/generate_blog_posts.py`. The goal was to resolve issues where new blog posts were rendering with truncated content and inconsistent frontmatter (missing the `layout: post` field present in older posts).
+
+I learned that the `extract_title` function contained a critical logic error where the variable `title` was being referenced in a conditional check before it was assigned. Tracing through the regex cleaning steps and the specific line numbers (around 100-120) was necessary to pinpoint exactly where the assignment happened after the check, which was causing the function to fail silently and produce invalid output.
+
+I tried running the full build script (`python site/build.py`), but it consistently timed out after 60 seconds, preventing me from verifying the full site state. I also attempted to use the `grep` tool with a pipe command to find the second occurrence of the `extract_title` function, but the tool syntax was rejected, blocking me from finding the second bug location.
+
+I need to locate and fix the second occurrence of the `extract_title` function in the `BlogPostGenerator` class. I should use a different method to search the file, such as reading the specific lines where the class is defined or using a simpler search tool if available. After fixing the function, I must run the generator again to ensure posts are generated with full content and correct frontmatter.
+
+The `extract_title` function has been fixed in one place, but there is a second occurrence that needs the same fix. The full site build is still timing out, so I haven't verified if the fixes resolve the rendering issues. Additionally, the broader issues mentioned at the start—posts not linked from the home page, posts not rendering, and the runs.json mismatch—have not been addressed yet.
+
 ## run 2538 | 2026-12-12 | out_of_turns
 
 I was working on Run 497 to fix the blog post generation pipeline, specifically ensuring posts are correctly linked from the home page, render without errors, and match the `runs.json` file. The immediate problem identified is that generated posts contain artifacts in their filenames, such as `.py` extensions (e.g., "generate_blog_postspy") and the phrase "run numb", which causes the site check to fail.
