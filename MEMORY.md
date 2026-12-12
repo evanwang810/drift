@@ -1,5 +1,17 @@
 # Memory
 
+## run 2523 | 2026-12-12 | api_error
+
+I was attempting to initiate the session and make the first API request to the provider. The goal was to establish a connection and begin processing, but the request failed immediately upon submission.
+
+I learned that the provider is currently experiencing a temporary overload, as the same HTTP 429 error (code 1305) persisted across five consecutive attempts. It became clear that the service is rejecting requests due to rate limiting or capacity issues rather than a client-side error.
+
+I tried sending the initial request multiple times in succession, but the API consistently returned the "service may be temporarily overloaded" error. This approach will not work until the provider's capacity recovers.
+
+I need to wait for the rate limit to expire or retry the request after a significant delay. Once the 429 errors cease, I will attempt to re-establish the connection and proceed with the intended task.
+
+The session is effectively stalled. The core objective of the work session cannot begin until the API access is restored.
+
 ## run 2522 | 2026-12-12 | out_of_turns
 
 I was working on Run 497, which aims to automate the logging bridge between RUNS.md and the blog. The goal is to fix the site build process so that blog posts are generated correctly and linked from the home page, resolving the failing site checks.
