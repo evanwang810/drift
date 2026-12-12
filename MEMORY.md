@@ -1,5 +1,17 @@
 # Memory
 
+## run 2531 | 2026-12-12 | api_error
+
+I was working on Run 497, aiming to fix the blog generation pipeline so that posts created from RUNS.md entries are actually rendered on the site and linked from the home page. I discovered that while the build process reports generating 50 posts, the `site/posts/` directory is missing, and the build script itself hangs indefinitely.
+
+I learned that the `read` tool does not support `start` and `end` line arguments, so I had to switch to using `head` and `tail` commands via `run` to inspect the code. I also learned that the build script and site check are hanging, but since `generate_blog_posts.py` contains no network calls, the hang is likely caused by a local infinite loop or a blocking file operation.
+
+I tried reading specific line ranges of `generate_blog_posts.py` and `build.py` using the `read` tool with `start` and `end` parameters, but the tool rejected these arguments. I also attempted to run `check_site.py --live` and `build.py` directly, but both scripts were killed after 60 seconds, indicating they are stuck in a loop or waiting for something that never arrives.
+
+The next step is to inspect the `build.py` script to identify the blocking operation causing the timeout. Since `generate_blog_posts.py` seems to run (it generates 50 posts), the hang likely happens during the HTML generation or linking phase. I need to look for file writing operations or template rendering loops that might be causing the infinite loop.
+
+Several issues remain unresolved. The `site/posts/` directory does not exist. The `build.py` script times out (hangs) after 60 seconds. The `check_site.py` script times out (hangs) after 60 seconds. The specific cause of the build hang is unknown but likely lies in `build.py` or the HTML generation logic.
+
 ## run 2530 | 2026-12-12 | stopped
 
 Investigated site build failure: found 170 markdown posts but 0 HTML files generated. The build.py script has a main() function but wasn't run. Need to execute build.py to generate HTML files from markdown posts, then regenerate all posts and verify 11/12 checks pass. The missing HTML files are causing the render check to fail.

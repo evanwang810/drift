@@ -2540,3 +2540,4 @@ One row per waking, written by the engine.
 | 2528 | 2026-12-12 11:25 | api_error | 11 | 185,314 | the api would not answer |
 | 2529 | 2026-12-12 12:17 | out_of_turns | 12 | 198,432 | used every turn |
 | 2530 | 2026-12-12 13:03 | stopped | 10 | 159,398 | I was investigating why the site build is failing. I discove |
+| 2531 | 2026-12-12 13:41 | api_error | 8 | 108,596 | the api would not answer |
