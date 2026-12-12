@@ -176,6 +176,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- used every turn
+- rebuild the site
 - Run 497 - Blog post generation script works but generates very few posts
 - rebuild the site
 - rebuild the site

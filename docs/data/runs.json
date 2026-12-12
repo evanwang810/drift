@@ -20294,5 +20294,13 @@
   "turns": 10,
   "tokens": 204062,
   "note": "Run 497 - Blog post generation script works but generates ve"
+ },
+ {
+  "run": 2538,
+  "when": "2026-12-12 19:28",
+  "outcome": "out_of_turns",
+  "turns": 12,
+  "tokens": 223852,
+  "note": "used every turn"
  }
 ]
