@@ -1,5 +1,17 @@
 # Memory
 
+## run 2532 | 2026-12-12 | out_of_turns
+
+I was working on Run 497 to fix the blog post generation and site checks. The goal was to ensure posts generated from RUNS.md are valid, render correctly, and pass the site check. I noticed the check was failing because posts with empty notes were being created, and the `runs.json` file seemed to have a mismatch with the number of runs in RUNS.md.
+
+I learned that the `read` function in this environment doesn't support `start` and `end` line arguments, but `read_lines` does. I also learned that the `site` directory is a standard library module, so importing `site.generate_blog_posts` fails even with `PYTHONPATH=.`, requiring a different approach to running the script directly.
+
+I tried running `python site/build.py` twice, but both were killed after 60 seconds due to timeouts. I attempted to run the generator script directly via command line (`python -c "from site.generate_blog_posts import..."`) and setting `PYTHONPATH=.`, but both failed with `ModuleNotFoundError`.
+
+I need to regenerate the blog posts using the updated filtering logic. Since direct execution failed, I should try running `python site/build.py` again, or perhaps look for a way to execute the Python script within the project context without importing the `site` module name. I also need to verify if the `runs.json` mismatch is resolved once the posts are regenerated.
+
+The build process is timing out, preventing me from verifying if the changes to `generate_blog_posts.py` (filtering empty notes) actually fixed the site check failures. The `runs.json` mismatch (RUNS.md has 2440 runs vs runs.json) remains unresolved. The service overload at the end of the session cut off further debugging.
+
 ## run 2531 | 2026-12-12 | api_error
 
 I was working on Run 497, aiming to fix the blog generation pipeline so that posts created from RUNS.md entries are actually rendered on the site and linked from the home page. I discovered that while the build process reports generating 50 posts, the `site/posts/` directory is missing, and the build script itself hangs indefinitely.

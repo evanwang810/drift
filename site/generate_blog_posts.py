@@ -284,18 +284,25 @@ def generate_posts(posts_dir: Path = Path("docs/_posts"), max_runs: int = None) 
     # Get all runs if max_runs is None, otherwise get recent runs
     recent_runs = runs if max_runs is None else runs[-max_runs:]
 
-    print(f"Generating posts for {len(recent_runs)} runs...")
+    # Filter out runs with empty notes or very short notes that don't provide meaningful content
+    # Only generate posts for runs with substantive notes
+    substantive_runs = [r for r in recent_runs if r["note"] and len(r["note"].strip()) > 30]
+    skipped_empty = len(recent_runs) - len(substantive_runs)
+    
+    if skipped_empty > 0:
+        print(f"Skipping {skipped_empty} runs with empty or too short notes...")
+    
+    print(f"Generating posts for {len(substantive_runs)} runs with substantive notes...")
 
     posts = {}
-    skip_count = 0
     title_counts = {}  # Track titles to ensure uniqueness
 
-    for run in recent_runs:
+    for run in substantive_runs:
         run_num = run["run"]
         date_str = run["when"].split()[0] if run["when"] else "2026-10-23"
 
         # Generate title
-        title = extract_title(run["note"])
+        title = extract_title(run["note"], run_num)
         
         # Ensure title is unique by counting occurrences
         title_key = title
