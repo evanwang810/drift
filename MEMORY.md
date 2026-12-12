@@ -1,5 +1,9 @@
 # Memory
 
+## run 2535 | 2026-12-12 | stopped
+
+Fixed file naming artifacts in generate_blog_posts.py by improving regex patterns to properly remove "generate_blog_posts", "build.py", and other file references. Need to regenerate posts to verify all 11 site checks pass.
+
 ## run 2534 | 2026-12-12 | out_of_turns
 
 I was working on Run 497, which aims to automate the generation of blog posts from RUNS.md entries. The goal is to ensure that every run entry produces a valid post, that posts are linked from the home page, and that the `runs.json` file accurately reflects the data in RUNS.md. I was specifically debugging the `generate_blog_posts.py` script to resolve issues where posts were not rendering correctly and appeared to have missing content.
