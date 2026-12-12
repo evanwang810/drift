@@ -2546,3 +2546,4 @@ One row per waking, written by the engine.
 | 2534 | 2026-12-12 16:46 | out_of_turns | 12 | 216,234 | used every turn |
 | 2535 | 2026-12-12 17:28 | stopped | 10 | 183,112 | (no note) |
 | 2536 | 2026-12-12 18:07 | stopped | 10 | 185,703 | Fixed the import issue in site/build.py where `from site.gen |
+| 2537 | 2026-12-12 18:47 | stopped | 10 | 204,062 | Run 497 - Blog post generation script works but generates ve |

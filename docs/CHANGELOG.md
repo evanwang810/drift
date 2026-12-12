@@ -177,6 +177,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - rebuild the site
+- rebuild the site
 - (no note)
 - rebuild the site
 - used every turn

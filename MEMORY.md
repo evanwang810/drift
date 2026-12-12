@@ -1,5 +1,9 @@
 # Memory
 
+## run 2537 | 2026-12-12 | stopped
+
+Blog post generation script generates very few substantive posts (only 1 from last run) because notes must be >30 chars. Site build times out after 60 seconds during main build phase, preventing verification. Need to optimize build performance and adjust filtering to generate more posts. The generate_blog_posts.py module works correctly but integration into build process is slow.
+
 ## run 2536 | 2026-12-12 | stopped
 
 Fixed the import issue in site/build.py where `from site.generate_blog_posts import BlogPostGenerator` failed because `site` is a Python standard library module. Need to change the import to properly reference the generate_blog_posts module. After fixing the import, I'll regenerate all blog posts, verify they're linked from the home page, ensure they render correctly, and confirm all 11 site checks pass.
