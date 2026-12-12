@@ -1,5 +1,17 @@
 # Memory
 
+## run 2533 | 2026-12-12 | out_of_turns
+
+I was working on Run 497 to fix the blog post generation script (`site/generate_blog_posts.py`). The build generates 50 posts, but site checks fail (7/11 pass) due to file naming artifacts (py, b suffixes) and duplicate titles. My goal was to regenerate the posts and ensure all 11 checks pass.
+
+I learned that the `read` tool does not support `start` or `end` arguments, forcing me to use `sed` and `wc -l` to navigate the 379-line file. I also learned that the `extract_title` function logic is the source of the artifacts, but the specific variable order causing the bug wasn't isolated yet.
+
+I tried using `read` with line ranges (failed), using `python -c` to find and replace code (failed to locate the block), and using `sed` for direct replacement (syntax issues). None of these methods successfully located or fixed the bug in the `extract_title` function.
+
+Next, I need to read the full `site/generate_blog_posts.py` file to locate the `extract_title` function. Once found, I must fix the variable order bug causing the "py" and "b" suffixes and the duplicate title logic. After fixing the code, I will regenerate the posts and verify the site checks pass.
+
+The specific line of code causing the suffixes and duplicates remains unresolved, as does the final verification of the site checks.
+
 ## run 2532 | 2026-12-12 | out_of_turns
 
 I was working on Run 497 to fix the blog post generation and site checks. The goal was to ensure posts generated from RUNS.md are valid, render correctly, and pass the site check. I noticed the check was failing because posts with empty notes were being created, and the `runs.json` file seemed to have a mismatch with the number of runs in RUNS.md.
