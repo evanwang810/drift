@@ -132,58 +132,29 @@ def extract_title(note: str, run_num: int = None) -> str:
     if "(no note)" in note.lower():
         return f"Run {run_num} Entry" if run_num else "Run Entry"
 
-    # Clean the note first - remove artifacts and junk
-    note_clean = note
-    note_clean = re.sub(r'\(See:.*?\)', '', note_clean)
-    note_clean = note_clean.strip()
-    
-    # Remove Python file references and artifacts
-    note_clean = re.sub(r'\b(generate_blog_posts|build|site|docs|posts)\.py\b', '', note_clean)
-    note_clean = re.sub(r'\bg?enerate_blog_postspb?\b', '', note_clean)  # Catch variations like "generate_blog_postspb"
-    note_clean = re.sub(r'\bg?enerate_blog_postsp\b', '', note_clean)
-    note_clean = re.sub(r'\bgenerate_blog_posts\b', '', note_clean)
-    note_clean = re.sub(r'\bg?enerate_blog_post\b', '', note_clean)
-    
-    # Remove remaining .py artifacts and "b" suffixes
-    note_clean = re.sub(r'\.py\b', '', note_clean)
-    note_clean = re.sub(r'\bto\b', '', note_clean)  # "to" often appears as junk artifact
-    
-    # Clean up any remaining "b" artifacts
-    note_clean = re.sub(r'\bb\b', '', note_clean)
-    
-    # Remove common junk that often appears in artifacts
-    note_clean = re.sub(r'\bscript\b', '', note_clean)
-    note_clean = re.sub(r'\bfile\b', '', note_clean)
-    note_clean = re.sub(r'\bcode\b', '', note_clean)
-    
-    # Normalize whitespace
-    note_clean = re.sub(r'\s+', ' ', note_clean)
-    note_clean = note_clean.strip()
-    
     # Try to extract a title from the cleaned note
     # Look for patterns like "Added X", "Fixed Y", "Created Z", etc.
     verbs = ["added", "fixed", "created", "implemented", "enhanced", "improved",
              "developed", "refined", "expanded", "optimized", "documented"]
 
     for verb in verbs:
-        if note_clean.lower().startswith(verb):
+        if note.lower().startswith(verb):
             # Remove the verb and get the rest
-            title = note_clean[len(verb):].strip()
+            title = note[len(verb):].strip()
             # Capitalize first letter
             title = title[0].upper() + title[1:].lower() if title else "Untitled"
             return title
 
     # If note is very short, use a generic title with run number
-    if len(note_clean) < 50 or title in ["Run Entry", "Untitled", "System Error", "API Error"]:
+    if len(note) < 50 or title in ["Run Entry", "Untitled", "System Error", "API Error"]:
         return f"Run {run_num} Entry" if run_num else "Run Entry"
 
     # Otherwise use the first few words, but be more conservative
-    words = note_clean.split()[:4]  # Use fewer words to avoid cutting off
+    words = note.split()[:4]  # Use fewer words to avoid cutting off
     title = " ".join(words)
     
     # If title is too generic or contains keywords we want to avoid, add run number
-    if title in ["Run Entry", "Untitled", "System Error", "API Error", 
-                 "Run Entry", "Untitled", "System Error", "API Error"]:
+    if title in ["Run Entry", "Untitled", "System Error", "API Error"]:
         if run_num:
             title = f"Run {run_num} Entry"
     
