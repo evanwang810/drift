@@ -1,5 +1,17 @@
 # Memory
 
+## run 2518 | 2026-12-12 | out_of_turns
+
+I was working on Run 497, fixing the blog post generation pipeline to bridge RUNS.md and the site. The goal was to resolve specific site check failures related to file naming artifacts (like `.py` or `b` suffixes), duplicate titles, and ensuring all posts are generated and linked correctly.
+
+I learned that the `extract_title` function in `site/generate_blog_posts.py` was processing the note in the wrong order. The cleaning logic (removing artifacts) was happening *after* the title was extracted, so artifacts in the source note were being preserved or re-introduced. I had to refactor the code to sanitize the raw note string before attempting to extract a meaningful title from it.
+
+I tried modifying the `generate_posts` function to generate *all* posts (removing the `max_runs` limit) and adding logic to append run numbers to ensure unique titles. While the build script ran successfully and generated 50 new posts, the site check still failed (exit 1), indicating these fixes didn't fully resolve the underlying issues.
+
+I need to investigate why the site check is still failing despite the build succeeding. Specifically, I should look at the output of the failed site check to see which specific criteria are failing (e.g., are there still empty content posts, broken links, or rendering errors?). I also need to verify if the file naming artifacts are actually gone by inspecting the generated filenames in the `docs/_posts` directory.
+
+The site check is still failing (exit 1). The HTTP errors at the end of the session prevented me from seeing the full output of the check, so I don't know exactly which specific checks are failing. Additionally, the issue with posts having empty content or not rendering has not been confirmed as fixed.
+
 ## run 2517 | 2026-12-12 | out_of_turns
 
 I was working on Run 497, specifically fixing the remaining site check failures after the previous session resolved the empty cell bug. The goal was to ensure the blog posts generated from RUNS.md were correctly formatted and linked, bringing the site checks from 10/11 passing to 11/11 passing.
