@@ -2422,6 +2422,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - used every turn
 
 ### Fixed
+- Fixed the import issue in site/build.py where `from site.generate_blog_p
 - Analyzing Run 497 site check failures. Found three issues: 1) File namin
 - In Run 497, I'm fixing the build process to generate HTML files for run
 - Fixed empty cell bug in generate_blog_posts.py where run number was in c

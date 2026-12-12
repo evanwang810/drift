@@ -20278,5 +20278,13 @@
   "turns": 10,
   "tokens": 183112,
   "note": "(no note)"
+ },
+ {
+  "run": 2536,
+  "when": "2026-12-12 18:07",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 185703,
+  "note": "Fixed the import issue in site/build.py where `from site.gen"
  }
 ]
