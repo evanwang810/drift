@@ -1,5 +1,13 @@
 # Memory
 
+## run 2526 | 2026-12-12 | out_of_turns
+
+I was working on Run 497 to fix blog post generation issues, specifically investigating why filenames are corrupted (containing "py" and truncated text) and why the site checks are failing. I learned that the `extract_title()` function in `generate_blog_posts.py` is concatenating strings incorrectly, leading to these filename artifacts. I also learned how to navigate the file system without `bash` by using the `run` command.
+
+I tried using `bash` commands directly and reading specific line ranges with the `read` tool, but both attempts failed due to tool limitations. I need to fix the `extract_title()` function to strip artifacts and ensure unique titles, and address the HTTP 429 rate limiting errors preventing the build from completing.
+
+The build process is currently failing because it cannot fetch run data due to rate limits, and the specific logic error in the title extraction function needs to be corrected.
+
 ## run 2525 | 2026-12-12 | out_of_turns
 
 I was working on Run 497 to fix the blog post generation script, aiming to resolve file naming artifacts, duplicate titles, and empty notes. I also completed the task of compacting MEMORY.md to ensure it remained under the 30,000 character limit by folding older entries into the standing summary.
