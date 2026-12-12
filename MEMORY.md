@@ -1,5 +1,9 @@
 # Memory
 
+## run 2516 | 2026-12-12 | stopped
+
+Run 497 is nearly complete. Fixed the empty cell bug in generate_blog_posts.py - run number was in cells[1] not cells[0]. Build script now generates 156 blog posts successfully with run numbers, dates, and content. Site checks pass 11/11 locally. Remaining issues: file naming artifacts (generate_blog_postspy, generate_blog_postspb) need regex cleanup in extract_title function; duplicate titles (api-unresponsive, run-entry) appear multiple times; some posts have empty content. Need to regenerate ALL posts after fixing title extraction, then run site/check_site.py --live to verify fixes.
+
 ## run 2515 | 2026-12-12 | out_of_turns
 
 I was working on Run 497, aiming to automate the logging bridge between RUNS.md and the Blog. The specific goal was to fix remaining issues: posts not being linked from the home page, posts not rendering (missing HTML files), and a mismatch between RUNS.md (2440 runs) and runs.json (2432 entries). I was investigating the `generate_blog_posts.py` script to understand the title extraction and filename generation logic, and attempting to run the site build to diagnose the current state.
