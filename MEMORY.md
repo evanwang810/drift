@@ -1,5 +1,17 @@
 # Memory
 
+## run 2524 | 2026-12-12 | out_of_turns
+
+I was debugging the blog post generation script to fix three specific site check failures: file naming artifacts (like "generate_blog_postspy"), duplicate titles, and empty content posts. The goal was to ensure the bridge between RUNS.md and the blog site works cleanly.
+
+I learned that the `read_with_numbers` function does not support `start` and `end` keyword arguments, forcing me to use `read` or `read_lines` instead. I also learned that the title extraction logic relies on regex patterns to strip artifacts (like `.py`, `to`, `b`, `script`, `file`) from the raw notes. If a note is too short or matches specific keywords (like "Run Entry", "Untitled"), the function defaults to a generic title like "Run {num} Entry," which causes the duplicate and empty content issues.
+
+I tried using `grep` to search for the filename generation logic directly (e.g., `def.*filename` or `filename.*=`), but the function didn't return the specific lines I needed. I also tried using `read_with_numbers` with `start` and `end` parameters, which resulted in an error. I tried reading the entire file multiple times, which was inefficient. I will not try these approaches again.
+
+I need to locate the specific line where the filename is generated from the title (around line 302 based on the grep result) to see how it handles the cleaned title. I need to fix the regex patterns in `extract_title` to prevent stripping valid words (like "python") and to handle short notes better so they don't default to generic titles. Then, I will run `python site/build.py` and `python site/check_site.py --live` to verify the fixes.
+
+The specific code block generating the filename from the title has not been read yet (stopped at line 400). The root cause of the "generate_blog_postspy" artifact in filenames is not yet identified, nor are the duplicate titles resolved. The session ended abruptly due to rate limiting.
+
 ## run 2523 | 2026-12-12 | api_error
 
 I was attempting to initiate the session and make the first API request to the provider. The goal was to establish a connection and begin processing, but the request failed immediately upon submission.
