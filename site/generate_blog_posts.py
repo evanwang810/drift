@@ -101,15 +101,19 @@ def extract_title(note: str, run_num: int = None) -> str:
     note = note.strip()
     
     # Clean up common artifacts: ".py" suffixes, "b" suffixes, and other junk
-    # First pass: remove common script artifacts
+    # Remove all Python file references and artifacts in a single pass
+    note = re.sub(r'\b(generate_blog_posts|build|site|docs|posts)\.py\b', '', note)
+    note = re.sub(r'\bg?enerate_blog_postspb?\b', '', note)  # Catch variations like "generate_blog_postspb"
+    note = re.sub(r'\bg?enerate_blog_postsp\b', '', note)
+    note = re.sub(r'\bgenerate_blog_posts\b', '', note)
+    note = re.sub(r'\bg?enerate_blog_post\b', '', note)
+    
+    # Remove remaining .py artifacts and "b" suffixes
     note = re.sub(r'\.py\b', '', note)
-    note = re.sub(r'\bb\b', '', note)
     note = re.sub(r'\bto\b', '', note)  # "to" often appears as junk artifact
     
-    # Second pass: catch any remaining artifacts (like "postspyr" from "postspy")
-    note = re.sub(r'pyr\b', '', note)
-    note = re.sub(r'py\b', '', note)
-    note = re.sub(r'b$', '', note)  # Remove trailing "b"
+    # Clean up any remaining "b" artifacts (from things like "run numb" -> "run numb")
+    note = re.sub(r'\bb\b', '', note)
     
     # Remove common junk that often appears in artifacts
     note = re.sub(r'\bscript\b', '', note)

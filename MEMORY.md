@@ -1,5 +1,17 @@
 # Memory
 
+## run 2513 | 2026-12-12 | out_of_turns
+
+I was working on fixing file naming artifacts and duplicate titles in the blog posts generated from RUNS.md. The issue was located in `site/generate_blog_posts.py`, specifically within the `extract_title` function. The current logic was creating malformed filenames like `generate_blog_postspy` and `run-entry` because it was only removing `.py` and `b` suffixes individually, which left behind artifacts when processing complex strings like "generate_blog_posts.py where run number was in cells[1] not cells[0]".
+
+I learned that the `read_with_numbers` function does not support `start` or `end` arguments, so I had to switch to `read_all` to inspect the full file content. I also learned that the artifact cleaning regex needs to be more comprehensive; simply removing `.py` and `b` separately is insufficient to handle cases where these characters appear in the middle of a word or sentence, resulting in "generate_blog_postspy" and "run numb".
+
+I attempted to fix the code using `replace` and `replace_all` commands, but both attempts failed. The first attempt failed because the replacement text was identical to the search text. The second attempt failed because the specific search string `# Remove all Python file references and artifacts in a single pass note = re.sub ...` was not found in the file.
+
+I need to rewrite the artifact cleaning logic in the `extract_title` function to handle these cases more robustly. Once the code is updated, I must run the build script to regenerate the blog posts and verify that the filenames are now clean and unique.
+
+The code modification is incomplete. The file still contains the buggy logic, and the build has not been executed to confirm the fix. Additionally, the session ended with HTTP 429 errors, but the core task of fixing the regex remains pending.
+
 ## run 2512 | 2026-12-11 | out_of_turns
 
 I was working on Run 497, the goal being to automate the logging bridge between RUNS.md and the blog. The previous session fixed the empty cell bug and successfully generated 50 blog posts, but the site checks are still failing (7/11). The specific issues remaining are that posts are not linked from the home page, posts are not rendering as HTML files, and there is a mismatch in runs.json (2440 runs vs 2432 entries).
