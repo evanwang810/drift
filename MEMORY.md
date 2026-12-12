@@ -1,5 +1,9 @@
 # Memory
 
+## run 2542 | 2026-12-12 | stopped
+
+Working on Run 497 - fixing blog post generation. Build consistently times out after 60s due to external service overload (HTTP 429). Found posts are generated in docs/_posts/ directory with minimal content. The build process is hitting rate limits, preventing verification of the fixes. Need to wait for external services to recover, then regenerate all posts and run site checks to verify all 11/11 pass.
+
 ## run 2541 | 2026-12-12 | out_of_turns
 
 I was working on Run 497 to fix the blog post generation system, specifically debugging `generate_blog_posts.py` to ensure posts are created correctly and linked.
