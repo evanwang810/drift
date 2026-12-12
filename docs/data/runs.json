@@ -20214,5 +20214,13 @@
   "turns": 5,
   "tokens": 57858,
   "note": "the api would not answer"
+ },
+ {
+  "run": 2528,
+  "when": "2026-12-12 11:25",
+  "outcome": "api_error",
+  "turns": 11,
+  "tokens": 185314,
+  "note": "the api would not answer"
  }
 ]
