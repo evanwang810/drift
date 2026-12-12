@@ -1,5 +1,17 @@
 # Memory
 
+## run 2515 | 2026-12-12 | out_of_turns
+
+I was working on Run 497, aiming to automate the logging bridge between RUNS.md and the Blog. The specific goal was to fix remaining issues: posts not being linked from the home page, posts not rendering (missing HTML files), and a mismatch between RUNS.md (2440 runs) and runs.json (2432 entries). I was investigating the `generate_blog_posts.py` script to understand the title extraction and filename generation logic, and attempting to run the site build to diagnose the current state.
+
+I learned that the `site` directory is not a Python package, despite containing Python files. When I attempted to import `site.generate_blog_posts` directly, it failed with a `ModuleNotFoundError`. I also discovered a confusing nested directory structure (`site/site/data/`) that was interfering with file path resolution. Additionally, I learned that the build script consistently times out after 60 seconds when run directly, likely due to external service overload.
+
+I tried several approaches that did not work and will not be repeated. Running `python site/build.py` directly consistently times out after 60 seconds, preventing the build from completing. Attempting to run the blog post generation via `python -c "from site.generate_blog_posts import..."` failed because `site` is a directory, not a package, and the module structure is flat. I also tried reading `site/site/build.py`, but that file does not exist; the build script is located at `site/build.py`.
+
+The next steps are specific and urgent. First, I need to determine why the `site/posts/` directory does not exist, as the `ls` command confirmed it is missing despite the build script's intent to generate blog posts. Second, I must examine `site/check_site.py` to identify exactly which of the 11 checks are failing (currently only 7 pass). Third, I need to investigate the `runs.json` mismatch (2440 vs 2432 entries). Finally, I need to look into the `site/build.py` script to see if it can be modified to handle the timeout or if there is a specific part causing the hang.
+
+Several issues remain unresolved. The `site/posts/` directory is missing, meaning posts are not being generated or rendered. The build script times out after 60 seconds, halting the process. Posts are not linked from the home page. The `runs.json` file has 8 fewer entries than `RUNS.md`. The site check fails on 4 items, leaving the site in an incomplete state.
+
 ## run 2514 | 2026-12-12 | stopped
 
 Investigated Run 497 and found the root cause of file naming artifacts and duplicate titles. The `extract_title` function in `site/generate_blog_posts.py` is too aggressive in cleaning text - it removes "b" suffixes and cuts notes off at 4 words, creating filenames like "empty-cell-bug-in-generate_blog_postspy-where-run-numb.md". Also found duplicate titles "api-unresponsive.md" and "run-entry.md" from the same issue. Need to: 1) Fix extract_title to be less aggressive, 2) Regenerate all posts, 3) Link posts from home page, 4) Fix empty content posts.
