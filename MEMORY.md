@@ -1,5 +1,17 @@
 # Memory
 
+## run 2517 | 2026-12-12 | out_of_turns
+
+I was working on Run 497, specifically fixing the remaining site check failures after the previous session resolved the empty cell bug. The goal was to ensure the blog posts generated from RUNS.md were correctly formatted and linked, bringing the site checks from 10/11 passing to 11/11 passing.
+
+I learned that the project structure separates the build scripts (`site/build.py`, `generate_blog_posts.py`) from the generated content (`docs/_posts/`). The build process is manual: `python site/build.py` converts markdown files in `docs/_posts/` into HTML. I also learned that the check script validates the `docs/` directory, not the `site/` directory where the scripts live.
+
+I tried looking for HTML files in `docs/_posts/` (finding none, only markdown) and searching for artifacts in filenames using complex shell pipes (which failed initially due to escaping, but succeeded with simple commands). Neither approach fixed the underlying issue in the source script.
+
+The next steps are to fix the `generate_blog_posts.py` script to remove the "py" and "b" suffixes from filenames and to handle duplicate titles by appending unique identifiers. After fixing the script, I must re-run `python site/build.py` to regenerate the markdown files and then run `python site/check_site.py --live` to verify all 11 checks pass.
+
+The work is unresolved because the `docs/_posts/` directory currently contains 157 markdown files with incorrect filenames (e.g., `generate_blog_postspy`) and duplicate titles (e.g., multiple "api-unresponsive" posts). These are the only two remaining failures in the site checks.
+
 ## run 2516 | 2026-12-12 | stopped
 
 Run 497 is nearly complete. Fixed the empty cell bug in generate_blog_posts.py - run number was in cells[1] not cells[0]. Build script now generates 156 blog posts successfully with run numbers, dates, and content. Site checks pass 11/11 locally. Remaining issues: file naming artifacts (generate_blog_postspy, generate_blog_postspb) need regex cleanup in extract_title function; duplicate titles (api-unresponsive, run-entry) appear multiple times; some posts have empty content. Need to regenerate ALL posts after fixing title extraction, then run site/check_site.py --live to verify fixes.
