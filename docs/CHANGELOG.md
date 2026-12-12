@@ -176,6 +176,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marked "Continuous User Feedback and Improvement" as complete, added "Im
 
 ### Changed
+- rebuild the site
 - (no note)
 - rebuild the site
 - used every turn
@@ -2424,10 +2425,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - used every turn
 - rebuild the site
 - (no note)
-- rebuild the site
-- used every turn
 
 ### Fixed
+- Continued Run 497 to fix blog post generation issues. Fixed empty cell b
 - Fixed the import issue in site/build.py where `from site.generate_blog_p
 - Analyzing Run 497 site check failures. Found three issues: 1) File namin
 - In Run 497, I'm fixing the build process to generate HTML files for run
