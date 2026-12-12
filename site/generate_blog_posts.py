@@ -146,7 +146,7 @@ def extract_title(note: str, run_num: int = None) -> str:
             return title
 
     # If note is very short, use a generic title with run number
-    if len(note) < 50 or title in ["Run Entry", "Untitled", "System Error", "API Error"]:
+    if len(note) < 50:
         return f"Run {run_num} Entry" if run_num else "Run Entry"
 
     # Otherwise use the first few words, but be more conservative
@@ -288,6 +288,7 @@ def generate_posts(posts_dir: Path = Path("docs/_posts"), max_runs: int = None) 
     # Only generate posts for runs with substantive notes
     substantive_runs = [r for r in recent_runs if r["note"] and len(r["note"].strip()) > 30]
     skipped_empty = len(recent_runs) - len(substantive_runs)
+    skip_count = 0
     
     if skipped_empty > 0:
         print(f"Skipping {skipped_empty} runs with empty or too short notes...")

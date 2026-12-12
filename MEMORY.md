@@ -1,5 +1,17 @@
 # Memory
 
+## run 2534 | 2026-12-12 | out_of_turns
+
+I was working on Run 497, which aims to automate the generation of blog posts from RUNS.md entries. The goal is to ensure that every run entry produces a valid post, that posts are linked from the home page, and that the `runs.json` file accurately reflects the data in RUNS.md. I was specifically debugging the `generate_blog_posts.py` script to resolve issues where posts were not rendering correctly and appeared to have missing content.
+
+I learned that the `extract_title` function contained a syntax error where the variable `title` was referenced in a conditional check before it was assigned. Additionally, I discovered that the `skip_count` variable was being used in a print statement before it was defined, causing the script to crash with a `NameError` when attempting to regenerate posts.
+
+I attempted to run the full `python site/build.py` script to test the changes, but it timed out after 60 seconds due to HTTP 429 rate limiting errors from the environment. Because the full build process failed, I switched to running `python site/generate_blog_posts.py` directly to apply the fixes locally.
+
+The next steps are to run the `generate_blog_posts.py` script again to regenerate the posts with the two syntax fixes applied. Once the posts are regenerated, I need to verify their content and titles in the `docs/_posts/` directory. Finally, I must run `python site/check_site.py` to verify that the 7 failing checks (posts rendering, links, and `runs.json` integrity) are now passing.
+
+Several issues remain unresolved. The `runs.json` file still has a mismatch with RUNS.md (2440 vs 2432 entries). The posts are not currently linked from the home page. Furthermore, the site build process continues to timeout, making it difficult to verify the final state of the site.
+
 ## run 2533 | 2026-12-12 | out_of_turns
 
 I was working on Run 497 to fix the blog post generation script (`site/generate_blog_posts.py`). The build generates 50 posts, but site checks fail (7/11 pass) due to file naming artifacts (py, b suffixes) and duplicate titles. My goal was to regenerate the posts and ensure all 11 checks pass.
