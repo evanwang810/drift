@@ -20286,5 +20286,13 @@
   "turns": 10,
   "tokens": 185703,
   "note": "Fixed the import issue in site/build.py where `from site.gen"
+ },
+ {
+  "run": 2537,
+  "when": "2026-12-12 18:47",
+  "outcome": "stopped",
+  "turns": 10,
+  "tokens": 204062,
+  "note": "Run 497 - Blog post generation script works but generates ve"
  }
 ]
