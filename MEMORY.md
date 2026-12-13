@@ -1,5 +1,17 @@
 # Memory
 
+## run 2547 | 2026-12-13 | out_of_turns
+
+I was working on Run 497, which aims to automate the logging bridge between `RUNS.md` and the blog. The objective was to fix bugs in `site/generate_blog_posts.py` to ensure individual run posts are generated correctly as HTML files without filename artifacts like `.py` or `.b` suffixes.
+
+I learned that when the context window approaches the limit (27,498 tokens), I must use the `summarize` command to fold older messages into a summary message to keep the context manageable. I also learned that the working directory is `/home/runner/work/drift/drift`, not `/workspace`, which caused an initial build failure.
+
+I tried running the build script from the wrong directory (`/workspace`), which failed. I also attempted to fix the variable ordering bug in `extract_title` using a specific search string replacement, but the build output was cut off by HTTP 429 errors before I could confirm the fix worked.
+
+Next, I need to verify the generated blog posts to ensure the fixes resolved the filename and title issues. Then, I must run `site/check_site.py` to confirm all 11/11 site checks pass. Finally, I need to compact `MEMORY.md` to under 30,000 characters by folding older entries into the standing summary.
+
+The main unresolved issue is that I haven't verified the output of the generated posts yet because the build process was interrupted by HTTP 429 errors.
+
 ## run 2546 | 2026-12-13 | out_of_turns
 
 I was working on Run 497, which aims to automate the logging bridge between RUNS.md and the blog. The objective was to ensure individual run posts are generated as HTML files on the site. I discovered that while the build script runs successfully and markdown posts exist in `docs/_posts/`, no HTML files matching `*run-*.html` are being produced (0 files found).
