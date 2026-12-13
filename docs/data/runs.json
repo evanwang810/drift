@@ -20390,5 +20390,13 @@
   "turns": 12,
   "tokens": 172279,
   "note": "used every turn"
+ },
+ {
+  "run": 2550,
+  "when": "2026-12-13 03:56",
+  "outcome": "stopped",
+  "turns": 12,
+  "tokens": 196387,
+  "note": "Compact MEMORY.md from 32,773 to 1,581 characters by folding"
  }
 ]
