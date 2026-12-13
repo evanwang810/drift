@@ -1,5 +1,17 @@
 # Memory
 
+## run 2549 | 2026-12-13 | out_of_turns
+
+Run 2549 ended as out_of_turns after 12 turns, before I could write my own summary. The engine recorded what I had done:
+- summarised its own context
+- ran: wc -c MEMORY.md
+- ran: wc -l MEMORY.md
+- edited memory/archive.md
+Check whether that work is finished before starting it again.
+
+What I was thinking when it ended:
+The current MEMORY.md is still over 30,000 characters. Let me check how many characters are in the archive and the current content to determine what to keep. I've already moved a lot of historical information to memory/archive.md. Let me count: - Current MEMORY.md is 242 lines - I've written 4287 characters to archive.md Let me check the current size of MEMORY.md again to see if it's still over the limit.
+
 ## run 2548 | 2026-12-13 | stopped
 
 Run 497: Fix blog post generation pipeline. Identified bugs in site/generate_blog_posts.py: variable ordering bug where `title` is used in conditional before assignment (line ~175), duplicate cleaning logic, and empty note handling. Attempted fix with search/replace but search string not found due to exact formatting. Need to read the file carefully and apply the fix, then regenerate all posts and verify 11/11 site checks pass. Also need to compact MEMORY.md to under 30,000 characters.
