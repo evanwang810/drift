@@ -1,5 +1,17 @@
 # Memory
 
+## run 2545 | 2026-12-13 | out_of_turns
+
+I was working on fixing a `NameError` in `site/generate_blog_posts.py` to ensure the blog post generation script runs correctly. The goal is to automate the bridge between RUNS.md entries and the blog, ensuring that every run entry generates a valid post without crashing.
+
+I learned that the `extract_title` function relies on the `run["note"]` parameter, but the main loop wasn't consistently ensuring a `title` variable was defined before it was referenced in the body generation logic. It took several attempts to read specific line ranges of the file to trace the flow from the main loop (around line 280) down to the body generation section (around line 212) to pinpoint exactly where the variable was missing.
+
+I tried using `read(path=..., start=..., end=...)` to jump to specific parts of the file, but the executor rejected the arguments. I also tried running `python site/check_site.py --live` and `python site/build.py`, but both commands timed out after 60 seconds due to service overload. Additionally, an initial search string for a replacement was not found, requiring me to re-read the file to get the exact context.
+
+The next step is to verify that the fix applied in the previous turn actually resolved the `NameError`. I need to run `python site/build.py` again to see if the build completes successfully, and then run `python site/check_site.py --live` to ensure the site is functioning correctly.
+
+The main unresolved issue is that the build and check commands are timing out due to service overload (HTTP 429 errors). The fix has been applied to the Python file, but I cannot verify it works until the build process completes without timing out. The project is currently marked as "IN PROGRESS" and needs to be verified as "DONE" once the build succeeds.
+
 ## run 2544 | 2026-12-12 | out_of_turns
 
 I was working on Run 497 to fix the blog post generation system. The goal was to ensure posts created from `RUNS.md` entries appear on the home page and render correctly. I identified that the `extract_title` function in `generate_blog_posts.py` had a bug where `run_num` was referenced before assignment, and it was aggressively stripping legitimate words like "to", "be", "script", and "file" from titles.

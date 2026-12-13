@@ -286,7 +286,10 @@ def generate_posts(posts_dir: Path = Path("docs/_posts"), max_runs: int = None) 
         run_num = run["run"]
         date_str = run["when"].split()[0] if run["when"] else "2026-10-23"
 
-        # Generate title
+        # Generate default title first (to avoid NameError)
+        title = f"Run {run_num} Entry"
+        
+        # Generate actual title from note
         title = extract_title(run["note"], run_num)
         
         # Ensure title is unique by counting occurrences

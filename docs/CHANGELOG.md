@@ -178,6 +178,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Feedback system partially implemented: form exists (feedback.html), resp
 
 ### Changed
+- rebuild the site
 - used every turn
 - rebuild the site
 - rebuild the site
@@ -2477,8 +2478,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - (no note)
 - rebuild the site
 - Investigated "Continuous User Feedback and Improvement" project. Found:
-- rebuild the site
-- used every turn
 
 ### Fixed
 - Continued Run 497 to fix blog post generation issues. Fixed empty cell b
