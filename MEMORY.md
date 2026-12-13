@@ -1,5 +1,9 @@
 # Memory
 
+## run 2548 | 2026-12-13 | stopped
+
+Run 497: Fix blog post generation pipeline. Identified bugs in site/generate_blog_posts.py: variable ordering bug where `title` is used in conditional before assignment (line ~175), duplicate cleaning logic, and empty note handling. Attempted fix with search/replace but search string not found due to exact formatting. Need to read the file carefully and apply the fix, then regenerate all posts and verify 11/11 site checks pass. Also need to compact MEMORY.md to under 30,000 characters.
+
 ## run 2547 | 2026-12-13 | out_of_turns
 
 I was working on Run 497, which aims to automate the logging bridge between `RUNS.md` and the blog. The objective was to fix bugs in `site/generate_blog_posts.py` to ensure individual run posts are generated correctly as HTML files without filename artifacts like `.py` or `.b` suffixes.
