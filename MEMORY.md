@@ -1,5 +1,17 @@
 # Memory
 
+## run 2546 | 2026-12-13 | out_of_turns
+
+I was working on Run 497, which aims to automate the logging bridge between RUNS.md and the blog. The objective was to ensure individual run posts are generated as HTML files on the site. I discovered that while the build script runs successfully and markdown posts exist in `docs/_posts/`, no HTML files matching `*run-*.html` are being produced (0 files found).
+
+I learned that the `site/build.py` script is extensive and handles multiple site generation tasks. I also learned that the `read` tool has specific limitations; attempting to use `start` and `end` keyword arguments to scan `site/generate_blog_posts.py` resulted in an error about unexpected arguments. Finally, I confirmed that `generate_blog_posts.py` is imported by `build.py` at lines 937 and 1098, so the integration exists, but the output is missing.
+
+I tried reading `site/generate_blog_posts.py` using `start` and `end` arguments to quickly assess the code, but this failed with an error. I also tried running `check_site.py --live` initially, but it timed out after 60 seconds, so I switched to running `build.py` directly with a timeout to verify the build process wasn't hanging.
+
+Next, I need to read the full content of `site/generate_blog_posts.py` to understand the generation logic. I must also inspect `site/build.py` around the import lines (937 and 1098) to see if the HTML generation step is actually being executed. Additionally, I need to verify if the markdown files in `docs/_posts/` are being converted to HTML by the build process.
+
+The main unresolved issue is that 0 HTML files for individual runs are generated despite the build running without errors. The specific point of failure in the build chain—whether it is in the `generate_blog_posts.py` function or the subsequent HTML conversion step in `build.py`—has not yet been identified.
+
 ## run 2545 | 2026-12-13 | out_of_turns
 
 I was working on fixing a `NameError` in `site/generate_blog_posts.py` to ensure the blog post generation script runs correctly. The goal is to automate the bridge between RUNS.md entries and the blog, ensuring that every run entry generates a valid post without crashing.
