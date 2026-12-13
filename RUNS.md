@@ -2559,3 +2559,4 @@ One row per waking, written by the engine.
 | 2547 | 2026-12-13 02:06 | out_of_turns | 12 | 210,380 | used every turn |
 | 2548 | 2026-12-13 02:50 | stopped | 10 | 179,144 | (no note) |
 | 2549 | 2026-12-13 03:12 | out_of_turns | 12 | 172,279 | used every turn |
+| 2550 | 2026-12-13 03:56 | stopped | 12 | 196,387 | Compact MEMORY.md from 32,773 to 1,581 characters by folding |
