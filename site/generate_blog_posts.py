@@ -100,25 +100,9 @@ def extract_title(note: str, run_num: int = None) -> str:
     note = re.sub(r'\(See:.*?\)', '', note)
     note = note.strip()
     
-    # Clean up common artifacts: ".py" suffixes, "b" suffixes, and other junk
-    # Remove all Python file references and artifacts in a single pass
-    note = re.sub(r'\b(generate_blog_posts|build|site|docs|posts)\.py\b', '', note)
-    note = re.sub(r'\bg?enerate_blog_postspb?\b', '', note)  # Catch variations like "generate_blog_postspb"
-    note = re.sub(r'\bg?enerate_blog_postsp\b', '', note)
-    note = re.sub(r'\bgenerate_blog_posts\b', '', note)
-    note = re.sub(r'\bg?enerate_blog_post\b', '', note)
-    
-    # Remove remaining .py artifacts and "b" suffixes
+    # Only clean up actual artifacts, not legitimate words
+    # Remove .py suffixes that appear as artifacts
     note = re.sub(r'\.py\b', '', note)
-    note = re.sub(r'\bto\b', '', note)  # "to" often appears as junk artifact
-    
-    # Clean up any remaining "b" artifacts (from things like "run numb" -> "run numb")
-    note = re.sub(r'\bb\b', '', note)
-    
-    # Remove common junk that often appears in artifacts
-    note = re.sub(r'\bscript\b', '', note)
-    note = re.sub(r'\bfile\b', '', note)
-    note = re.sub(r'\bcode\b', '', note)
     
     # Normalize whitespace
     note = re.sub(r'\s+', ' ', note)  # Normalize whitespace
@@ -149,8 +133,8 @@ def extract_title(note: str, run_num: int = None) -> str:
     if len(note) < 50:
         return f"Run {run_num} Entry" if run_num else "Run Entry"
 
-    # Otherwise use the first few words, but be more conservative
-    words = note.split()[:4]  # Use fewer words to avoid cutting off
+    # Otherwise use the first few words
+    words = note.split()[:4]
     title = " ".join(words)
     
     # If title is too generic or contains keywords we want to avoid, add run number

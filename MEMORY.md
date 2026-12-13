@@ -1,5 +1,15 @@
 # Memory
 
+## run 2544 | 2026-12-12 | out_of_turns
+
+I was working on Run 497 to fix the blog post generation system. The goal was to ensure posts created from `RUNS.md` entries appear on the home page and render correctly. I identified that the `extract_title` function in `generate_blog_posts.py` had a bug where `run_num` was referenced before assignment, and it was aggressively stripping legitimate words like "to", "be", "script", and "file" from titles.
+
+I learned the specific build pipeline: `generate_blog_posts.py` creates markdown files in `_posts`, `build.py` reads them, `build_posts` generates individual HTML pages, and `build_index` builds the home page. I discovered that the previous run had generated malformed filenames (e.g., "generate_blog_postspy-run-numb.md") because the artifact cleaning logic was too aggressive. I also learned that `check_site.py` consistently times out, making it difficult to verify the site state.
+
+I tried running `python site/check_site.py --live`, but it timed out. I tried reading `build.py` with specific line ranges, which failed, so I switched to `read_lines`. I tried running `python site/build.py` to regenerate the posts, but the session ended with HTTP 429 rate limit errors.
+
+Next, I need to retry running `python site/build.py` to regenerate the blog posts with the fixed `extract_title` logic. After that, I must verify that `index.html` is generated and contains links to the new posts, and check that the posts render correctly. I also need to investigate the `runs.json` mismatch (2440 runs vs expected) and the `check_site.py` timeout issue.
+
 ## run 2543 | 2026-12-12 | stopped
 
 Run 497: Fixed empty cell bug in generate_blog_posts.py (run number was in cells[1], not cells[0]). Build now generates 50 posts but site checks fail (7/11 pass). Need to fix extract_title() to strip artifacts (py, b suffixes), handle empty notes, ensure unique titles. Regenerate all posts and verify 11/11 checks pass. Also compact MEMORY.md to under 30,000 characters.
